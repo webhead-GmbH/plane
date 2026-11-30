@@ -162,6 +162,9 @@ def _worklog_rows(profile, first, last, counted=None):
                 "project_identifier": project.identifier if project else "",
                 "workspace_id": str(entry.workspace_id) if entry.workspace_id else None,
                 "workspace_name": entry.workspace.name if entry.workspace_id else "",
+                # What the screen needs to link to the work item. The detail is not narrowed to one
+                # workspace, so the slug of the page it is shown on is not necessarily this row's.
+                "workspace_slug": entry.workspace.slug if entry.workspace_id else "",
                 "gone": entry.deleted_at is not None,
                 # Sorted on afterwards, not sent: the screen groups by day and
                 # has no business rendering an instant, whose clock time would

@@ -482,6 +482,29 @@ class TestWhatTheRowsSay:
         assert row["project_identifier"] == project.identifier
         assert row["project_name"] == project.name
 
+    def test_a_row_says_where_its_work_item_can_be_opened(self, person):
+        """The screen links each entry to its work item, and the detail spans workspaces.
+
+        So the row has to carry the slug of the workspace the hour was logged in, together with the
+        ids the link is built from: the workspace of the page it is shown on is not necessarily its own.
+        """
+        user, profile = person
+        project_here, here = somewhere_to_work(user, profile.workspace, name="Here")
+        elsewhere = WorkspaceFactory(owner=user)
+        WorkspaceMemberFactory(workspace=elsewhere, member=user, role=ROLE.ADMIN.value)
+        project_there, there = somewhere_to_work(user, elsewhere, name="There")
+        log(profile, here, utc_at(2026, 3, 2, 8), 3600)
+        log(profile, there, utc_at(2026, 3, 3, 8), 3600)
+        rebuild_period(profile, *MARCH)
+
+        rows = {row["issue_id"]: row for group in ask(user, profile).json()["groups"] for row in group["rows"]}
+
+        assert rows[str(here.id)]["workspace_slug"] == profile.workspace.slug
+        assert rows[str(there.id)]["workspace_slug"] == elsewhere.slug
+        assert profile.workspace.slug != elsewhere.slug
+        assert rows[str(here.id)]["project_id"] == str(project_here.id)
+        assert rows[str(there.id)]["project_id"] == str(project_there.id)
+
     def test_a_timer_the_sweeper_closed_says_it_was_not_measured(self, person):
         """The duration beside it is a ceiling, not a measurement."""
         user, profile = person
