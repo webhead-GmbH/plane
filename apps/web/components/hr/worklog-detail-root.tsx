@@ -11,7 +11,7 @@ import useSWR from "swr";
 // plane imports
 import { Tooltip } from "@makeplane/propel/components/tooltip";
 import { useTranslation } from "@plane/i18n";
-import { cn } from "@plane/utils";
+import { cn, generateWorkItemLink } from "@plane/utils";
 import { EmptyStateCompact } from "@plane/blocks/empty-state";
 import { Loader } from "@plane/blocks/skeleton";
 // services
@@ -512,19 +512,58 @@ const GroupRows = ({
   );
 };
 
+/**
+ * Where the work item behind an entry can be opened, if it can.
+ *
+ * Built from the workspace the hour was logged in, not the one on screen: the month counts hours
+ * wherever they were logged, so a row may belong to another workspace. A work item that has since
+ * been deleted has nowhere to go, and neither has an entry whose key is incomplete.
+ */
+const workItemLink = (row: THrWorklogRow) =>
+  !row.gone && row.issue_id && row.project_id && row.workspace_slug && row.project_identifier && row.issue_sequence_id
+    ? generateWorkItemLink({
+        workspaceSlug: row.workspace_slug,
+        projectId: row.project_id,
+        issueId: row.issue_id,
+        projectIdentifier: row.project_identifier,
+        sequenceId: row.issue_sequence_id,
+      })
+    : null;
+
 /** One logged entry. */
 const EntryRow = ({ row, locale, showDay }: { row: THrWorklogRow; locale?: string; showDay: boolean }) => {
   const { t } = useTranslation();
   const duration = useRowDuration();
   const key =
     row.project_identifier && row.issue_sequence_id ? `${row.project_identifier}-${row.issue_sequence_id}` : "";
+  const href = workItemLink(row);
+  const title = (
+    <>
+      {key ? <span className="text-13 tracking-wide text-tertiary tabular-nums">{key}</span> : null}
+      <span className="text-primary">{row.issue_name || t("hr.detail.unnamed")}</span>
+    </>
+  );
 
   return (
     <tr className={cn("border-t border-subtle hover:bg-layer-1/60", row.gone && "text-tertiary line-through")}>
       <td className="px-4 py-2">
         <div className="flex items-center gap-2">
-          {key ? <span className="text-13 tracking-wide text-tertiary tabular-nums">{key}</span> : null}
-          <span className="text-primary">{row.issue_name || t("hr.detail.unnamed")}</span>
+          {/*
+           * A new tab, like the rows of every work item list: this table's month, person and grouping
+           * are held on the screen, not in the address, so leaving it in place would lose them.
+           */}
+          {href ? (
+            <a
+              href={href}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-w-0 items-center gap-2 rounded-sm hover:underline focus-visible:ring-1 focus-visible:ring-accent-strong focus-visible:outline-none"
+            >
+              {title}
+            </a>
+          ) : (
+            title
+          )}
           {row.is_running ? (
             <Tooltip label={t("hr.detail.still_running")} side="top">
               <Timer className="size-3.5 text-warning-primary" aria-label={t("hr.detail.still_running")} />

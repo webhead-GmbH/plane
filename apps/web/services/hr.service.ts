@@ -254,6 +254,8 @@ export type THrWorklogRow = {
   project_identifier: string;
   workspace_id: string | null;
   workspace_name: string;
+  /** The workspace the hour was logged in, which is not necessarily the one on screen. */
+  workspace_slug: string;
   /** Counted by a settled month and since removed. */
   gone: boolean;
 };
