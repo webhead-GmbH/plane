@@ -35,7 +35,8 @@
       "sent_back_title": "{month} size geri gönderildi",
       "reopened_title": "{month} yeniden açıldı",
       "sent_back_by": "{name} tarafından {date} tarihinde geri gönderildi.",
-      "sent_back_hint": "Anlatılanı düzeltin, ardından ayı yeniden teslim edin."
+      "sent_back_hint": "Anlatılanı düzeltin, ardından ayı yeniden teslim edin.",
+      "leave_account": "İzin"
     },
     "team_time": {
       "title": "Ekip zamanı",
@@ -85,7 +86,8 @@
       "leave_left_hours": "{amount} izin kaldı",
       "behind_so_far": "Bu ay {duration} geride",
       "ahead_so_far": "Bu ay {duration} ileride",
-      "timer_counted": "Bir zamanlayıcı çalışıyor. Şimdiye kadarki {duration} süresi rakamlara dahil ve artmaya devam ediyor; ayı teslim etmeden önce durdurun."
+      "timer_counted": "Bir zamanlayıcı çalışıyor. Şimdiye kadarki {duration} süresi rakamlara dahil ve artmaya devam ediyor; ayı teslim etmeden önce durdurun.",
+      "leave_left_hours_and_days": "{hours} izin kaldı ({days})"
     },
     "day_table": {
       "day": "Gün",
@@ -797,6 +799,22 @@
       "placeholder": "Ayın 5’i hastalık günüydü. Kaydedin, ardından ayı yeniden teslim edin.",
       "confirm": "Geri gönder",
       "cancel": "Olduğu gibi bırak"
+    },
+    "leave_panel": {
+      "title": "İzin, {from} – {to}",
+      "granted": "Tanınan",
+      "taken": "Kullanılan veya planlanan",
+      "waiting": "Onay bekliyor",
+      "waiting_hint": "Onaylanınca düşülür",
+      "left": "Kalan",
+      "days": "{days} gün",
+      "none_yet": "Bu izin yılında henüz kayıtlı bir devamsızlık yok.",
+      "column_when": "Ne zaman",
+      "column_what": "Ne",
+      "column_length": "Süre",
+      "column_state": "Durum",
+      "not_counted": "İzin hakkından düşülmez",
+      "refused_because": "Reddedildi: {reason}"
     }
   }
 }

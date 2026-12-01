@@ -35,7 +35,8 @@
       "sent_back_title": "Luna {month} v-a fost trimisă înapoi",
       "reopened_title": "Luna {month} a fost redeschisă",
       "sent_back_by": "Trimisă înapoi de {name} pe {date}.",
-      "sent_back_hint": "Corectați ce este descris, apoi predați din nou luna."
+      "sent_back_hint": "Corectați ce este descris, apoi predați din nou luna.",
+      "leave_account": "Concediu"
     },
     "team_time": {
       "title": "Timpul echipei",
@@ -85,7 +86,8 @@
       "leave_left_hours": "A rămas {amount} de concediu",
       "behind_so_far": "{duration} în urmă luna aceasta",
       "ahead_so_far": "{duration} în avans luna aceasta",
-      "timer_counted": "Un cronometru rulează. Cele {duration} de până acum sunt deja incluse în cifre și continuă să se adune; opriți-l înainte să predați luna."
+      "timer_counted": "Un cronometru rulează. Cele {duration} de până acum sunt deja incluse în cifre și continuă să se adune; opriți-l înainte să predați luna.",
+      "leave_left_hours_and_days": "A rămas {hours} de concediu ({days})"
     },
     "day_table": {
       "day": "Zi",
@@ -797,6 +799,22 @@
       "placeholder": "Pe 5 a fost zi de boală. Înregistrați-o, apoi predați din nou luna.",
       "confirm": "Trimite înapoi",
       "cancel": "Lasă așa"
+    },
+    "leave_panel": {
+      "title": "Concediu, de la {from} până la {to}",
+      "granted": "Acordate",
+      "taken": "Luate sau programate",
+      "waiting": "Așteaptă aprobarea",
+      "waiting_hint": "Se scade după aprobare",
+      "left": "Rămase",
+      "days": "{days, plural, one {# zi} other {# zile}}",
+      "none_yet": "În acest an de concediu nu este încă înregistrată nicio absență.",
+      "column_when": "Când",
+      "column_what": "Ce",
+      "column_length": "Durată",
+      "column_state": "Stare",
+      "not_counted": "Nu se scade din concediu",
+      "refused_because": "Refuzată: {reason}"
     }
   }
 }

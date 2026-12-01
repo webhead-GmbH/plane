@@ -35,7 +35,8 @@
       "sent_back_title": "{month} wurde an Sie zurückgegeben",
       "reopened_title": "{month} wurde wieder geöffnet",
       "sent_back_by": "Zurückgegeben von {name} am {date}.",
-      "sent_back_hint": "Bitte korrigieren Sie, was dort steht, und reichen Sie den Monat dann erneut ein."
+      "sent_back_hint": "Bitte korrigieren Sie, was dort steht, und reichen Sie den Monat dann erneut ein.",
+      "leave_account": "Urlaubskonto"
     },
     "team_time": {
       "title": "Teamzeit",
@@ -85,7 +86,8 @@
       "leave_left_hours": "{amount} Urlaub übrig",
       "behind_so_far": "{duration} Rückstand in diesem Monat",
       "ahead_so_far": "{duration} Vorsprung in diesem Monat",
-      "timer_counted": "Ein Timer läuft. Seine bisherigen {duration} sind in den Zahlen enthalten und zählen weiter; stoppen Sie ihn, bevor Sie den Monat einreichen."
+      "timer_counted": "Ein Timer läuft. Seine bisherigen {duration} sind in den Zahlen enthalten und zählen weiter; stoppen Sie ihn, bevor Sie den Monat einreichen.",
+      "leave_left_hours_and_days": "{hours} Urlaub übrig ({days})"
     },
     "day_table": {
       "day": "Tag",
@@ -797,6 +799,22 @@
       "placeholder": "Der 5. war ein Krankheitstag. Bitte eintragen und den Monat dann erneut einreichen.",
       "confirm": "Zurückgeben",
       "cancel": "So lassen"
+    },
+    "leave_panel": {
+      "title": "Urlaub, {from} bis {to}",
+      "granted": "Zugeteilt",
+      "taken": "Genommen oder gebucht",
+      "waiting": "Wartet auf Genehmigung",
+      "waiting_hint": "Wird abgezogen, sobald genehmigt",
+      "left": "Übrig",
+      "days": "{days, plural, one {# Tag} other {# Tage}}",
+      "none_yet": "In diesem Urlaubsjahr ist noch keine Abwesenheit eingetragen.",
+      "column_when": "Wann",
+      "column_what": "Was",
+      "column_length": "Dauer",
+      "column_state": "Stand",
+      "not_counted": "Wird nicht vom Urlaubskonto abgezogen",
+      "refused_because": "Abgelehnt: {reason}"
     }
   }
 }

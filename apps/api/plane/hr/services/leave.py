@@ -24,7 +24,8 @@ the month they can also see says they still have.
 """
 
 # Module imports
-from plane.hr.models import HrLeaveEntitlement
+from plane.hr.models import HrAbsence, HrLeaveEntitlement
+from plane.hr.services.absences import resolve_total_minutes
 from plane.hr.services.ledger import leave_charged_between
 
 
@@ -80,4 +81,81 @@ def standing(profile, day):
         # showing that as zero would hide the thing worth knowing.
         "remaining_minutes": granted - taken,
         "is_final": entitlement.is_final,
+    }
+
+
+def history(profile, first, last):
+    """The time away recorded for somebody between two days, newest first.
+
+    What lets a person see *when* they took their leave, not just how much is left of
+    it: a balance that moves with nothing to explain the move is a number to be
+    suspicious of. Requests still waiting and refusals are included, each with its
+    state, because "my leave did not come off" is most often "it has not been agreed
+    yet", and the list is where that can be seen.
+
+    Whether the reason comes off the leave account is carried per row. Sick leave and
+    unpaid leave are recorded here too and cost the account nothing, which is exactly
+    the thing somebody looking for the missing hours needs to be able to read off.
+    """
+    rows = (
+        HrAbsence.objects.filter(
+            profile_id=profile.id,
+            start_date__lte=last,
+            end_date__gte=first,
+            state__in=(HrAbsence.State.REQUESTED, HrAbsence.State.APPROVED, HrAbsence.State.REJECTED),
+        )
+        .select_related("absence_type")
+        .order_by("-start_date", "-created_at")
+    )
+    return [
+        {
+            "id": str(absence.id),
+            "absence_type_name": absence.absence_type.name_de,
+            "absence_type_name_en": absence.absence_type.name_en,
+            "start_date": absence.start_date,
+            "end_date": absence.end_date,
+            "granularity": absence.granularity,
+            "minutes_per_day": absence.minutes_per_day,
+            "total_minutes": absence.total_minutes,
+            "state": absence.state,
+            "draws_on_leave": absence.absence_type.consumes_leave_entitlement,
+            "rejection_reason": absence.rejection_reason,
+        }
+        for absence in rows
+    ]
+
+
+def waiting_between(profile, first, last):
+    """Leave asked for and not yet agreed, which will come off the account if it is.
+
+    Worked out against the same window as everything else here, so a request lying
+    across the end of a leave year is counted for the part inside it. Not part of
+    `taken`, and deliberately so: a request that is refused must not have to be put
+    back, and the month would disagree with the account. It is shown beside it.
+    """
+    requests = HrAbsence.objects.filter(
+        profile_id=profile.id,
+        start_date__lte=last,
+        end_date__gte=first,
+        state=HrAbsence.State.REQUESTED,
+        absence_type__consumes_leave_entitlement=True,
+    ).select_related("profile", "absence_type")
+    return sum(resolve_total_minutes(absence, first, last) for absence in requests)
+
+
+def account(profile, day):
+    """The standing, with what is waiting and the time away that explains it, or None.
+
+    Kept apart from `standing` because that is also what the connected-app API reads,
+    and what it returns is a documented shape that should not grow because a screen
+    wants more.
+    """
+    base = standing(profile, day)
+    if base is None:
+        return None
+    first, last = base["leave_year_start"], base["leave_year_end"]
+    return {
+        **base,
+        "pending_minutes": waiting_between(profile, first, last),
+        "entries": history(profile, first, last),
     }

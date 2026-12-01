@@ -35,7 +35,8 @@
       "sent_back_title": "{month}이(가) 되돌려졌습니다",
       "reopened_title": "{month}이(가) 다시 열렸습니다",
       "sent_back_by": "{name}님이 {date}에 되돌렸습니다.",
-      "sent_back_hint": "안내된 내용을 고친 뒤 해당 월을 다시 제출해 주세요."
+      "sent_back_hint": "안내된 내용을 고친 뒤 해당 월을 다시 제출해 주세요.",
+      "leave_account": "휴가"
     },
     "team_time": {
       "title": "팀 근무 시간",
@@ -85,7 +86,8 @@
       "leave_left_hours": "남은 휴가 {amount}",
       "behind_so_far": "이번 달 {duration} 부족",
       "ahead_so_far": "이번 달 {duration} 초과",
-      "timer_counted": "타이머가 실행 중입니다. 지금까지의 {duration}이(가) 수치에 포함되어 계속 늘어납니다. 월을 제출하기 전에 타이머를 중지하세요."
+      "timer_counted": "타이머가 실행 중입니다. 지금까지의 {duration}이(가) 수치에 포함되어 계속 늘어납니다. 월을 제출하기 전에 타이머를 중지하세요.",
+      "leave_left_hours_and_days": "남은 휴가 {hours} ({days})"
     },
     "day_table": {
       "day": "날짜",
@@ -797,6 +799,22 @@
       "placeholder": "5일은 병가였습니다. 기록한 뒤 해당 월을 다시 제출해 주세요.",
       "confirm": "되돌리기",
       "cancel": "그대로 두기"
+    },
+    "leave_panel": {
+      "title": "휴가, {from}~{to}",
+      "granted": "부여",
+      "taken": "사용 또는 예정",
+      "waiting": "승인 대기",
+      "waiting_hint": "승인되면 차감됩니다",
+      "left": "남음",
+      "days": "{days}일",
+      "none_yet": "이 휴가 연도에는 아직 기록된 휴무가 없습니다.",
+      "column_when": "언제",
+      "column_what": "내용",
+      "column_length": "시간",
+      "column_state": "상태",
+      "not_counted": "휴가 잔여에서 차감되지 않음",
+      "refused_because": "거절됨: {reason}"
     }
   }
 }

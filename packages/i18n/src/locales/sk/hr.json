@@ -35,7 +35,8 @@
       "sent_back_title": "Mesiac {month} vám bol vrátený",
       "reopened_title": "Mesiac {month} bol znova otvorený",
       "sent_back_by": "Vrátené: {name}, {date}.",
-      "sent_back_hint": "Opravte, čo je opísané, a mesiac odovzdajte znova."
+      "sent_back_hint": "Opravte, čo je opísané, a mesiac odovzdajte znova.",
+      "leave_account": "Dovolenka"
     },
     "team_time": {
       "title": "Čas tímu",
@@ -85,7 +86,8 @@
       "leave_left_hours": "Zostáva {amount} dovolenky",
       "behind_so_far": "{duration} manko za tento mesiac",
       "ahead_so_far": "{duration} nadčas za tento mesiac",
-      "timer_counted": "Beží časovač. Jeho doterajších {duration} je započítaných v údajoch a ďalej sa pripočítava; pred odovzdaním mesiaca ho zastavte."
+      "timer_counted": "Beží časovač. Jeho doterajších {duration} je započítaných v údajoch a ďalej sa pripočítava; pred odovzdaním mesiaca ho zastavte.",
+      "leave_left_hours_and_days": "Zostáva {hours} dovolenky ({days})"
     },
     "day_table": {
       "day": "Deň",
@@ -797,6 +799,22 @@
       "placeholder": "Piateho bol deň choroby. Zapíšte ho a potom mesiac odovzdajte znova.",
       "confirm": "Vrátiť",
       "cancel": "Nechať bezo zmeny"
+    },
+    "leave_panel": {
+      "title": "Dovolenka, od {from} do {to}",
+      "granted": "Pridelené",
+      "taken": "Vyčerpané alebo naplánované",
+      "waiting": "Čaká na schválenie",
+      "waiting_hint": "Odpočíta sa po schválení",
+      "left": "Zostáva",
+      "days": "Dni: {days}",
+      "none_yet": "V tomto dovolenkovom roku zatiaľ nie je zapísaná žiadna neprítomnosť.",
+      "column_when": "Kedy",
+      "column_what": "Čo",
+      "column_length": "Dĺžka",
+      "column_state": "Stav",
+      "not_counted": "Neodpočítava sa z dovolenky",
+      "refused_because": "Zamietnuté: {reason}"
     }
   }
 }

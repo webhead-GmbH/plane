@@ -35,7 +35,8 @@
       "sent_back_title": "{month} is naar je teruggestuurd",
       "reopened_title": "{month} is heropend",
       "sent_back_by": "Teruggestuurd door {name} op {date}.",
-      "sent_back_hint": "Pas aan wat er staat en lever de maand daarna opnieuw in."
+      "sent_back_hint": "Pas aan wat er staat en lever de maand daarna opnieuw in.",
+      "leave_account": "Verlofsaldo"
     },
     "team_time": {
       "title": "Teamtijd",
@@ -85,7 +86,8 @@
       "leave_left_hours": "Nog {amount} verlof over",
       "behind_so_far": "Tot nu toe deze maand {duration} achter",
       "ahead_so_far": "Tot nu toe deze maand {duration} voor",
-      "timer_counted": "Er loopt een timer. De {duration} tot nu toe telt al mee in de cijfers en loopt door; stop hem voordat je de maand inlevert."
+      "timer_counted": "Er loopt een timer. De {duration} tot nu toe telt al mee in de cijfers en loopt door; stop hem voordat je de maand inlevert.",
+      "leave_left_hours_and_days": "Nog {hours} verlof over ({days})"
     },
     "day_table": {
       "day": "Dag",
@@ -797,6 +799,22 @@
       "placeholder": "De 5e was een ziektedag. Registreer die en lever de maand daarna opnieuw in.",
       "confirm": "Terugsturen",
       "cancel": "Laten zoals het is"
+    },
+    "leave_panel": {
+      "title": "Verlof, {from} tot {to}",
+      "granted": "Toegekend",
+      "taken": "Opgenomen of gepland",
+      "waiting": "Wacht op goedkeuring",
+      "waiting_hint": "Gaat eraf zodra het is goedgekeurd",
+      "left": "Over",
+      "days": "{days, plural, one {# dag} other {# dagen}}",
+      "none_yet": "In dit verlofjaar is nog geen afwezigheid geregistreerd.",
+      "column_when": "Wanneer",
+      "column_what": "Wat",
+      "column_length": "Duur",
+      "column_state": "Stand van zaken",
+      "not_counted": "Gaat niet van het verlof af",
+      "refused_because": "Geweigerd: {reason}"
     }
   }
 }

@@ -35,7 +35,8 @@
       "sent_back_title": "{month} foi devolvido a você",
       "reopened_title": "{month} foi reaberto",
       "sent_back_by": "Devolvido por {name} em {date}.",
-      "sent_back_hint": "Corrija o que está descrito e entregue o mês novamente."
+      "sent_back_hint": "Corrija o que está descrito e entregue o mês novamente.",
+      "leave_account": "Férias"
     },
     "team_time": {
       "title": "Horas da equipe",
@@ -85,7 +86,8 @@
       "leave_left_hours": "Restam {amount} de férias",
       "behind_so_far": "{duration} atrasado neste mês",
       "ahead_so_far": "{duration} adiantado neste mês",
-      "timer_counted": "Um cronômetro está ativo. Os {duration} até agora já contam nos números e continuam somando; pare-o antes de entregar o mês."
+      "timer_counted": "Um cronômetro está ativo. Os {duration} até agora já contam nos números e continuam somando; pare-o antes de entregar o mês.",
+      "leave_left_hours_and_days": "Restam {hours} de férias ({days})"
     },
     "day_table": {
       "day": "Dia",
@@ -797,6 +799,22 @@
       "placeholder": "O dia 5 foi um dia de atestado. Registre e entregue o mês novamente.",
       "confirm": "Devolver",
       "cancel": "Manter como está"
+    },
+    "leave_panel": {
+      "title": "Férias, de {from} a {to}",
+      "granted": "Concedidas",
+      "taken": "Tiradas ou agendadas",
+      "waiting": "Aguardando aprovação",
+      "waiting_hint": "Será descontado quando aprovado",
+      "left": "Restantes",
+      "days": "{days, plural, one {# dia} other {# dias}}",
+      "none_yet": "Ainda não há ausências registradas neste ano de férias.",
+      "column_when": "Quando",
+      "column_what": "O quê",
+      "column_length": "Duração",
+      "column_state": "Situação",
+      "not_counted": "Não é descontado das férias",
+      "refused_because": "Recusada: {reason}"
     }
   }
 }

@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { useState } from "react";
 import { Download, MoreHorizontal } from "lucide-react";
 import { useParams, useSearchParams } from "react-router";
 import useSWR from "swr";
@@ -18,6 +19,7 @@ import { useTranslation } from "@plane/i18n";
 import { HrService, type THrMe } from "@/services/hr.service";
 // local imports
 import { HrManagerPage } from "./hr-manager-only";
+import { HrLeaveAccountModal } from "./leave-account-modal";
 import { HrMonthFigures } from "./month-figures";
 import { HrPeriodStepper } from "./period-stepper";
 import { formatMonthLabel, nextMonth, previousMonth } from "./utils";
@@ -94,6 +96,7 @@ function PersonMonth() {
 /** What the person sees on My time, with when they were at work and no way to change anything. */
 const PersonMonthFigures = ({ me }: { me: THrMe }) => {
   const { t } = useTranslation();
+  const [showLeave, setShowLeave] = useState(false);
   const { period, profile, contract } = me;
   const name = profile?.member_display_name ?? "";
 
@@ -109,7 +112,13 @@ const PersonMonthFigures = ({ me }: { me: THrMe }) => {
         <p className="text-13 text-tertiary">{t("hr.person_month.read_only", { name, page: t("hr.my_time.title") })}</p>
       </div>
 
-      <HrMonthFigures me={me} attendance={attendance} />
+      <HrMonthFigures me={me} attendance={attendance} onShowLeave={me.leave ? () => setShowLeave(true) : undefined} />
+      <HrLeaveAccountModal
+        isOpen={showLeave}
+        leave={me.leave}
+        schedule={me.schedule}
+        onClose={() => setShowLeave(false)}
+      />
 
       {contract?.records_attendance && attendance?.length === 0 ? (
         <p className="text-13 text-tertiary">{t("hr.person_month.no_attendance")}</p>

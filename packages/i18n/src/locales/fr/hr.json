@@ -35,7 +35,8 @@
       "sent_back_title": "{month} vous a été renvoyé",
       "reopened_title": "{month} a été rouvert",
       "sent_back_by": "Renvoyé par {name} le {date}.",
-      "sent_back_hint": "Corrigez ce qui est indiqué, puis remettez le mois à nouveau."
+      "sent_back_hint": "Corrigez ce qui est indiqué, puis remettez le mois à nouveau.",
+      "leave_account": "Solde de congés"
     },
     "team_time": {
       "title": "Temps de l’équipe",
@@ -85,7 +86,8 @@
       "leave_left_hours": "{amount} de congé restants",
       "behind_so_far": "{duration} de retard ce mois-ci",
       "ahead_so_far": "{duration} d'avance ce mois-ci",
-      "timer_counted": "Un chronomètre tourne. Ses {duration} jusqu’ici sont comptés dans les chiffres et continuent de s’ajouter ; arrêtez-le avant de remettre le mois."
+      "timer_counted": "Un chronomètre tourne. Ses {duration} jusqu’ici sont comptés dans les chiffres et continuent de s’ajouter ; arrêtez-le avant de remettre le mois.",
+      "leave_left_hours_and_days": "{hours} de congé restants ({days})"
     },
     "day_table": {
       "day": "Jour",
@@ -797,6 +799,22 @@
       "placeholder": "Le 5 était un jour de maladie. À saisir, puis remettre le mois à nouveau.",
       "confirm": "Renvoyer",
       "cancel": "Laisser tel quel"
+    },
+    "leave_panel": {
+      "title": "Congés, du {from} au {to}",
+      "granted": "Accordés",
+      "taken": "Pris ou réservés",
+      "waiting": "En attente d’approbation",
+      "waiting_hint": "Sera déduit une fois approuvé",
+      "left": "Restants",
+      "days": "{days, plural, one {# jour} other {# jours}}",
+      "none_yet": "Aucune absence enregistrée pour cette année de congés.",
+      "column_when": "Quand",
+      "column_what": "Quoi",
+      "column_length": "Durée",
+      "column_state": "Statut",
+      "not_counted": "Ne compte pas dans le solde de congés",
+      "refused_because": "Refusée : {reason}"
     }
   }
 }

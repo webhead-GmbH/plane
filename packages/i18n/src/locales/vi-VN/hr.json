@@ -35,7 +35,8 @@
       "sent_back_title": "{month} đã được trả lại cho bạn",
       "reopened_title": "{month} đã được mở lại",
       "sent_back_by": "{name} đã trả lại vào {date}.",
-      "sent_back_hint": "Hãy sửa những gì được nêu rồi nộp lại tháng."
+      "sent_back_hint": "Hãy sửa những gì được nêu rồi nộp lại tháng.",
+      "leave_account": "Nghỉ phép"
     },
     "team_time": {
       "title": "Thời gian của nhóm",
@@ -85,7 +86,8 @@
       "leave_left_hours": "Còn {amount} phép",
       "behind_so_far": "Thiếu {duration} trong tháng này",
       "ahead_so_far": "Dư {duration} trong tháng này",
-      "timer_counted": "Bộ đếm giờ đang chạy. {duration} tính đến giờ đã được cộng vào số liệu và tiếp tục tăng; hãy dừng nó trước khi nộp tháng."
+      "timer_counted": "Bộ đếm giờ đang chạy. {duration} tính đến giờ đã được cộng vào số liệu và tiếp tục tăng; hãy dừng nó trước khi nộp tháng.",
+      "leave_left_hours_and_days": "Còn {hours} phép ({days})"
     },
     "day_table": {
       "day": "Ngày",
@@ -797,6 +799,22 @@
       "placeholder": "Ngày 5 là ngày nghỉ ốm. Hãy ghi lại rồi nộp lại tháng.",
       "confirm": "Trả lại",
       "cancel": "Giữ nguyên"
+    },
+    "leave_panel": {
+      "title": "Nghỉ phép, từ {from} đến {to}",
+      "granted": "Được cấp",
+      "taken": "Đã nghỉ hoặc đã đặt",
+      "waiting": "Chờ phê duyệt",
+      "waiting_hint": "Sẽ bị trừ khi được duyệt",
+      "left": "Còn lại",
+      "days": "{days} ngày",
+      "none_yet": "Năm phép này chưa có lần vắng mặt nào được ghi.",
+      "column_when": "Khi nào",
+      "column_what": "Loại",
+      "column_length": "Thời lượng",
+      "column_state": "Tình trạng",
+      "not_counted": "Không trừ vào ngày phép",
+      "refused_because": "Bị từ chối: {reason}"
     }
   }
 }

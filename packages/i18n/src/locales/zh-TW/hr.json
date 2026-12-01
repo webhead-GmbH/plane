@@ -35,7 +35,8 @@
       "sent_back_title": "{month}已退回給你",
       "reopened_title": "{month}已重新開啟",
       "sent_back_by": "{name}於{date}退回。",
-      "sent_back_hint": "請更正所述內容，然後重新提交該月。"
+      "sent_back_hint": "請更正所述內容，然後重新提交該月。",
+      "leave_account": "假期"
     },
     "team_time": {
       "title": "團隊工時",
@@ -85,7 +86,8 @@
       "leave_left_hours": "剩餘假期 {amount}",
       "behind_so_far": "本月落後 {duration}",
       "ahead_so_far": "本月超出 {duration}",
-      "timer_counted": "有計時器正在執行。到目前為止的 {duration} 已計入數據，並會繼續累加；送出這個月份之前請先停止它。"
+      "timer_counted": "有計時器正在執行。到目前為止的 {duration} 已計入數據，並會繼續累加；送出這個月份之前請先停止它。",
+      "leave_left_hours_and_days": "剩餘假期 {hours}（{days}）"
     },
     "day_table": {
       "day": "日期",
@@ -797,6 +799,22 @@
       "placeholder": "5日是病假。請補登後再重新提交該月。",
       "confirm": "退回",
       "cancel": "維持不變"
+    },
+    "leave_panel": {
+      "title": "假期，{from}至{to}",
+      "granted": "已授予",
+      "taken": "已休或已排定",
+      "waiting": "等待核准",
+      "waiting_hint": "核准後將扣除",
+      "left": "剩餘",
+      "days": "{days}天",
+      "none_yet": "本假期年度尚無休假紀錄。",
+      "column_when": "時間",
+      "column_what": "類型",
+      "column_length": "時長",
+      "column_state": "狀態",
+      "not_counted": "不從假期餘額中扣除",
+      "refused_because": "已拒絕：{reason}"
     }
   }
 }

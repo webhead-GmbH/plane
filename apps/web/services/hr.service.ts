@@ -195,6 +195,26 @@ export type THrLeaveStanding = {
   /** Signed: somebody allowed leave in advance is over, and that is worth seeing. */
   remaining_minutes: number;
   is_final: boolean;
+  /** Leave asked for and not yet agreed. Not in `taken_minutes`: a refusal must not have to put it back. */
+  pending_minutes: number;
+  /** The time away recorded in this leave year, newest first, whether or not it came off the account. */
+  entries: THrLeaveEntry[];
+};
+
+/** One absence of a leave year, as the personal view lists it. */
+export type THrLeaveEntry = {
+  id: string;
+  absence_type_name: string;
+  absence_type_name_en: string;
+  start_date: string;
+  end_date: string;
+  granularity: number;
+  minutes_per_day: number | null;
+  total_minutes: number;
+  state: EHrAbsenceState;
+  /** Whether its reason comes off the leave account. Sick leave, for one, does not. */
+  draws_on_leave: boolean;
+  rejection_reason: string;
 };
 
 /** Everything the personal view needs, in one response. */

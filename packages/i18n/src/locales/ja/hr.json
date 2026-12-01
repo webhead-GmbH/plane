@@ -35,7 +35,8 @@
       "sent_back_title": "{month}が差し戻されました",
       "reopened_title": "{month}が再オープンされました",
       "sent_back_by": "{name}さんが{date}に差し戻しました。",
-      "sent_back_hint": "記載された内容を直してから、もう一度月を提出してください。"
+      "sent_back_hint": "記載された内容を直してから、もう一度月を提出してください。",
+      "leave_account": "休暇"
     },
     "team_time": {
       "title": "チームの勤怠",
@@ -85,7 +86,8 @@
       "leave_left_hours": "残りの休暇 {amount}",
       "behind_so_far": "今月は {duration} 不足",
       "ahead_so_far": "今月は {duration} 超過",
-      "timer_counted": "タイマーが動いています。ここまでの{duration}は数値に含まれ、引き続き加算されます。月を提出する前に停止してください。"
+      "timer_counted": "タイマーが動いています。ここまでの{duration}は数値に含まれ、引き続き加算されます。月を提出する前に停止してください。",
+      "leave_left_hours_and_days": "残りの休暇 {hours}（{days}）"
     },
     "day_table": {
       "day": "日付",
@@ -797,6 +799,22 @@
       "placeholder": "5日は病欠でした。登録してから、もう一度月を提出してください。",
       "confirm": "差し戻す",
       "cancel": "そのままにする"
+    },
+    "leave_panel": {
+      "title": "休暇、{from}〜{to}",
+      "granted": "付与",
+      "taken": "取得済みまたは予定",
+      "waiting": "承認待ち",
+      "waiting_hint": "承認されると差し引かれます",
+      "left": "残り",
+      "days": "{days}日",
+      "none_yet": "この休暇年度には、まだ休みの記録がありません。",
+      "column_when": "いつ",
+      "column_what": "内容",
+      "column_length": "時間",
+      "column_state": "状況",
+      "not_counted": "休暇の残りからは差し引かれません",
+      "refused_because": "却下: {reason}"
     }
   }
 }

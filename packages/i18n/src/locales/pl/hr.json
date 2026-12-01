@@ -35,7 +35,8 @@
       "sent_back_title": "Miesiąc {month} został Ci zwrócony",
       "reopened_title": "Miesiąc {month} został ponownie otwarty",
       "sent_back_by": "Zwrot: {name}, {date}.",
-      "sent_back_hint": "Popraw to, co opisano, i ponownie oddaj miesiąc."
+      "sent_back_hint": "Popraw to, co opisano, i ponownie oddaj miesiąc.",
+      "leave_account": "Urlop"
     },
     "team_time": {
       "title": "Czas zespołu",
@@ -85,7 +86,8 @@
       "leave_left_hours": "Pozostało {amount} urlopu",
       "behind_so_far": "{duration} zaległości w tym miesiącu",
       "ahead_so_far": "{duration} nadwyżki w tym miesiącu",
-      "timer_counted": "Działa licznik. Jego dotychczasowe {duration} jest już wliczone w dane i dalej się dolicza; zatrzymaj go, zanim oddasz miesiąc."
+      "timer_counted": "Działa licznik. Jego dotychczasowe {duration} jest już wliczone w dane i dalej się dolicza; zatrzymaj go, zanim oddasz miesiąc.",
+      "leave_left_hours_and_days": "Pozostało {hours} urlopu ({days})"
     },
     "day_table": {
       "day": "Dzień",
@@ -797,6 +799,22 @@
       "placeholder": "Piąty był dniem choroby. Wpisz go, a potem ponownie oddaj miesiąc.",
       "confirm": "Zwróć",
       "cancel": "Zostaw bez zmian"
+    },
+    "leave_panel": {
+      "title": "Urlop, od {from} do {to}",
+      "granted": "Przyznane",
+      "taken": "Wykorzystane lub zaplanowane",
+      "waiting": "Czeka na zatwierdzenie",
+      "waiting_hint": "Zostanie odliczone po zatwierdzeniu",
+      "left": "Pozostało",
+      "days": "Dni: {days}",
+      "none_yet": "W tym roku urlopowym nie zapisano jeszcze żadnej nieobecności.",
+      "column_when": "Kiedy",
+      "column_what": "Co",
+      "column_length": "Czas trwania",
+      "column_state": "Stan",
+      "not_counted": "Nie jest odliczane od urlopu",
+      "refused_because": "Odrzucona: {reason}"
     }
   }
 }
