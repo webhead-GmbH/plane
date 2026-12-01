@@ -31,7 +31,11 @@
       "show_first_month": "Afișați luna respectivă",
       "no_working_week": "Nu aveți încă o săptămână de lucru stabilită, așa că nu se așteaptă ore în nicio zi. Cereți-i celui care se ocupă de echipă să o completeze.",
       "no_working_week_manager": "Nu aveți încă o săptămână de lucru stabilită, așa că nu se așteaptă ore în nicio zi. Completați-o în înregistrarea dumneavoastră, la Persoane.",
-      "confirm_hand_in": "După ce predați luna {month}, nu îi mai puteți modifica orele, absențele sau prezența. Adresați-vă celui care se ocupă de echipă dacă e nevoie de o corecție."
+      "confirm_hand_in": "După ce predați luna {month}, nu îi mai puteți modifica orele, absențele sau prezența. Adresați-vă celui care se ocupă de echipă dacă e nevoie de o corecție.",
+      "sent_back_title": "Luna {month} v-a fost trimisă înapoi",
+      "reopened_title": "Luna {month} a fost redeschisă",
+      "sent_back_by": "Trimisă înapoi de {name} pe {date}.",
+      "sent_back_hint": "Corectați ce este descris, apoi predați din nou luna."
     },
     "team_time": {
       "title": "Timpul echipei",
@@ -48,7 +52,8 @@
         "try_again": "Vă rugăm să încercați din nou.",
         "agreed": "Aprobată",
         "closed": "Închisă",
-        "reopened": "Redeschisă"
+        "reopened": "Redeschisă",
+        "sent_back": "Luna a fost trimisă înapoi"
       },
       "earlier": "Mai devreme",
       "later": "Mai târziu",
@@ -117,7 +122,9 @@
       "needs_review": "Unele zile trebuie verificate înainte ca luna să poată fi închisă",
       "blocked_by_review": "Verificați acele zile",
       "month_running": "Luna nu s-a încheiat încă",
-      "waiting_for": "Se așteaptă ca {person} să predea luna"
+      "waiting_for": "Se așteaptă ca {person} să predea luna",
+      "send_back": "Trimite înapoi",
+      "agree_elsewhere": "Trebuie să aprobe altcineva"
     },
     "reopen": {
       "title": "Redeschideți {month}?",
@@ -229,7 +236,9 @@
       "pick_somebody_first": "Alegeți mai întâi pe cineva din listă",
       "pick_date_first": "Indicați data începerii",
       "nobody_matches_detail": "Doar persoanele care au deja cont aici pot primi o fișă de angajare. Conturile se creează în setările spațiului, la Membri.",
-      "everybody_added_detail": "Toate persoanele cu cont aici au deja o fișă de angajare."
+      "everybody_added_detail": "Toate persoanele cu cont aici au deja o fișă de angajare.",
+      "can_approve_own": "Poate aproba propria lună",
+      "can_approve_own_hint": "Aprobarea propriei luni nu este o a doua pereche de ochi, de aceea opțiunea este dezactivată, cu excepția cazului în care nimeni altcineva nu ar putea aproba. Trebuie să o activeze altcineva, iar acest lucru se înregistrează."
     },
     "arrangement": {
       "onsite_full_time": "La sediu, normă întreagă",
@@ -543,7 +552,10 @@
       "errors": {},
       "confirm_reopen_title": "O ștergeți dintr-o lună deja încheiată?",
       "confirm_reopen_body": "Luni deja predate sau închise pentru {person}: {months}. Ștergerea acestei absențe le trimite înapoi, ca să fie recalculate fără ea, iar apoi trebuie predate sau închise din nou.",
-      "delete_and_reopen": "Ștergeți și redeschideți"
+      "delete_and_reopen": "Ștergeți și redeschideți",
+      "confirm_record_reopen_title": "O adăugați într-o lună deja încheiată?",
+      "confirm_record_reopen_body": "Luni deja predate sau închise pentru {person}: {months}. Adăugarea acestei absențe le trimite înapoi, ca să fie recalculate cu ea. {person} primește o notificare și trebuie să le predea din nou.",
+      "record_and_reopen": "Adaugă și trimite înapoi"
     },
     "rates": {
       "title": "Cât valorează timpul lucrat de {person}",
@@ -734,7 +746,8 @@
         "closed": "închisă"
       },
       "last_manager": "Aceasta este singura persoană care se ocupă de echipă. Retragerea ar lăsa pe nimeni cu acces la vreo lună și pe nimeni să o redea. Numiți mai întâi pe altcineva.",
-      "leave_year_agreed": "Acest an de concediu este stabilit ca definitiv, deci nu mai poate fi modificat sau șters. Apăsați „Ajustați” pentru a înregistra o modificare împreună cu motivul."
+      "leave_year_agreed": "Acest an de concediu este stabilit ca definitiv, deci nu mai poate fi modificat sau șters. Apăsați „Ajustați” pentru a înregistra o modificare împreună cu motivul.",
+      "own_approval": "Nimeni nu își poate acorda singur dreptul de a aproba propria lună. Cereți altcuiva care se ocupă de echipă."
     },
     "detail": {
       "title": "Ore în detaliu",
@@ -776,6 +789,14 @@
       "under_a_minute": "sub un minut",
       "auto_stopped": "· oprit de sistem, trebuie corectat",
       "auto_stopped_hint": "Acest cronometru a rămas pornit, așa că sistemul l-a oprit la durata maximă permisă. Aceasta este o limită, nu timp lucrat. Corectați-l pe elementul de lucru înainte ca luna să fie predată."
+    },
+    "send_back": {
+      "title": "Trimiteți înapoi luna {month} a persoanei {person}?",
+      "body": "{person} află motivul și îl vede la luna sa. Corectează ce este descris, de exemplu înregistrând o zi liberă lipsă, apoi predă din nou luna. Până atunci nu se consideră predată.",
+      "label": "Ce trebuie corectat",
+      "placeholder": "Pe 5 a fost zi de boală. Înregistrați-o, apoi predați din nou luna.",
+      "confirm": "Trimite înapoi",
+      "cancel": "Lasă așa"
     }
   }
 }

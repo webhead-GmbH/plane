@@ -27,7 +27,18 @@ export type TNotificationIssueLite = {
   state_group: string | undefined;
 };
 
+/** A month sent back for correction, or reopened: the notification is about it, not about a work item. */
+export type TNotificationHrPeriod = {
+  id: string;
+  year: number;
+  month: number;
+  kind: "returned" | "reopened";
+  reason: string;
+};
+
 export type TNotificationData = {
+  /** Present instead of `issue` and `issue_activity` when the notification is about somebody's month. */
+  hr_period?: TNotificationHrPeriod;
   issue: TNotificationIssueLite | undefined;
   issue_activity: {
     id: string | undefined;

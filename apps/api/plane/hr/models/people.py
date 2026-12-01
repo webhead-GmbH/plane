@@ -60,6 +60,11 @@ class HrEmploymentProfile(HrBaseModel):
     # admin. Deliberately a flag here rather than a fourth workspace role: the
     # role integer is shared with upstream and is not ours to extend.
     is_hr_manager = models.BooleanField(default=False)
+    # Lets somebody who looks after the team also agree to their own month. Off by
+    # default: agreeing to your own hours is not a second pair of eyes, so it has
+    # to be given on purpose, by somebody else, and is recorded when it is.
+    # Meaningless without `is_hr_manager`, since only managers agree to months.
+    can_approve_own_month = models.BooleanField(default=False)
     # Read-only for HR: personal hours stop being attributed once someone leaves,
     # but their closed periods stay readable.
     is_active = models.BooleanField(default=True)

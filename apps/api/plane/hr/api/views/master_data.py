@@ -53,6 +53,7 @@ from plane.hr.permissions import (
     MANAGER,
     SELF,
     hr_permission,
+    is_instance_admin,
     readable_profile_or_none,
     visible_profiles,
 )
@@ -163,6 +164,23 @@ class HrEmploymentProfileEndpoint(HrWorkspaceConfigEndpoint):
         was_manager = row.is_hr_manager
         becomes_manager = serializer.validated_data.get("is_hr_manager", was_manager)
         stays_employed = serializer.validated_data.get("is_active", row.is_active)
+        was_self_approver = row.can_approve_own_month
+        becomes_self_approver = serializer.validated_data.get("can_approve_own_month", was_self_approver)
+
+        # The right to agree to one's own month has to be somebody else's decision.
+        # Without that, the control it loosens is one anybody who looks after the team
+        # can undo for themselves in one click. An instance administrator is the one
+        # authority above the module and may, which is also how the very first
+        # manager of a new installation can be set up.
+        own = getattr(request, "hr_profile", None)
+        if (
+            becomes_self_approver
+            and not was_self_approver
+            and own is not None
+            and own.pk == row.pk
+            and not is_instance_admin(request.user)
+        ):
+            return Response(_OWN_APPROVAL, status=status.HTTP_403_FORBIDDEN)
 
         # Two different edits reach the same place. Taking the flag away is the
         # obvious one; marking the only person who holds it as having left is the
@@ -185,6 +203,16 @@ class HrEmploymentProfileEndpoint(HrWorkspaceConfigEndpoint):
                 # were dropped from, only catch up when each work item syncs again.
                 member_id = str(row.member_id)
                 transaction.on_commit(lambda: resync_member_to_crm.delay(member_id))
+
+        if was_self_approver != row.can_approve_own_month:
+            record(
+                row,
+                request.user,
+                row,
+                "hr_self_approval_granted" if row.can_approve_own_month else "hr_self_approval_withdrawn",
+                {"can_approve_own_month": {"from": was_self_approver, "to": row.can_approve_own_month}},
+                request=request,
+            )
 
         if was_manager != becomes_manager:
             # Filed like any other change to somebody's record, because it is one —
@@ -218,6 +246,13 @@ class HrEmploymentProfileEndpoint(HrWorkspaceConfigEndpoint):
         row.save()
         return Response(self.serializer_class(row).data, status=status.HTTP_200_OK)
 
+
+_OWN_APPROVAL = {
+    "error": (
+        "Nobody can give themselves the right to agree to their own month. Ask somebody else who looks after the team."
+    ),
+    "reason": "own_approval",
+}
 
 _LAST_MANAGER = {
     "error": (

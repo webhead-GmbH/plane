@@ -132,3 +132,21 @@ def can_approve(request, profile):
         return False
     own = getattr(request, "hr_profile", None)
     return not (own is not None and own.pk == profile.pk)
+
+
+def can_approve_month(request, profile):
+    """Whether this caller may agree to that person's month.
+
+    The rule above, with one exception made on purpose and on the record: somebody
+    who looks after the team and has been given `can_approve_own_month` may agree
+    to their own month. For a team with a single manager the alternative is a month
+    nobody can ever agree to, which is a worse outcome than a decision made by the
+    person it concerns — but it has to be somebody else's decision to allow it, so
+    the flag cannot be given to oneself (see the profile endpoint).
+    """
+    if not getattr(request, "hr_is_manager", False):
+        return False
+    own = getattr(request, "hr_profile", None)
+    if own is None or own.pk != profile.pk:
+        return True
+    return bool(own.can_approve_own_month)

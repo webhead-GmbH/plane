@@ -119,6 +119,11 @@ export const HrAbsencesRoot = observer(function HrAbsencesRoot() {
   const [removing, setRemoving] = useState<THrAbsence | null>(null);
   // Set once the server has said the absence is in a settled month: asked again, naming it.
   const [reopenMonths, setReopenMonths] = useState<string[] | null>(null);
+  // An absence being recorded into months that were handed in or closed, waiting on a yes
+  // to sending those months back: kept whole so the answer does not mean typing it again.
+  const [recordingIntoSettled, setRecordingIntoSettled] = useState<{ draft: TAbsenceDraft; months: string[] } | null>(
+    null
+  );
   const [refusing, setRefusing] = useState<THrAbsence | null>(null);
   const [recording, setRecording] = useState(false);
   const [editing, setEditing] = useState<THrAbsence | null>(null);
@@ -156,17 +161,22 @@ export const HrAbsencesRoot = observer(function HrAbsencesRoot() {
     setMonth(nextMonthNumber);
   };
 
-  const handleSave = async (draft: TAbsenceDraft) => {
+  const handleSave = async (draft: TAbsenceDraft, reopen = false) => {
     setIsBusy(true);
     try {
       if (editing) await hrService.updateAbsence(editing.id, { ...draft });
-      else await hrService.createAbsence({ ...draft });
+      else await hrService.createAbsence({ ...draft }, reopen);
       await mutate();
       setRecording(false);
       setEditing(null);
+      setRecordingIntoSettled(null);
       setToast({ type: "success", title: t("hr.absences.toasts.saved") });
     } catch (failure) {
-      complain(failure);
+      // Whoever looks after the team is told which months it would send back, as when
+      // deleting one, and asked. Anybody else just gets the refusal.
+      const months = !editing && !reopen ? monthsToReopen(failure) : null;
+      if (months) setRecordingIntoSettled({ draft, months });
+      else complain(failure);
     } finally {
       setIsBusy(false);
     }
@@ -325,6 +335,14 @@ export const HrAbsencesRoot = observer(function HrAbsencesRoot() {
         onRemove={() => void handleRemove()}
         onCloseTypes={() => setManagingTypes(false)}
         onTypesChanged={() => refreshTypes()}
+      />
+
+      <RecordIntoSettledDialog
+        pending={recordingIntoSettled}
+        people={roster}
+        isBusy={isBusy}
+        onClose={() => setRecordingIntoSettled(null)}
+        onConfirm={() => recordingIntoSettled && void handleSave(recordingIntoSettled.draft, true)}
       />
 
       <AbsencesList
@@ -496,6 +514,43 @@ const RemoveAbsenceDialog = ({ removing, reopenMonths, people, isBusy, onClose, 
         default: t(reopenMonths ? "hr.absences.delete_and_reopen" : "hr.absences.delete"),
         loading: t("hr.absences.removing"),
       }}
+      secondaryButtonText={t("common.cancel")}
+    />
+  );
+};
+
+type TRecordIntoSettledProps = {
+  pending: { draft: TAbsenceDraft; months: string[] } | null;
+  people: THrEmploymentProfile[];
+  isBusy: boolean;
+  onClose: () => void;
+  onConfirm: () => void;
+};
+
+/**
+ * Recording an absence into months that have been handed in or closed, saying plainly
+ * that they go back, and that their person is told, before it happens.
+ */
+const RecordIntoSettledDialog = ({ pending, people, isBusy, onClose, onConfirm }: TRecordIntoSettledProps) => {
+  const { t, currentLocale } = useTranslation();
+  const person = pending ? nameOf(people, pending.draft.profile_id) : "";
+  const months = pending
+    ? listOf(
+        pending.months.map((month) => formatMonthLabel(month, currentLocale)),
+        currentLocale
+      )
+    : "";
+
+  return (
+    <ConfirmDialog
+      isOpen={pending !== null}
+      handleClose={onClose}
+      handleSubmit={onConfirm}
+      isSubmitting={isBusy}
+      variant="warning"
+      title={t("hr.absences.confirm_record_reopen_title")}
+      content={t("hr.absences.confirm_record_reopen_body", { person, months })}
+      primaryButtonText={{ default: t("hr.absences.record_and_reopen"), loading: t("common.saving") }}
       secondaryButtonText={t("common.cancel")}
     />
   );

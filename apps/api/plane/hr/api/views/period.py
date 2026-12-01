@@ -33,7 +33,7 @@ from plane.hr.services.refusal import Refused
 from plane.hr.permissions import (
     MANAGER,
     SELF,
-    can_approve,
+    can_approve_month,
     hr_permission,
     readable_profile_or_none,
     resolve_hr_context,
@@ -41,7 +41,7 @@ from plane.hr.permissions import (
 )
 from plane.hr.services.attendance import telework_days_in_year
 from plane.hr.services.leave import standing as leave_standing
-from plane.hr.services.closing import TransitionRefused, approve, lock, reopen, submit
+from plane.hr.services.closing import TransitionRefused, approve, lock, reopen, send_back, submit
 from plane.hr.services.ledger import (
     counted_through_for,
     has_running_timer,
@@ -351,12 +351,32 @@ class HrPeriodApproveEndpoint(_TransitionEndpoint):
         period = self._period_or_none(request, pk)
         if period is None:
             return Response({"error": "No such month."}, status=status.HTTP_404_NOT_FOUND)
-        if not can_approve(request, period.profile):
+        if not can_approve_month(request, period.profile):
             return Response(
-                {"error": "Approving your own month is not a decision. Ask someone else."},
+                {
+                    "error": "Approving your own month is not a decision. Ask someone else.",
+                    "reason": "own_month",
+                },
                 status=status.HTTP_403_FORBIDDEN,
             )
         return self._run(request, period, approve)
+
+
+class HrPeriodReturnEndpoint(_TransitionEndpoint):
+    """Send a month that was handed in (or agreed) back to its person, with the reason.
+
+    Open to anybody who looks after the team, for their own month as well: sending
+    something back is not a decision in anyone's favour, so the rule about not
+    agreeing to your own month does not apply. The person is told why, and hands
+    the month in again once it is right.
+    """
+
+    @hr_permission(MANAGER)
+    def post(self, request, pk):
+        period = self._period_or_none(request, pk)
+        if period is None:
+            return Response({"error": "No such month."}, status=status.HTTP_404_NOT_FOUND)
+        return self._run(request, period, send_back, reason=request.data.get("reason", ""))
 
 
 class HrPeriodLockEndpoint(_TransitionEndpoint):
@@ -402,6 +422,9 @@ class HrOverviewEndpoint(BaseAPIView):
             payload["member_display_name"] = profile.member.display_name
             payload["needs_review"] = HrPeriodDay.objects.filter(period_id=period.id, needs_review=True).exists()
             payload["has_running_timer"] = has_running_timer(profile, year, month)
+            # Asked here rather than guessed by the screen, because it turns on a flag
+            # on the reader's own record that the screen cannot see.
+            payload["can_agree"] = can_approve_month(request, profile)
             rows.append(payload)
 
         return Response({"year": year, "month": month, "rows": rows}, status=status.HTTP_200_OK)

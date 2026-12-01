@@ -95,6 +95,16 @@ class HrPeriod(HrBaseModel):
     )
     reopened_at = models.DateTimeField(null=True, blank=True)
     reopen_reason = models.TextField(blank=True, default="")
+    # Why a month that was handed in or agreed was put back for correction, and who
+    # did it. Kept on the month, not only in the audit log, because the person has
+    # to be told what to put right: the log is for whoever audits, this is for the
+    # employee reading their own month. Cleared when the month is handed in again —
+    # the log keeps every one.
+    returned_by = models.ForeignKey(
+        "db.User", on_delete=models.SET_NULL, null=True, blank=True, related_name="hr_returned_periods"
+    )
+    returned_at = models.DateTimeField(null=True, blank=True)
+    return_reason = models.TextField(blank=True, default="")
 
     def __str__(self):
         return f"{self.profile_id} {self.period_start:%Y-%m}"

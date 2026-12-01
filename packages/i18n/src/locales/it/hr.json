@@ -31,7 +31,11 @@
       "show_first_month": "Mostra quel mese",
       "no_working_week": "Non è ancora impostata una settimana lavorativa per Lei, quindi non sono previste ore in nessun giorno. Chieda a chi segue il team di compilarla.",
       "no_working_week_manager": "Non è ancora impostata una settimana lavorativa per Lei, quindi non sono previste ore in nessun giorno. La compili nel Suo rapporto, in Persone.",
-      "confirm_hand_in": "Una volta consegnato {month}, non potrà più modificarne le ore, le assenze o le presenze. Si rivolga a chi segue il team se qualcosa va corretto."
+      "confirm_hand_in": "Una volta consegnato {month}, non potrà più modificarne le ore, le assenze o le presenze. Si rivolga a chi segue il team se qualcosa va corretto.",
+      "sent_back_title": "{month} ti è stato rimandato indietro",
+      "reopened_title": "{month} è stato riaperto",
+      "sent_back_by": "Rimandato indietro da {name} il {date}.",
+      "sent_back_hint": "Correggi quanto indicato, poi consegna di nuovo il mese."
     },
     "team_time": {
       "title": "Tempo del team",
@@ -48,7 +52,8 @@
         "try_again": "Riprovi, per favore.",
         "agreed": "Approvato",
         "closed": "Chiuso",
-        "reopened": "Riaperto"
+        "reopened": "Riaperto",
+        "sent_back": "Il mese è stato rimandato indietro"
       },
       "earlier": "Precedente",
       "later": "Successivo",
@@ -117,7 +122,9 @@
       "needs_review": "Alcuni giorni vanno controllati prima che il mese possa essere chiuso",
       "blocked_by_review": "Controlla quei giorni",
       "month_running": "Il mese non è ancora finito",
-      "waiting_for": "In attesa che {person} consegni il mese"
+      "waiting_for": "In attesa che {person} consegni il mese",
+      "send_back": "Rimanda indietro",
+      "agree_elsewhere": "Deve approvarlo qualcun altro"
     },
     "reopen": {
       "title": "Riaprire {month}?",
@@ -229,7 +236,9 @@
       "pick_somebody_first": "Scegli prima qualcuno dall’elenco",
       "pick_date_first": "Indica la data di inizio",
       "nobody_matches_detail": "Solo chi ha già un account qui può avere una scheda dipendente. Gli account si creano nelle impostazioni dello spazio, in Membri.",
-      "everybody_added_detail": "Tutti coloro che hanno un account qui hanno già una scheda dipendente."
+      "everybody_added_detail": "Tutti coloro che hanno un account qui hanno già una scheda dipendente.",
+      "can_approve_own": "Può approvare il proprio mese",
+      "can_approve_own_hint": "Approvare il proprio mese non è un secondo controllo, quindi questa opzione resta disattivata a meno che nessun altro possa approvarlo. Deve attivarla qualcun altro e la modifica viene registrata."
     },
     "arrangement": {
       "onsite_full_time": "In sede, tempo pieno",
@@ -543,7 +552,10 @@
       "errors": {},
       "confirm_reopen_title": "Eliminarla da un mese già definito?",
       "confirm_reopen_body": "Mesi già consegnati o chiusi per {person}: {months}. Eliminando questa assenza tornano indietro per essere ricalcolati senza di essa, e poi dovranno essere consegnati o chiusi di nuovo.",
-      "delete_and_reopen": "Elimina e riapri"
+      "delete_and_reopen": "Elimina e riapri",
+      "confirm_record_reopen_title": "Aggiungerla a un mese già chiuso?",
+      "confirm_record_reopen_body": "Mesi già consegnati o chiusi per {person}: {months}. Aggiungendo questa assenza tornano indietro per essere ricalcolati con essa. {person} viene avvisato e dovrà consegnarli di nuovo.",
+      "record_and_reopen": "Aggiungi e rimanda indietro"
     },
     "rates": {
       "title": "Quanto vale il tempo di {person}",
@@ -734,7 +746,8 @@
         "closed": "chiuso"
       },
       "last_manager": "È l’unica persona che segue il team. Toglierglielo lascerebbe nessuno in grado di raggiungere un mese, né di restituirlo. Nomina prima qualcun altro.",
-      "leave_year_agreed": "Questo anno di ferie è definitivo, perciò non si può più modificare né eliminare. Prema Rettifica per registrare una variazione con il suo motivo."
+      "leave_year_agreed": "Questo anno di ferie è definitivo, perciò non si può più modificare né eliminare. Prema Rettifica per registrare una variazione con il suo motivo.",
+      "own_approval": "Nessuno può darsi da solo il diritto di approvare il proprio mese. Chiedi a qualcun altro che segue il team."
     },
     "detail": {
       "title": "Ore in dettaglio",
@@ -776,6 +789,14 @@
       "under_a_minute": "meno di un minuto",
       "auto_stopped": "· fermato dal sistema, va corretto",
       "auto_stopped_hint": "Questo timer è rimasto in funzione, perciò il sistema lo ha fermato alla durata massima consentita. È un limite, non tempo lavorato. Lo corregga sull’elemento di lavoro prima che il mese venga consegnato."
+    },
+    "send_back": {
+      "title": "Rimandare indietro {month} di {person}?",
+      "body": "{person} riceve il motivo e lo vede sul proprio mese. Corregge quanto descritto, ad esempio registrando un giorno di assenza mancante, e poi consegna di nuovo il mese. Fino ad allora non risulta consegnato.",
+      "label": "Cosa va corretto",
+      "placeholder": "Il 5 era un giorno di malattia. Va registrato, poi il mese va consegnato di nuovo.",
+      "confirm": "Rimanda indietro",
+      "cancel": "Lascia com’è"
     }
   }
 }

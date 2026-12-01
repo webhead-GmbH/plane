@@ -47,6 +47,21 @@ class HrEmploymentProfileSerializer(HrBaseSerializer):
     crm_staff_id = serializers.SerializerMethodField()
     crm_link = serializers.SerializerMethodField()
 
+    def validate(self, data):
+        # Agreeing to months is something only somebody who looks after the team does,
+        # so the right to agree to one's own cannot exist without that. Taking the
+        # manager flag away takes it with it, rather than leaving it to come back to
+        # life the next time the flag is given.
+        is_manager = data.get("is_hr_manager", self.instance.is_hr_manager if self.instance else False)
+        if not is_manager:
+            if data.get("can_approve_own_month"):
+                raise serializers.ValidationError(
+                    {"can_approve_own_month": ["Only somebody who looks after the team can agree to months."]}
+                )
+            if "is_hr_manager" in data:
+                data["can_approve_own_month"] = False
+        return data
+
     def get_crm_staff_id(self, profile):
         return crm_link_for(profile).get("staff_id")
 
@@ -74,6 +89,7 @@ class HrEmploymentProfileSerializer(HrBaseSerializer):
             "hire_date",
             "exit_date",
             "is_hr_manager",
+            "can_approve_own_month",
             "is_active",
             "crm_staff_id",
             "crm_link",
@@ -455,6 +471,7 @@ class HrPeriodDaySerializer(HrBaseSerializer):
 
 class HrPeriodSerializer(HrBaseSerializer):
     member_display_name = serializers.CharField(source="profile.member.display_name", read_only=True)
+    returned_by_name = serializers.CharField(source="returned_by.display_name", read_only=True, default="")
 
     class Meta:
         model = HrPeriod
@@ -484,5 +501,8 @@ class HrPeriodSerializer(HrBaseSerializer):
             "locked_at",
             "reopened_at",
             "reopen_reason",
+            "returned_at",
+            "returned_by_name",
+            "return_reason",
         ]
         read_only_fields = fields

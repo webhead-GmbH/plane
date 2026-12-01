@@ -6,7 +6,7 @@
 
 import { useState } from "react";
 import { observer } from "mobx-react";
-import { useNavigate, useParams } from "react-router";
+import { useNavigate, useParams, useSearchParams } from "react-router";
 import {
   CalendarDays,
   CalendarOff,
@@ -33,7 +33,7 @@ import { EmptyStateCompact } from "@plane/blocks/empty-state";
 import { Loader } from "@plane/blocks/skeleton";
 import { setToast } from "@plane/blocks/toast";
 // local imports
-import { HrService, type THrMe, type THrPeriod } from "@/services/hr.service";
+import { EHrPeriodState, HrService, type THrMe, type THrPeriod } from "@/services/hr.service";
 import { HrDayEntriesModal } from "./day-entries-modal";
 import { HrMonthFigures } from "./month-figures";
 import { HrOpeningBalanceModal } from "./opening-balance-modal";
@@ -81,7 +81,14 @@ export const MyTimeRoot = observer(function MyTimeRoot() {
   const now = new Date();
   // Recording time is about today, so the button opens today rather than asking.
   const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-  const [[year, month], setMonth] = useState<[number, number]>([now.getFullYear(), now.getMonth() + 1]);
+  // A link can name the month, as the notification about a month sent back does.
+  const [searchParams] = useSearchParams();
+  const [[year, month], setMonth] = useState<[number, number]>(() => {
+    const asked = searchParams.get("month");
+    return asked && /^\d{4}-(0[1-9]|1[0-2])$/.test(asked)
+      ? [Number(asked.slice(0, 4)), Number(asked.slice(5, 7))]
+      : [now.getFullYear(), now.getMonth() + 1];
+  });
   const [isBusy, setIsBusy] = useState(false);
   const [openDay, setOpenDay] = useState<string | null>(null);
   const [showOpening, setShowOpening] = useState(false);
@@ -261,6 +268,7 @@ const MonthBody = ({ me, viewedMonth, onPickDay, onShowMonth }: TMonthBodyProps)
 
   return (
     <>
+      <CorrectionNote period={me.period} monthLabel={formatMonthLabel(`${viewedMonth}-01`, currentLocale)} />
       {noWorkingWeek ? (
         <p className="flex items-center gap-1.5 rounded-md border border-subtle px-4 py-3 text-13 text-warning-primary">
           <TriangleAlert className="size-4 shrink-0" aria-hidden />
@@ -269,6 +277,44 @@ const MonthBody = ({ me, viewedMonth, onPickDay, onShowMonth }: TMonthBodyProps)
       ) : null}
       <HrMonthFigures me={me} onPickDay={onPickDay} />
     </>
+  );
+};
+
+/**
+ * Why a month is back with its person, where it is.
+ *
+ * Shown on the month itself as well as in the bell: the notification is read once
+ * and dismissed, and this is what is still there when the person comes back to put
+ * it right. It goes when the month is handed in again.
+ */
+const CorrectionNote = ({ period, monthLabel }: { period: THrPeriod | null; monthLabel: string }) => {
+  const { t, currentLocale } = useTranslation();
+  if (!period) return null;
+
+  const isReopened = period.state === EHrPeriodState.REOPENED;
+  const isReturned = period.state === EHrPeriodState.OPEN && Boolean(period.return_reason);
+  if (!isReopened && !isReturned) return null;
+
+  const reason = isReopened ? period.reopen_reason : period.return_reason;
+  const at = isReopened ? period.reopened_at : period.returned_at;
+
+  return (
+    <div role="status" className="flex flex-col gap-1.5 rounded-md border border-subtle bg-warning-subtle px-4 py-3">
+      <p className="flex items-center gap-1.5 text-13 font-medium text-warning-primary">
+        <TriangleAlert className="size-4 shrink-0" aria-hidden />
+        {t(isReopened ? "hr.my_time.reopened_title" : "hr.my_time.sent_back_title", { month: monthLabel })}
+      </p>
+      {reason ? <p className="text-13 whitespace-pre-line text-primary">{reason}</p> : null}
+      <p className="text-13 text-tertiary">
+        {!isReopened && period.returned_by_name && at
+          ? t("hr.my_time.sent_back_by", {
+              name: period.returned_by_name,
+              date: formatDayWithYear(at.slice(0, 10), currentLocale),
+            })
+          : null}{" "}
+        {t("hr.my_time.sent_back_hint")}
+      </p>
+    </div>
   );
 };
 

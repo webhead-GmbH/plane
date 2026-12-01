@@ -31,7 +31,11 @@
       "show_first_month": "Diesen Monat anzeigen",
       "no_working_week": "Für Sie ist noch keine Arbeitswoche hinterlegt, daher werden an keinem Tag Stunden erwartet. Bitten Sie die Teamleitung, sie einzutragen.",
       "no_working_week_manager": "Für Sie ist noch keine Arbeitswoche hinterlegt, daher werden an keinem Tag Stunden erwartet. Tragen Sie sie unter „Personen“ in Ihrem Datensatz ein.",
-      "confirm_hand_in": "Wenn {month} eingereicht ist, können Sie die Stunden, Abwesenheiten und Anwesenheiten dieses Monats nicht mehr selbst ändern. Wenden Sie sich an die Teamleitung, wenn etwas korrigiert werden muss."
+      "confirm_hand_in": "Wenn {month} eingereicht ist, können Sie die Stunden, Abwesenheiten und Anwesenheiten dieses Monats nicht mehr selbst ändern. Wenden Sie sich an die Teamleitung, wenn etwas korrigiert werden muss.",
+      "sent_back_title": "{month} wurde an Sie zurückgegeben",
+      "reopened_title": "{month} wurde wieder geöffnet",
+      "sent_back_by": "Zurückgegeben von {name} am {date}.",
+      "sent_back_hint": "Bitte korrigieren Sie, was dort steht, und reichen Sie den Monat dann erneut ein."
     },
     "team_time": {
       "title": "Teamzeit",
@@ -48,7 +52,8 @@
         "try_again": "Bitte versuchen Sie es erneut.",
         "agreed": "Genehmigt",
         "closed": "Abgeschlossen",
-        "reopened": "Wieder geöffnet"
+        "reopened": "Wieder geöffnet",
+        "sent_back": "Der Monat wurde zurückgegeben"
       },
       "earlier": "Früher",
       "later": "Später",
@@ -117,7 +122,9 @@
       "needs_review": "Einige Tage müssen geprüft werden, bevor dieser Monat abgeschlossen werden kann",
       "blocked_by_review": "Diese Tage prüfen",
       "month_running": "Der Monat läuft noch",
-      "waiting_for": "Wartet darauf, dass {person} den Monat einreicht"
+      "waiting_for": "Wartet darauf, dass {person} den Monat einreicht",
+      "send_back": "Zurückgeben",
+      "agree_elsewhere": "Das muss jemand anderes genehmigen"
     },
     "reopen": {
       "title": "{month} wieder öffnen?",
@@ -229,7 +236,9 @@
       "pick_somebody_first": "Wählen Sie zuerst jemanden aus der Liste",
       "pick_date_first": "Geben Sie das Eintrittsdatum an",
       "nobody_matches_detail": "Nur Personen mit einem Konto hier können einen Personaldatensatz bekommen. Konten werden in den Workspace-Einstellungen unter Mitglieder angelegt.",
-      "everybody_added_detail": "Alle mit einem Konto hier haben bereits einen Personaldatensatz."
+      "everybody_added_detail": "Alle mit einem Konto hier haben bereits einen Personaldatensatz.",
+      "can_approve_own": "Darf den eigenen Monat genehmigen",
+      "can_approve_own_hint": "Den eigenen Monat zu genehmigen ist keine Kontrolle durch eine zweite Person. Deshalb ist diese Option nur für den Fall gedacht, dass sonst niemand genehmigen könnte. Sie muss von jemand anderem eingeschaltet werden und wird protokolliert."
     },
     "arrangement": {
       "onsite_full_time": "Vor Ort, Vollzeit",
@@ -543,7 +552,10 @@
       "errors": {},
       "confirm_reopen_title": "Aus einem bereits erledigten Monat löschen?",
       "confirm_reopen_body": "Bereits eingereichte oder abgeschlossene Monate von {person}: {months}. Wenn Sie diese Abwesenheit löschen, gehen sie zurück und werden ohne sie neu berechnet; danach müssen sie erneut eingereicht oder abgeschlossen werden.",
-      "delete_and_reopen": "Löschen und wieder öffnen"
+      "delete_and_reopen": "Löschen und wieder öffnen",
+      "confirm_record_reopen_title": "In einen bereits abgeschlossenen Monat eintragen?",
+      "confirm_record_reopen_body": "Bereits eingereichte oder abgeschlossene Monate von {person}: {months}. Wenn Sie diese Abwesenheit eintragen, gehen sie zurück und werden mit ihr neu berechnet. {person} wird informiert und muss sie erneut einreichen.",
+      "record_and_reopen": "Eintragen und zurückgeben"
     },
     "rates": {
       "title": "Was die Zeit von {person} wert ist",
@@ -734,7 +746,8 @@
         "closed": "abgeschlossen"
       },
       "last_manager": "Das ist die einzige Person, die das Team betreut. Wird ihr das entzogen, kommt niemand mehr an irgendeinen Monat heran — und niemand kann es zurückgeben. Machen Sie zuerst jemand anderen zur Teamleitung.",
-      "leave_year_agreed": "Dieses Urlaubsjahr ist endgültig festgehalten, deshalb lässt es sich nicht mehr bearbeiten oder löschen. Klicken Sie auf Anpassen, um eine Änderung mit ihrem Grund zu erfassen."
+      "leave_year_agreed": "Dieses Urlaubsjahr ist endgültig festgehalten, deshalb lässt es sich nicht mehr bearbeiten oder löschen. Klicken Sie auf Anpassen, um eine Änderung mit ihrem Grund zu erfassen.",
+      "own_approval": "Niemand kann sich selbst das Recht geben, den eigenen Monat zu genehmigen. Bitten Sie jemand anderen, der das Team betreut."
     },
     "detail": {
       "title": "Stunden im Detail",
@@ -776,6 +789,14 @@
       "under_a_minute": "unter einer Minute",
       "auto_stopped": "· vom System beendet, muss korrigiert werden",
       "auto_stopped_hint": "Dieser Timer lief weiter, deshalb hat das System ihn bei der längsten zulässigen Dauer beendet. Das ist eine Obergrenze, keine gearbeitete Zeit. Korrigieren Sie ihn auf dem Arbeitspaket, bevor der Monat eingereicht wird."
+    },
+    "send_back": {
+      "title": "Den Monat {month} von {person} zurückgeben?",
+      "body": "{person} erfährt den Grund und sieht ihn im eigenen Monat. Die Person korrigiert, was beschrieben ist, zum Beispiel indem sie einen fehlenden freien Tag einträgt, und reicht den Monat dann erneut ein. Bis dahin gilt er nicht als eingereicht.",
+      "label": "Was korrigiert werden muss",
+      "placeholder": "Der 5. war ein Krankheitstag. Bitte eintragen und den Monat dann erneut einreichen.",
+      "confirm": "Zurückgeben",
+      "cancel": "So lassen"
     }
   }
 }

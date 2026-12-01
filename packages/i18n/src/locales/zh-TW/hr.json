@@ -31,7 +31,11 @@
       "show_first_month": "顯示該月",
       "no_working_week": "尚未為您設定工作週，因此任何一天都沒有預期工時。請聯繫團隊負責人填寫。",
       "no_working_week_manager": "尚未為您設定工作週，因此任何一天都沒有預期工時。請在「人員」中為自己的記錄填寫。",
-      "confirm_hand_in": "{month} 送出後，您就不能自行更改這個月的工時、請假和出勤。如需更正，請聯繫團隊負責人。"
+      "confirm_hand_in": "{month} 送出後，您就不能自行更改這個月的工時、請假和出勤。如需更正，請聯繫團隊負責人。",
+      "sent_back_title": "{month}已退回給你",
+      "reopened_title": "{month}已重新開啟",
+      "sent_back_by": "{name}於{date}退回。",
+      "sent_back_hint": "請更正所述內容，然後重新提交該月。"
     },
     "team_time": {
       "title": "團隊工時",
@@ -48,7 +52,8 @@
         "try_again": "請再試一次。",
         "agreed": "已核准",
         "closed": "已結算",
-        "reopened": "已重新開啟"
+        "reopened": "已重新開啟",
+        "sent_back": "該月已退回"
       },
       "earlier": "更早",
       "later": "更晚",
@@ -117,7 +122,9 @@
       "needs_review": "有幾天需要查看，這個月份才能結算",
       "blocked_by_review": "查看這些日期",
       "month_running": "本月尚未結束",
-      "waiting_for": "等待 {person} 送出這個月份"
+      "waiting_for": "等待 {person} 送出這個月份",
+      "send_back": "退回",
+      "agree_elsewhere": "需要由其他人核准"
     },
     "reopen": {
       "title": "要重新開啟 {month} 嗎？",
@@ -229,7 +236,9 @@
       "pick_somebody_first": "請先從清單中選擇一個人",
       "pick_date_first": "請填寫到職日期",
       "nobody_matches_detail": "只有已在此擁有帳號的人才能建立僱傭記錄。帳號在工作區設定的成員中建立。",
-      "everybody_added_detail": "所有擁有帳號的人都已有僱傭記錄。"
+      "everybody_added_detail": "所有擁有帳號的人都已有僱傭記錄。",
+      "can_approve_own": "可核准自己的月份",
+      "can_approve_own_hint": "自己核准自己的月份並不是第二雙眼睛的把關，因此除非沒有其他人能核准，否則維持關閉。需要由其他人開啟，並且會留下紀錄。"
     },
     "rates": {
       "title": "{person} 的計酬費率",
@@ -691,7 +700,10 @@
       "errors": {},
       "confirm_reopen_title": "要從已確定的月份中刪除嗎？",
       "confirm_reopen_body": "{person}已提交或已關閉的月份：{months}。刪除這筆缺勤會將這些月份退回，依刪除後的情況重新計算，之後需要重新提交或關閉。",
-      "delete_and_reopen": "刪除並重新開啟"
+      "delete_and_reopen": "刪除並重新開啟",
+      "confirm_record_reopen_title": "要加入已處理的月份嗎？",
+      "confirm_record_reopen_body": "{person}已提交或已關閉的月份：{months}。新增這筆缺勤會將這些月份退回，依新增後的情況重新計算。{person}會收到通知，並需要重新提交。",
+      "record_and_reopen": "新增並退回"
     },
     "statement": {
       "title": "開立發票前",
@@ -734,7 +746,8 @@
         "closed": "關閉"
       },
       "last_manager": "這是唯一負責團隊的人。取消後將沒有人能存取任何月份，也沒有人能恢復。請先指定另一個人。",
-      "leave_year_agreed": "這個年假年度已定為最終值，因此無法再編輯或刪除。若要連同原因記錄變更，請按「調整」。"
+      "leave_year_agreed": "這個年假年度已定為最終值，因此無法再編輯或刪除。若要連同原因記錄變更，請按「調整」。",
+      "own_approval": "任何人都不能自己賦予自己核准本人月份的權限。請讓負責團隊的其他人來操作。"
     },
     "detail": {
       "title": "工時明細",
@@ -776,6 +789,14 @@
       "under_a_minute": "不到一分鐘",
       "auto_stopped": "· 系統已停止，需要更正",
       "auto_stopped_hint": "這個計時器一直沒有停止，系統便以允許的最長時間停止了它。那是上限，不是實際工作的時間。請在送出這個月份之前，到工作項上更正。"
+    },
+    "send_back": {
+      "title": "要退回{person}的{month}嗎？",
+      "body": "{person}會收到退回原因，並在自己的月份上看到。對方修正所述內容（例如補登漏掉的休假），然後重新提交該月。在此之前，該月不算已提交。",
+      "label": "需要更正的內容",
+      "placeholder": "5日是病假。請補登後再重新提交該月。",
+      "confirm": "退回",
+      "cancel": "維持不變"
     }
   }
 }

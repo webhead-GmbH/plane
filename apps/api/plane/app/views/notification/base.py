@@ -63,7 +63,9 @@ class NotificationViewSet(BaseViewSet, BasePaginator):
 
         notifications = (
             Notification.objects.filter(workspace__slug=slug, receiver_id=request.user.id)
-            .filter(entity_name="issue")
+            # Work items, and the months of somebody's hours that were sent back: the second
+            # has no work item behind it and is read by the HR card, not the issue one.
+            .filter(entity_name__in=["issue", "hr_period"])
             .annotate(is_inbox_issue=Exists(intake_issue))
             .annotate(is_intake_issue=Exists(intake_issue))
             .annotate(
