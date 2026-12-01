@@ -353,6 +353,16 @@ class TestNarrowingAndLimits:
 
 @freeze_time(NOW)
 class TestOnePersonsWork:
+    def test_a_running_timer_is_not_in_the_hours_a_manager_sees_on_an_item(self, app, workspace, boss, ana, project):
+        """A manager is told that a timer runs and never what it runs on; a figure that grew would say."""
+        item = make_issue(project, "Task", assignees=[ana[0]])
+        log_time(item, ana[0], 90, at=at(2026, 3, 3, 12))
+        log_time(item, ana[0], 30, at=at(2026, 3, 4, 8), running=True)
+
+        body = ask(app, boss[0], f"{TEAM}{ana[0].id}/work-items/").json()
+
+        assert [row["person_logged_minutes"] for row in body["results"]] == [90]
+
     def test_lists_what_the_manager_can_see_of_it(self, app, workspace, boss, ana, project):
         mine = make_issue(project, "Shared project task", assignees=[ana[0]], target_date=date(2026, 3, 6))
         make_issue(project, "Not hers", assignees=[boss[0]])

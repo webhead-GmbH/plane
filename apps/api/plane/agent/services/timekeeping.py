@@ -9,6 +9,13 @@ The working-day facts come from the HR ledger's own arithmetic (see
 Hours are summed the way the ledger sums them: per day and per project on the raw
 seconds, rounded once, because rounding every entry on its own loses most of a
 minute apiece.
+
+A running timer counts, up to this moment, on the day it started: that is the day the
+ledger will count it on once it stops, so a total read now and the same total read
+after the timer is stopped differ only by the seconds that went by in between. An app
+that is asked "how much have I worked" must not answer with the hours of the last
+finished timer and leave the one the person is in the middle of out. How much of a
+total is the timer's is said apart (`running_minutes`), for an app that wants to say so.
 """
 
 # Python imports
@@ -119,16 +126,67 @@ def worked_rows(user, first, last, zone):
     return result
 
 
-def summarize(user, profile, first, last, zone, *, with_work_items):
-    """Hours between two local days: per day, and per work item when allowed."""
-    rows = worked_rows(user, first, last, zone)
+def _running_log(user):
+    """The person's running timer as a row, or None. One at a time, across every workspace."""
+    return (
+        IssueWorkLog.objects.filter(logged_by=user, duration__isnull=True)
+        .select_related("issue", "project", "workspace")
+        .order_by("-started_at", "-logged_at")
+        .first()
+    )
 
+
+def running_row(user, first, last, zone):
+    """The running timer as an hours row, up to this moment, if it started within the span.
+
+    It counts on the day it started in the person's own day, the way a finished timer does,
+    and not on every day it has been running across: stopped, that is where the ledger puts it.
+    """
+    log = _running_log(user)
+    if log is None:
+        return None
+    started = log.started_at or log.logged_at
+    day = hr_local_date(started, zone)
+    if day is None or not first <= day <= last:
+        return None
+    return {
+        "occurred": started,
+        "duration": max(int((timezone.now() - started).total_seconds()), 0),
+        "project_id": log.project_id,
+        "issue_id": log.issue_id,
+        "day": day,
+    }
+
+
+def _work_item_minutes_by_day(rows):
+    """Minutes on work items per day: seconds per day and project, rounded once."""
     by_bucket = defaultdict(int)
     for row in rows:
         by_bucket[(row["day"], row["project_id"])] += row["duration"] or 0
-    work_item_by_day = defaultdict(int)
+    by_day = defaultdict(int)
     for (day, _project), seconds in by_bucket.items():
-        work_item_by_day[day] += minutes_from_seconds(seconds)
+        by_day[day] += minutes_from_seconds(seconds)
+    return by_day
+
+
+def summarize(user, profile, first, last, zone, *, with_work_items):
+    """Hours between two local days: per day, and per work item when allowed.
+
+    The running timer is in the totals; `running_minutes` says how much of them it is.
+    """
+    finished = worked_rows(user, first, last, zone)
+    running = running_row(user, first, last, zone)
+    rows = finished + ([running] if running is not None else [])
+
+    work_item_by_day = _work_item_minutes_by_day(rows)
+    # What the same days came to without it: the difference is the timer's share, to the minute,
+    # whichever way the rounding of the day and project fell.
+    settled_by_day = _work_item_minutes_by_day(finished) if running is not None else work_item_by_day
+    running_by_day = {
+        day: work_item_by_day[day] - settled_by_day.get(day, 0)
+        for day in work_item_by_day
+        if work_item_by_day[day] != settled_by_day.get(day, 0)
+    }
 
     other_by_day = defaultdict(int)
     if profile is not None:
@@ -144,6 +202,7 @@ def summarize(user, profile, first, last, zone, *, with_work_items):
                 "minutes": in_work_items + other,
                 "work_item_minutes": in_work_items,
                 "other_minutes": other,
+                "running_minutes": running_by_day.get(day, 0),
             }
         )
 
@@ -154,6 +213,7 @@ def summarize(user, profile, first, last, zone, *, with_work_items):
         "total_minutes": sum(item["minutes"] for item in days),
         "work_item_minutes": sum(work_item_by_day.values()),
         "other_minutes": sum(other_by_day.values()),
+        "running_minutes": sum(running_by_day.values()),
         "days": days,
         "work_items": None,
     }
@@ -167,7 +227,9 @@ def summarize(user, profile, first, last, zone, *, with_work_items):
         visible = {
             issue.id: issue
             for issue in work_items.with_relations(
-                work_items.with_my_time(work_items.visible_issues(user).filter(id__in=list(seconds_by_issue)), user)
+                work_items.with_my_time(
+                    work_items.visible_issues(user).filter(id__in=list(seconds_by_issue)), user, running=True
+                )
             )
         }
         items = []
@@ -177,6 +239,7 @@ def summarize(user, profile, first, last, zone, *, with_work_items):
                 {
                     "minutes": minutes_from_seconds(seconds),
                     "entries": entries_by_issue[issue_id],
+                    "includes_running_timer": running is not None and running["issue_id"] == issue_id,
                     # Time on something the person can no longer see is still time they
                     # worked, so it is counted, but nothing is said about what it was.
                     "work_item": work_items.compact(issue) if issue is not None else None,
@@ -189,12 +252,7 @@ def summarize(user, profile, first, last, zone, *, with_work_items):
 
 def running_timer(user, *, with_work_item):
     """The timer the person has running, wherever it is, or None."""
-    log = (
-        IssueWorkLog.objects.filter(logged_by=user, duration__isnull=True)
-        .select_related("issue", "project", "workspace")
-        .order_by("-started_at", "-logged_at")
-        .first()
-    )
+    log = _running_log(user)
     if log is None:
         return None
     started = log.started_at or log.logged_at
@@ -206,7 +264,7 @@ def running_timer(user, *, with_work_item):
     }
     if with_work_item:
         issue = work_items.with_relations(
-            work_items.with_my_time(work_items.visible_issues(user).filter(id=log.issue_id), user)
+            work_items.with_my_time(work_items.visible_issues(user).filter(id=log.issue_id), user, running=True)
         ).first()
         payload["work_item"] = work_items.compact(issue) if issue is not None else None
     return payload

@@ -11,7 +11,7 @@ be wrong (a public holiday, a day off, a weekend) and the ones where telling wou
 """
 
 # Python imports
-from datetime import date
+from datetime import date, timedelta
 
 # Third-party imports
 import pytest
@@ -237,7 +237,9 @@ class TestHours:
             app, person, "/api/agent/v1/me/time/?from=2026-03-03&to=2026-03-03", scope="profile time:read"
         ).json()
 
-        assert body["days"] == [{"date": "2026-03-03", "minutes": 18, "work_item_minutes": 3, "other_minutes": 15}]
+        assert body["days"] == [
+            {"date": "2026-03-03", "minutes": 18, "work_item_minutes": 3, "other_minutes": 15, "running_minutes": 0}
+        ]
         assert body["total_minutes"] == 18
         assert body["work_items"] is None, "which work items is the work-items scope's business"
 
@@ -268,7 +270,7 @@ class TestHours:
         )
         body = response.json()
         assert body["total_minutes"] == 45
-        assert body["work_items"] == [{"minutes": 45, "entries": 1, "work_item": None}]
+        assert body["work_items"] == [{"minutes": 45, "entries": 1, "includes_running_timer": False, "work_item": None}]
         assert "Confidential" not in response.content.decode()
 
     def test_hours_belong_to_the_day_where_the_person_is(self, app, person, profile, project):
@@ -291,6 +293,112 @@ class TestHours:
             body = call(app, person, "/api/agent/v1/me/time/").json()
         assert body["from"] == "2026-03-04" and body["to"] == "2026-03-10"
 
+    def test_a_running_timer_counts_up_to_now_in_the_total(self, app, person, profile, project):
+        issue = make_issue(project, "Fix the header")
+        with freeze_time("2026-03-04 10:00:00+00:00"):
+            log_time(issue, person, 45, at=at(2026, 3, 4, 8, 30))
+            log_time(issue, person, 25, at=at(2026, 3, 4, 10), running=True)
+            body = call(app, person, "/api/agent/v1/me/time/?from=2026-03-04&to=2026-03-04").json()
+        assert body["total_minutes"] == 70 and body["work_item_minutes"] == 70
+        assert body["running_minutes"] == 25
+        assert body["days"] == [
+            {"date": "2026-03-04", "minutes": 70, "work_item_minutes": 70, "other_minutes": 0, "running_minutes": 25}
+        ]
+        # Still reported on its own, as before.
+        assert body["timer"]["elapsed_minutes"] == 25
+
+    def test_with_no_timer_running_nothing_is_the_timers(self, app, person, profile, project):
+        log_time(make_issue(project, "Done"), person, 60, at=at(2026, 3, 4, 9))
+        body = call(app, person, "/api/agent/v1/me/time/?from=2026-03-02&to=2026-03-08").json()
+        assert body["running_minutes"] == 0 and body["days"][0]["running_minutes"] == 0
+
+    def test_the_timer_is_added_to_the_seconds_before_they_are_rounded_like_a_stopped_one(
+        self, app, person, workspace, profile, project
+    ):
+        issue = make_issue(project, "Rounding")
+        with freeze_time("2026-03-04 10:00:00+00:00"):
+            # 100 s finished and 100 s running on one project and day: 200 s rounds to 3 minutes, where the
+            # finished 100 s alone is 2, so the timer's share is the 1 that the total grew by.
+            IssueWorkLog.objects.create(
+                issue=issue,
+                project=project,
+                workspace=workspace,
+                logged_by=person,
+                duration=100,
+                started_at=at(2026, 3, 4, 8),
+                logged_at=at(2026, 3, 4, 8),
+            )
+            IssueWorkLog.objects.create(
+                issue=issue,
+                project=project,
+                workspace=workspace,
+                logged_by=person,
+                duration=None,
+                started_at=at(2026, 3, 4, 10) - timedelta(seconds=100),
+                logged_at=at(2026, 3, 4, 10) - timedelta(seconds=100),
+            )
+            body = call(app, person, "/api/agent/v1/me/time/?from=2026-03-04&to=2026-03-04").json()
+        assert body["total_minutes"] == 3 and body["running_minutes"] == 1
+
+    def test_a_timer_counts_on_the_day_it_started_and_not_on_a_span_that_ended_before(
+        self, app, person, profile, project
+    ):
+        issue = make_issue(project, "Started today")
+        with freeze_time("2026-03-05 10:00:00+00:00"):
+            log_time(issue, person, 90, at=at(2026, 3, 5, 10), running=True)
+            before = call(app, person, "/api/agent/v1/me/time/?from=2026-03-04&to=2026-03-04").json()
+            on_the_day = call(app, person, "/api/agent/v1/me/time/?from=2026-03-05&to=2026-03-05").json()
+        assert before["total_minutes"] == 0 and before["running_minutes"] == 0
+        assert on_the_day["total_minutes"] == 90 and on_the_day["running_minutes"] == 90
+        # It is still reported, whatever the span.
+        assert before["timer"]["elapsed_minutes"] == 90
+
+    def test_a_timer_started_after_midnight_where_the_person_is_counts_on_that_day(self, app, person, profile, project):
+        issue = make_issue(project, "Late")
+        # 23:30 UTC on the 3rd is 00:30 on the 4th in Vienna; it is 00:30 UTC (01:30 there) now.
+        with freeze_time("2026-03-04 00:30:00+00:00"):
+            log_time(issue, person, 60, at=at(2026, 3, 4, 0, 30), running=True)
+            body = call(app, person, "/api/agent/v1/me/time/?from=2026-03-02&to=2026-03-08").json()
+        assert [(day["date"], day["running_minutes"]) for day in body["days"]] == [("2026-03-04", 60)]
+
+    def test_the_day_says_what_has_been_worked_so_far_with_the_timer_in_it(self, app, person, profile, project):
+        issue = make_issue(project, "Today")
+        with freeze_time("2026-03-04 10:00:00+00:00"):
+            log_time(issue, person, 90, at=at(2026, 3, 4, 8))
+            log_time(issue, person, 30, at=at(2026, 3, 4, 10), running=True)
+            today = call(app, person, "/api/agent/v1/me/day/?date=2026-03-04").json()["day"]
+            yesterday = call(app, person, "/api/agent/v1/me/day/?date=2026-03-03").json()["day"]
+        assert today["worked_minutes"] == 120 and today["running_minutes"] == 30 and today["timer_running"] is True
+        # A timer is not on every day it has been running across: yesterday has none of it.
+        assert yesterday["worked_minutes"] == 0 and yesterday["running_minutes"] == 0
+        assert yesterday["timer_running"] is True
+
+    def test_the_work_item_the_timer_is_on_carries_its_time_and_says_so(self, app, person, profile, project):
+        issue, other = make_issue(project, "Fix the header"), make_issue(project, "Something else")
+        with freeze_time("2026-03-04 10:00:00+00:00"):
+            log_time(issue, person, 60, at=at(2026, 3, 4, 8))
+            log_time(other, person, 10, at=at(2026, 3, 4, 9))
+            log_time(issue, person, 25, at=at(2026, 3, 4, 10), running=True)
+            body = call(
+                app,
+                person,
+                "/api/agent/v1/me/time/?from=2026-03-04&to=2026-03-04",
+                scope="profile time:read work_items:read",
+            ).json()
+        items = {item["work_item"]["ref"]: item for item in body["work_items"]}
+        assert items["ATTN-1"]["minutes"] == 85 and items["ATTN-1"]["entries"] == 2
+        assert items["ATTN-1"]["includes_running_timer"] is True
+        assert items["ATTN-2"]["minutes"] == 10 and items["ATTN-2"]["includes_running_timer"] is False
+        assert body["total_minutes"] == 95
+
+    def test_a_colleagues_timer_is_not_the_connected_persons(self, app, person, workspace, profile, project):
+        colleague = make_user()
+        join(workspace, colleague)
+        with freeze_time("2026-03-04 10:00:00+00:00"):
+            log_time(make_issue(project, "Theirs"), colleague, 40, at=at(2026, 3, 4, 10), running=True)
+            body = call(app, person, "/api/agent/v1/me/time/?from=2026-03-04&to=2026-03-04").json()
+        assert body["total_minutes"] == 0 and body["running_minutes"] == 0 and body["timer"] is None
+
 
 class TestTimer:
     def test_the_running_timer_and_what_it_is_on(self, app, person, workspace, profile):
@@ -302,6 +410,25 @@ class TestTimer:
         assert body["running"] is True
         assert body["timer"]["elapsed_minutes"] == 25
         assert body["timer"]["work_item"]["ref"] == "ATTN-1" and body["timer"]["work_item"]["name"] == "Fix the header"
+
+    def test_the_work_item_the_timer_is_on_shows_the_time_with_it_in(self, app, person, workspace, profile):
+        project = make_project(workspace, "ATTN", members=[(person, ROLE.MEMBER.value)])
+        issue = make_issue(project, "Fix the header")
+        with freeze_time("2026-03-04 10:00:00+00:00"):
+            log_time(issue, person, 60, at=at(2026, 3, 4, 8))
+            log_time(issue, person, 25, at=at(2026, 3, 4, 10), running=True)
+            timer = call(app, person, "/api/agent/v1/me/timer/", scope="profile time:read work_items:read").json()
+            listed = call(app, person, "/api/agent/v1/work-items/", scope="profile work_items:read").json()
+            one = call(
+                app,
+                person,
+                f"/api/agent/v1/workspaces/{workspace.slug}/work-items/ATTN-1/",
+                scope="profile work_items:read",
+            ).json()
+        # What they have logged on it, up to now: the finished hour and the 25 minutes still running.
+        assert timer["timer"]["work_item"]["my_logged_minutes"] == 85
+        assert [item["my_logged_minutes"] for item in listed["results"]] == [85]
+        assert one["my_logged_minutes"] == 85
 
     def test_without_the_work_items_scope_it_does_not_say_what_it_is_on(self, app, person, workspace, profile):
         project = make_project(workspace, "ATTN", members=[(person, ROLE.MEMBER.value)])

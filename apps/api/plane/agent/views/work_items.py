@@ -116,15 +116,17 @@ def narrow(query, items):
     return items
 
 
-def page_of(query, items, time_of):
-    """One page of work items, in the order asked for, with the hours `time_of` has logged on each."""
+def page_of(query, items, time_of, *, running=False):
+    """One page of work items, in the order asked for, with the hours `time_of` has logged on each.
+
+    `running` counts a timer of theirs that is still going; it is for the person's own list only."""
     limit, offset = dates.parse_page(query)
     order = ORDERINGS.get(query.get("order_by", "-updated_at"))
     if order is None:
         raise invalid_request(f"order_by must be one of: {', '.join(ORDERINGS)}.")
 
     total = items.count()
-    page = work_items.with_relations(work_items.with_my_time(items, time_of)).order_by(order, "id")[
+    page = work_items.with_relations(work_items.with_my_time(items, time_of, running=running)).order_by(order, "id")[
         offset : offset + limit
     ]
     return {
@@ -151,7 +153,7 @@ class WorkItemListEndpoint(AgentAPIView):
         elif assignee:
             raise invalid_request("assignee must be 'me'. To see a colleague's work, use /team/{user_id}/work-items/.")
 
-        return Response(page_of(query, narrow(query, items), request.user), status=status.HTTP_200_OK)
+        return Response(page_of(query, narrow(query, items), request.user, running=True), status=status.HTTP_200_OK)
 
 
 class _ProjectLookup(AgentAPIView):
