@@ -1008,5 +1008,7 @@
     "properties": {
       "subscriber": "Підписник"
     }
-  }
+  },
+  "source_code": "Вихідний код",
+  "built_on_plane": "Створено на основі Plane (AGPL-3.0)"
 }

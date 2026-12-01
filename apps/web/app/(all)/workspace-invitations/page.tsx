@@ -50,20 +50,6 @@ function InactiveInvitationEmptyState({ isSignedIn }: { isSignedIn: boolean }) {
             <AnchorButton
               variant="secondary"
               size="md"
-              href="https://github.com/makeplane"
-              external
-              label="Star us on GitHub"
-            />
-            <AnchorButton
-              variant="secondary"
-              size="md"
-              href="https://forum.plane.so"
-              external
-              label="Join our community of active creators"
-            />
-            <AnchorButton
-              variant="secondary"
-              size="md"
               render={<Link href="/" />}
               label="Or start from an empty project"
             />
@@ -92,34 +78,34 @@ function WorkspaceInvitationPage() {
       : null
   );
 
-  const handleAccept = () => {
+  const handleAccept = async () => {
     if (!invitationDetail) return;
-    workspaceService
-      .joinWorkspace(invitationDetail.workspace.slug, invitationDetail.id, {
+    try {
+      await workspaceService.joinWorkspace(invitationDetail.workspace.slug, invitationDetail.id, {
         accepted: true,
         token: token,
-      })
-      .then(() => {
-        if (invitationDetail.email === currentUser?.email) {
-          router.push(`/${invitationDetail.workspace.slug}`);
-        } else {
-          router.push("/");
-        }
-      })
-      .catch((err: unknown) => console.error(err));
+      });
+      if (invitationDetail.email === currentUser?.email) {
+        router.push(`/${invitationDetail.workspace.slug}`);
+      } else {
+        router.push("/");
+      }
+    } catch (err: unknown) {
+      console.error(err);
+    }
   };
 
-  const handleReject = () => {
+  const handleReject = async () => {
     if (!invitationDetail || !token) return;
-    void workspaceService
-      .joinWorkspace(invitationDetail.workspace.slug, invitationDetail.id, {
+    try {
+      await workspaceService.joinWorkspace(invitationDetail.workspace.slug, invitationDetail.id, {
         accepted: false,
         token: token,
-      })
-      .then(() => {
-        router.push("/");
-      })
-      .catch((err: unknown) => console.error(err));
+      });
+      router.push("/");
+    } catch (err: unknown) {
+      console.error(err);
+    }
   };
 
   return (
@@ -140,8 +126,8 @@ function WorkspaceInvitationPage() {
               title={`You have been invited to ${invitationDetail.workspace.name}`}
               description="Your workspace is where you'll create projects, collaborate on your work items, and organize different streams of work in your Plane account."
               actions={[
-                { label: "Accept", variant: "primary", onClick: handleAccept },
-                { label: "Ignore", variant: "secondary", onClick: handleReject },
+                { label: "Accept", variant: "primary", onClick: () => void handleAccept() },
+                { label: "Ignore", variant: "secondary", onClick: () => void handleReject() },
               ]}
             />
           )

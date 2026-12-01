@@ -1008,5 +1008,7 @@
     "properties": {
       "subscriber": "Abonat"
     }
-  }
+  },
+  "source_code": "Cod sursă",
+  "built_on_plane": "Construit pe Plane (AGPL-3.0)"
 }

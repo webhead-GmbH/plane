@@ -1008,5 +1008,7 @@
     "properties": {
       "subscriber": "Abonnee"
     }
-  }
+  },
+  "source_code": "Broncode",
+  "built_on_plane": "Gebouwd op Plane (AGPL-3.0)"
 }

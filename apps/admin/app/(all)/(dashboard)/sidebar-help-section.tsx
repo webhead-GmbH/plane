@@ -5,7 +5,7 @@
  */
 
 import { observer } from "mobx-react";
-import { WEB_BASE_URL } from "@plane/constants";
+import { BRAND_NAME, BRAND_SUPPORT_EMAIL, SOURCE_CODE_URL, WEB_BASE_URL } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 // plane internal packages
 import { Button } from "@makeplane/propel/components/button";
@@ -34,13 +34,13 @@ const helpOptions = [
     Icon: PagesOutline,
   },
   {
-    name: "Join our Forum",
-    href: "https://forum.plane.so",
+    name: "Contact support",
+    href: `mailto:${BRAND_SUPPORT_EMAIL}`,
     Icon: ChatOutline,
   },
   {
-    name: "Report a bug",
-    href: "https://github.com/makeplane/plane/issues/new/choose",
+    name: "Source code",
+    href: SOURCE_CODE_URL,
     Icon: Github,
   },
 ];
@@ -64,14 +64,14 @@ export const AdminSidebarHelpSection = observer(function AdminSidebarHelpSection
       })}
     >
       {isSidebarCollapsed ? (
-        <Tooltip label="Redirect to Plane" side="right">
+        <Tooltip label={`Redirect to ${BRAND_NAME}`} side="right">
           <IconButton
             variant="secondary"
             size="md"
-            aria-label="Redirect to Plane"
+            aria-label={`Redirect to ${BRAND_NAME}`}
             showTooltip={false}
             nativeButton={false}
-            render={<a href={redirectionLink} aria-label="Redirect to Plane" />}
+            render={<a href={redirectionLink} aria-label={`Redirect to ${BRAND_NAME}`} />}
             icon={<Icon icon={NewTabOutline} />}
           />
         </Tooltip>
@@ -81,9 +81,9 @@ export const AdminSidebarHelpSection = observer(function AdminSidebarHelpSection
           size="sm"
           stretch="auto"
           nativeButton={false}
-          render={<a href={redirectionLink} aria-label="Redirect to Plane" />}
+          render={<a href={redirectionLink} aria-label={`Redirect to ${BRAND_NAME}`} />}
           icon={<Icon icon={NewTabOutline} />}
-          label="Redirect to Plane"
+          label={`Redirect to ${BRAND_NAME}`}
         />
       )}
       <div className={cn("flex items-center gap-1", isSidebarCollapsed ? "flex-col" : "ml-auto")}>

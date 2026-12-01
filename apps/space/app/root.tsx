@@ -24,8 +24,10 @@ import interVariableWoff2 from "@fontsource-variable/inter/files/inter-latin-wgh
 import "@fontsource/material-symbols-rounded";
 import "@fontsource/ibm-plex-mono";
 
-const APP_TITLE = "Plane Publish | Make your Plane boards public with one-click";
-const APP_DESCRIPTION = "Plane Publish is a customer feedback management tool built on top of plane.so";
+import { SPACE_SITE_DESCRIPTION, SPACE_SITE_KEYWORDS, SPACE_SITE_TITLE, SPACE_SITE_URL } from "@plane/constants";
+
+const APP_TITLE = SPACE_SITE_TITLE;
+const APP_DESCRIPTION = SPACE_SITE_DESCRIPTION;
 
 export const links: Route.LinksFunction = () => [
   { rel: "apple-touch-icon", sizes: "180x180", href: appleTouchIcon },
@@ -74,13 +76,8 @@ export const meta: Route.MetaFunction = () => [
   { name: "description", content: APP_DESCRIPTION },
   { property: "og:title", content: APP_TITLE },
   { property: "og:description", content: APP_DESCRIPTION },
-  { property: "og:url", content: "https://sites.plane.so/" },
-  {
-    name: "keywords",
-    content:
-      "software development, customer feedback, software, accelerate, code management, release management, project management, work item tracking, agile, scrum, kanban, collaboration",
-  },
-  { name: "twitter:site", content: "@planepowers" },
+  { property: "og:url", content: SPACE_SITE_URL },
+  { name: "keywords", content: SPACE_SITE_KEYWORDS },
 ];
 
 export default function Root() {

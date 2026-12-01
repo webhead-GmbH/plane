@@ -11,7 +11,7 @@ import useSWR from "swr";
 import { Banner } from "@makeplane/propel/components/banner";
 import { Button } from "@makeplane/propel/components/button";
 import { EmptyStateDetailed } from "@plane/blocks/empty-state";
-import { PlaneLogo } from "@plane/blocks/icons";
+import { WebheadLogo } from "@plane/blocks/icons";
 import { useTranslation } from "@plane/i18n";
 // components
 import { LogoSpinner } from "@/components/common/logo-spinner";
@@ -58,7 +58,7 @@ function Shell(props: { children: ReactNode }) {
   return (
     <div className="h-full w-full overflow-y-auto bg-canvas">
       <div className="flex min-h-full flex-col items-center px-4 py-10 sm:py-16">
-        <PlaneLogo className="h-8 w-auto text-primary" />
+        <WebheadLogo className="h-8 w-auto" />
         <div className="mt-8 w-full max-w-lg">{props.children}</div>
       </div>
     </div>

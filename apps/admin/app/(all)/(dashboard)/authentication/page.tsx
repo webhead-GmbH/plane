@@ -10,6 +10,7 @@ import { useTheme } from "next-themes";
 import useSWR from "swr";
 // plane internal packages
 import { Switch } from "@makeplane/propel/components/switch";
+import { BRAND_NAME } from "@plane/constants";
 import type { TInstanceConfigurationKeys, TInstanceAuthenticationModes } from "@plane/types";
 import { cn, resolveGeneralTheme } from "@plane/utils";
 // components
@@ -175,6 +176,6 @@ const InstanceAuthenticationPage = observer(function InstanceAuthenticationPage(
   );
 });
 
-export const meta: Route.MetaFunction = () => [{ title: "Authentication Settings - Plane Web" }];
+export const meta: Route.MetaFunction = () => [{ title: `Authentication Settings - ${BRAND_NAME}` }];
 
 export default InstanceAuthenticationPage;

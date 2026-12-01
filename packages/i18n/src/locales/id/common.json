@@ -1008,5 +1008,7 @@
     "properties": {
       "subscriber": "Pelanggan"
     }
-  }
+  },
+  "source_code": "Kode sumber",
+  "built_on_plane": "Dibangun di atas Plane (AGPL-3.0)"
 }

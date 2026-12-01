@@ -1008,5 +1008,7 @@
     "properties": {
       "subscriber": "გამომწერი"
     }
-  }
+  },
+  "source_code": "საწყისი კოდი",
+  "built_on_plane": "აგებულია Plane-ზე (AGPL-3.0)"
 }

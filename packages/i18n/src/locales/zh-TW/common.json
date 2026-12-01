@@ -1008,5 +1008,7 @@
     "properties": {
       "subscriber": "訂閱者"
     }
-  }
+  },
+  "source_code": "原始碼",
+  "built_on_plane": "基於 Plane（AGPL-3.0）建置"
 }
