@@ -164,6 +164,8 @@ if timer["running"]: remind("Your timer is still running on WEB-1 — stop it?")
 
 (With `time:write` the reminder can carry a **[Stop timer]** button — see §5.4. Without it you can only remind.)
 
+Answering "how much have I worked today?" needs no arithmetic of your own: `/me/time/` and `/me/day/` already include a timer that is running, up to this moment, and `running_minutes` says how much of the total that is ("5:40 so far, of which 1:15 on the timer that is still running"). The same answer, asked again after the timer is stopped, differs only by the minutes that went by.
+
 ### 5.3 Friday: will next week work?
 
 ```python

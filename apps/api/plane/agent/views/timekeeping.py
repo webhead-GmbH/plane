@@ -51,6 +51,7 @@ class DayEndpoint(_TimeView):
         payload = timing.day_payload(outlook, with_leave_detail=self.with_leave_detail)
         summary = timing.summarize(request.user, self.profile, day, day, self.zone, with_work_items=False)
         payload["worked_minutes"] = summary["total_minutes"]
+        payload["running_minutes"] = summary["running_minutes"]
         payload["is_today"] = day == self.today
         payload["timer_running"] = timing.running_timer(request.user, with_work_item=False) is not None
         return Response(

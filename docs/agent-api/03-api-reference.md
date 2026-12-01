@@ -167,6 +167,7 @@ One day. **Query:** `date` — `YYYY-MM-DD`; default: today in the person's time
     "holiday": null,
     "absences": [],
     "worked_minutes": 95,
+    "running_minutes": 50,
     "is_today": true,
     "timer_running": true
   }
@@ -193,7 +194,8 @@ This is a normal answer, not an error. There is no schedule to consult, so the b
 | `has_schedule`      | boolean        | `false` means no work schedule covers this day at all — a gap in the records, **not** a day off. `expects_work` is `false` then, but you should not treat the person as "away". |
 | `holiday`           | object \| null | `{"name": "Easter Monday", "fraction": 1.0}`; `fraction` is 0.5 for a half holiday. The name is English where available, else German.                                           |
 | `absences`          | array          | The **approved** absences covering the day (see below). Usually 0 or 1.                                                                                                         |
-| `worked_minutes`    | integer        | Finished hours on work items plus hours entered by hand for this date. _`/me/day/` only._                                                                                       |
+| `worked_minutes`    | integer        | Hours on work items plus hours entered by hand for this date, **including a timer that is running, up to now** (the day it started on). _`/me/day/` only._                      |
+| `running_minutes`   | integer        | How many of `worked_minutes` are the running timer's; `0` without one. _`/me/day/` only._                                                                                       |
 | `is_today`          | boolean        | _`/me/day/` only._                                                                                                                                                              |
 | `timer_running`     | boolean        | Whether the person has a timer running right now (not necessarily on this date). _`/me/day/` only._                                                                             |
 
@@ -303,14 +305,19 @@ How much the person worked in a span, per day and per work item. **Query:** `fro
   "to": "2026-03-08",
   "timezone": "Europe/Vienna",
   "employed": true,
-  "total_minutes": 95,
-  "work_item_minutes": 95,
+  "total_minutes": 145,
+  "work_item_minutes": 145,
   "other_minutes": 0,
-  "days": [{ "date": "2026-03-03", "minutes": 95, "work_item_minutes": 95, "other_minutes": 0 }],
+  "running_minutes": 50,
+  "days": [
+    { "date": "2026-03-03", "minutes": 95, "work_item_minutes": 95, "other_minutes": 0, "running_minutes": 0 },
+    { "date": "2026-03-04", "minutes": 50, "work_item_minutes": 50, "other_minutes": 0, "running_minutes": 50 }
+  ],
   "work_items": [
     {
-      "minutes": 95,
-      "entries": 1,
+      "minutes": 145,
+      "entries": 2,
+      "includes_running_timer": true,
       "work_item": { "id": "df9faeac-…", "ref": "WEB-1", "name": "Fix the header on mobile", "…": "…" }
     }
   ],
@@ -325,14 +332,15 @@ How much the person worked in a span, per day and per work item. **Query:** `fro
 
 | Field               | Meaning                                                                                                                                                                                                                                                                                                                                       |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `work_item_minutes` | Hours from timers and manual entries **on work items**.                                                                                                                                                                                                                                                                                       |
+| `work_item_minutes` | Hours from timers and manual entries **on work items**, including the running timer.                                                                                                                                                                                                                                                          |
 | `other_minutes`     | Hours entered by hand with no work item (meetings, admin, training).                                                                                                                                                                                                                                                                          |
-| `total_minutes`     | The sum. Agrees with _My time_ in Plane: hours are summed per day per project and rounded once.                                                                                                                                                                                                                                               |
-| `days`              | Only days that have hours.                                                                                                                                                                                                                                                                                                                    |
+| `total_minutes`     | The sum, **up to this moment**: it includes the timer that is running now. Agrees with _My time_ in Plane: hours are summed per day per project and rounded once.                                                                                                                                                                             |
+| `running_minutes`   | How many minutes of `total_minutes` are the running timer's; `0` with no timer, or when it started outside the span. So an app can say "…of which 50 minutes on the timer that is still running".                                                                                                                                             |
+| `days`              | Only days that have hours. Each day carries its own `running_minutes`.                                                                                                                                                                                                                                                                        |
 | `work_items`        | `null` unless the connection has `work_items:read`. Largest first, at most 50. Each `work_item` is the [work item summary](#work-item-summary), or `null` if the person can no longer see it — the time still counts, it is just not named. Per-item minutes are rounded individually, so they may differ from the totals by a minute or two. |
 | `timer`             | The running timer, if any (not limited to the span). `work_item` is `null` without `work_items:read`.                                                                                                                                                                                                                                         |
 
-A running timer's minutes are **not** in any total until it stops.
+A running timer counts **up to now, on the day it started** in the person's own days: that is the day Plane counts it on once it stops, so a total read now and the same total read after stopping differ only by the minutes that went by in between. A timer that started before the span is not in it (it is still reported in `timer`), and a timer that has been running across midnight is counted on the day it started, not on both. `work_items[].includes_running_timer` marks the work item it is on.
 
 ### `GET /me/timer/`
 
@@ -452,16 +460,16 @@ The shape used in lists, in `/me/time/` and in `/me/timer/`:
 }
 ```
 
-| Field               | Meaning                                                                                                                                               |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ref`               | The short name people use: project identifier and number. Unique within a workspace. Use it when you talk to the person; use `id` as your stable key. |
-| `url`               | Link to open it in Plane. Hand this to the person; do not fetch it.                                                                                   |
-| `state.group`       | `backlog`, `unstarted`, `started`, `completed` or `cancelled` — the stage, independent of how the project names its states.                           |
-| `priority`          | `urgent`, `high`, `medium`, `low` or `none`.                                                                                                          |
-| `target_date`       | The due date.                                                                                                                                         |
-| `estimate`          | The estimate value as the project defines it, or `null`.                                                                                              |
-| `parent`            | The id of the parent work item, if any.                                                                                                               |
-| `my_logged_minutes` | Finished time **the connected person** logged on it. Other people's time is never included.                                                           |
+| Field               | Meaning                                                                                                                                                  |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ref`               | The short name people use: project identifier and number. Unique within a workspace. Use it when you talk to the person; use `id` as your stable key.    |
+| `url`               | Link to open it in Plane. Hand this to the person; do not fetch it.                                                                                      |
+| `state.group`       | `backlog`, `unstarted`, `started`, `completed` or `cancelled` — the stage, independent of how the project names its states.                              |
+| `priority`          | `urgent`, `high`, `medium`, `low` or `none`.                                                                                                             |
+| `target_date`       | The due date.                                                                                                                                            |
+| `estimate`          | The estimate value as the project defines it, or `null`.                                                                                                 |
+| `parent`            | The id of the parent work item, if any.                                                                                                                  |
+| `my_logged_minutes` | Time **the connected person** logged on it, **including a timer of theirs running on it now, up to this moment**. Other people's time is never included. |
 
 ### `GET /projects/`
 

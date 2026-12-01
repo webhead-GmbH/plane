@@ -216,7 +216,8 @@ paths:
       description: |
         **Scope:** `time:read` (add `work_items:read` to name the work items). Default span: the last seven
         days ending today. Hours are summed per day per project and rounded once, as in Plane's monthly
-        figures. A running timer is reported in `timer` and is not in any total.
+        figures. A running timer counts up to now, on the day it started, and is also reported in `timer`;
+        `running_minutes` says how much of the totals it is.
       parameters:
         - { $ref: "#/components/parameters/From" }
         - { $ref: "#/components/parameters/To" }
@@ -1467,7 +1468,12 @@ components:
                 - { $ref: "#/components/schemas/Day" }
                 - type: object
                   properties:
-                    worked_minutes: { type: integer }
+                    worked_minutes:
+                      type: integer
+                      description: Hours on work items plus hours entered by hand, including a running timer up to now.
+                    running_minutes:
+                      type: integer
+                      description: How many of `worked_minutes` are the running timer's. 0 without one.
                     is_today: { type: boolean }
                     timer_running: { type: boolean }
             - { type: "null" }
@@ -1493,9 +1499,14 @@ components:
         to: { type: string, format: date }
         timezone: { type: string }
         employed: { type: boolean }
-        total_minutes: { type: integer }
+        total_minutes:
+          type: integer
+          description: The sum up to this moment, including the timer that is running now.
         work_item_minutes: { type: integer }
         other_minutes: { type: integer, description: Hours entered by hand with no work item. }
+        running_minutes:
+          type: integer
+          description: How many minutes of `total_minutes` are the running timer's. 0 with none, or when it started outside the span.
         days:
           type: array
           description: Only days that have hours.
@@ -1506,6 +1517,7 @@ components:
               minutes: { type: integer }
               work_item_minutes: { type: integer }
               other_minutes: { type: integer }
+              running_minutes: { type: integer }
         work_items:
           type: [array, "null"]
           description: Null unless the connection has `work_items:read`. Largest first, at most 50.
@@ -1514,6 +1526,9 @@ components:
             properties:
               minutes: { type: integer }
               entries: { type: integer }
+              includes_running_timer:
+                type: boolean
+                description: True for the work item the running timer is on, whose `minutes` then include it.
               work_item:
                 description: Null if the person can no longer see the work item (the time still counts).
                 oneOf: [{ $ref: "#/components/schemas/WorkItem" }, { type: "null" }]
@@ -1629,7 +1644,7 @@ components:
         completed_at: { type: [string, "null"], format: date-time }
         my_logged_minutes:
           type: integer
-          description: Finished time the connected person logged on it. Other people's time is never included.
+          description: Time the connected person logged on it, including a timer of theirs running on it now, up to this moment. Other people's time is never included.
 
     EventConnection:
       type: object

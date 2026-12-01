@@ -23,8 +23,23 @@ from uuid import UUID
 
 # Django imports
 from django.conf import settings
-from django.db.models import Exists, F, OuterRef, Prefetch, Q, Sum, Value
-from django.db.models.functions import Coalesce
+from django.db.models import (
+    Case,
+    DateTimeField,
+    DurationField,
+    Exists,
+    ExpressionWrapper,
+    F,
+    IntegerField,
+    OuterRef,
+    Prefetch,
+    Q,
+    Sum,
+    Value,
+    When,
+)
+from django.db.models.functions import Cast, Coalesce, Extract, Greatest
+from django.utils import timezone
 from django.utils.html import strip_tags
 
 # Module imports
@@ -90,15 +105,33 @@ def listed_projects(user):
     )
 
 
-def with_my_time(queryset, user):
-    """Annotate each work item with the seconds this person has logged on it."""
-    mine = (
-        IssueWorkLog.objects.filter(issue_id=OuterRef("id"), logged_by=user, duration__isnull=False)
-        .order_by()
-        .values("issue_id")
-        .annotate(total=Sum("duration"))
-        .values("total")
-    )
+def with_my_time(queryset, user, *, running=False):
+    """Annotate each work item with the seconds this person has logged on it.
+
+    With `running`, a timer of theirs that is still going counts up to now, the way their own totals
+    count it, so a work item they are in the middle of does not show only what they did before. It is
+    left out wherever somebody else is reading (a manager looking at a colleague's work): a manager is
+    told that a timer is running and never what it is running on, and a total that grew while it ran
+    would say.
+    """
+    if running:
+        now = Value(timezone.now(), output_field=DateTimeField())
+        elapsed = Cast(
+            Extract(
+                ExpressionWrapper(now - Coalesce("started_at", "logged_at"), output_field=DurationField()), "epoch"
+            ),
+            IntegerField(),
+        )
+        seconds = Case(
+            When(duration__isnull=False, then=F("duration")),
+            default=Greatest(elapsed, Value(0)),
+            output_field=IntegerField(),
+        )
+        logs = IssueWorkLog.objects.filter(issue_id=OuterRef("id"), logged_by=user)
+    else:
+        seconds = F("duration")
+        logs = IssueWorkLog.objects.filter(issue_id=OuterRef("id"), logged_by=user, duration__isnull=False)
+    mine = logs.order_by().values("issue_id").annotate(total=Sum(seconds)).values("total")
     return queryset.annotate(my_logged_seconds=Coalesce(mine, Value(0)))
 
 
@@ -227,7 +260,7 @@ def resolve(user, slug, ref):
         if not (project_identifier and number.isdigit()):
             raise invalid_request("ref must be a work item reference such as WEB-12, or its id.")
         items = items.filter(project__identifier__iexact=project_identifier, sequence_id=int(number))
-    return with_relations(with_my_time(items, user)).first()
+    return with_relations(with_my_time(items, user, running=True)).first()
 
 
 def detail(issue):
