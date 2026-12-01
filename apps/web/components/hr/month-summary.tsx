@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { Link } from "react-router";
 import { AlertTriangle, Clock, House, Palmtree, Timer } from "lucide-react";
 // plane imports
 import { useTranslation } from "@plane/i18n";
@@ -34,8 +35,8 @@ type TProps = {
   leave?: THrLeaveStanding | null;
   /** Only to say what a day is worth, so leave can be shown in days. */
   schedule?: THrWorkSchedule | null;
-  /** Opens the leave account. Where there is none, the note about what is left is only text. */
-  onShowLeave?: () => void;
+  /** Where the leave account is read. Where there is none, the note about what is left is only text. */
+  leaveHref?: string;
 };
 
 /** The month's figures, or as much of them as has been counted so far. */
@@ -56,7 +57,7 @@ export const HrMonthSummary = ({
   teleworkDaysThisYear,
   leave,
   schedule,
-  onShowLeave,
+  leaveHref,
 }: TProps) => {
   // Before the early return: a hook that runs only sometimes breaks the moment
   // this month goes from nothing to something, which is the ordinary case.
@@ -87,7 +88,7 @@ export const HrMonthSummary = ({
         teleworkDaysThisYear={teleworkDaysThisYear}
         leave={leave}
         schedule={schedule}
-        onShowLeave={onShowLeave}
+        leaveHref={leaveHref}
       />
     </div>
   );
@@ -185,7 +186,7 @@ const MonthNotes = ({
   teleworkDaysThisYear,
   leave,
   schedule,
-  onShowLeave,
+  leaveHref,
 }: {
   period: THrPeriod;
   shown: TFigures;
@@ -194,7 +195,7 @@ const MonthNotes = ({
   teleworkDaysThisYear?: number | null;
   leave?: THrLeaveStanding | null;
   schedule?: THrWorkSchedule | null;
-  onShowLeave?: () => void;
+  leaveHref?: string;
 }) => {
   const { t } = useTranslation();
 
@@ -214,7 +215,7 @@ const MonthNotes = ({
         </span>
       ) : null}
 
-      <LeaveLeftNote leave={leave} schedule={schedule} onShowLeave={onShowLeave} />
+      <LeaveLeftNote leave={leave} schedule={schedule} leaveHref={leaveHref} />
 
       {/* The year's figure, not the month's: it is reported per calendar year
           and is what somebody actually needs to know before booking another. */}
@@ -279,11 +280,11 @@ const PeriodStateBadge = ({ state }: { state: EHrPeriodState }) => {
 const LeaveLeftNote = ({
   leave,
   schedule,
-  onShowLeave,
+  leaveHref,
 }: {
   leave?: THrLeaveStanding | null;
   schedule?: THrWorkSchedule | null;
-  onShowLeave?: () => void;
+  leaveHref?: string;
 }) => {
   const { t } = useTranslation();
 
@@ -305,16 +306,15 @@ const LeaveLeftNote = ({
     </>
   );
 
-  // The way into the leave account, which is too much to keep on this page all the time: what was
-  // granted, what is waiting, and when each absence was. Only a button where there is somewhere to go.
-  return onShowLeave ? (
-    <button
-      type="button"
-      onClick={onShowLeave}
+  // The way into the leave account, which is too much to keep on this page: what was granted, what is
+  // waiting, and how much of it went in which month. Only a link where there is somewhere to go.
+  return leaveHref ? (
+    <Link
+      to={leaveHref}
       className="inline-flex items-center gap-1 rounded text-tertiary underline-offset-2 hover:text-primary hover:underline focus-visible:ring-1 focus-visible:ring-accent-strong focus-visible:outline-none"
     >
       {note}
-    </button>
+    </Link>
   ) : (
     <span className="inline-flex items-center gap-1 text-tertiary">{note}</span>
   );

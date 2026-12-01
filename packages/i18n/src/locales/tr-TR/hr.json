@@ -815,6 +815,22 @@
       "column_state": "Durum",
       "not_counted": "İzin hakkından düşülmez",
       "refused_because": "Reddedildi: {reason}"
+    },
+    "leave_page": {
+      "leave_year": "İzin yılı",
+      "by_month": "Aylara göre",
+      "time_away": "Devamsızlıklar",
+      "column_month": "Ay",
+      "other_away": "Diğer devamsızlıklar",
+      "all_months": "Tüm aylar",
+      "all_reasons": "Tüm nedenler",
+      "all_states": "Tüm durumlar",
+      "of_total": "toplam {total} içinden",
+      "no_account": "Bu kişi için henüz kayıtlı bir izin hesabı yok.",
+      "total": "Toplam",
+      "working_days_note": "İzin hesabından yalnızca iş günleri düşülür: izin içine denk gelen bir resmî tatil hiçbir şeye mal olmaz, planlanmış iznin üzerine kaydedilen hastalık ise o günü izin yerine alır. Bu yüzden bir ay, aşağıda listelenen devamsızlıklardan daha az çıkabilir.",
+      "clear_filters": "Filtreleri temizle",
+      "nothing_matches": "Eşleşen kayıt yok."
     }
   }
 }

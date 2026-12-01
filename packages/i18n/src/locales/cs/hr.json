@@ -815,6 +815,22 @@
       "column_state": "Stav",
       "not_counted": "Neodečítá se z dovolené",
       "refused_because": "Zamítnuto: {reason}"
+    },
+    "leave_page": {
+      "leave_year": "Dovolenkový rok",
+      "by_month": "Po měsících",
+      "time_away": "Nepřítomnosti",
+      "column_month": "Měsíc",
+      "other_away": "Jiné nepřítomnosti",
+      "all_months": "Všechny měsíce",
+      "all_reasons": "Všechny důvody",
+      "all_states": "Jakýkoli stav",
+      "of_total": "z celkových {total}",
+      "no_account": "Pro tuto osobu zatím není zapsán žádný dovolenkový účet.",
+      "total": "Celkem",
+      "working_days_note": "Z dovolenkového účtu se odečítají jen pracovní dny: státní svátek uprostřed dovolené nestojí nic a nemoc zapsaná přes plánovanou dovolenou vezme tento den místo ní. Proto může měsíc vyjít na méně než nepřítomnosti uvedené níže.",
+      "clear_filters": "Zrušit filtry",
+      "nothing_matches": "Nic takového nenalezeno."
     }
   }
 }

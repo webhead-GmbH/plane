@@ -134,8 +134,12 @@ def _keeps_a_leave_account(contract):
     return contract.records_leave_account if contract else True
 
 
-def leave_charged_between(profile, first, last):
-    """Leave drawn down between two days, inclusive, by the month's own arithmetic.
+def leave_charged_by_day(profile, first, last):
+    """Leave drawn down on each day between two days, inclusive, by the month's own arithmetic.
+
+    Only the days that cost something are in it. Kept as days, rather than as their
+    sum, so the same answer can be cut along months for the leave page and still add
+    up to the account: a total worked out separately from its parts is two answers.
 
     The same question the ledger answers when it builds a day, asked over a window
     that need not be a month and need not have been built. It reads no stored day:
@@ -156,7 +160,7 @@ def leave_charged_between(profile, first, last):
     holidays = _holiday_lookup(profile, first, last)
     absences = _absence_lookup(profile, first, last)
 
-    total = 0
+    charged = {}
     for day in iter_days(first, last):
         covering = absences.covering(day)
         if not covering:
@@ -168,7 +172,7 @@ def leave_charged_between(profile, first, last):
         schedule = effective_schedule(personal_schedules, default_schedules, day)
         holiday = holidays.get(day)
 
-        total += compute_day(
+        minutes = compute_day(
             DayInput(
                 day=day,
                 records_target=records_target,
@@ -181,7 +185,14 @@ def leave_charged_between(profile, first, last):
                 ],
             )
         ).leave_minutes
-    return total
+        if minutes:
+            charged[day] = minutes
+    return charged
+
+
+def leave_charged_between(profile, first, last):
+    """Leave drawn down between two days, inclusive: `leave_charged_by_day`, added up."""
+    return sum(leave_charged_by_day(profile, first, last).values())
 
 
 @dataclass(frozen=True)

@@ -815,6 +815,22 @@
       "column_state": "Status",
       "not_counted": "Tidak mengurangi jatah cuti",
       "refused_because": "Ditolak: {reason}"
+    },
+    "leave_page": {
+      "leave_year": "Tahun cuti",
+      "by_month": "Per bulan",
+      "time_away": "Ketidakhadiran",
+      "column_month": "Bulan",
+      "other_away": "Ketidakhadiran lain",
+      "all_months": "Semua bulan",
+      "all_reasons": "Semua alasan",
+      "all_states": "Semua status",
+      "of_total": "dari total {total}",
+      "no_account": "Belum ada akun cuti yang tercatat untuk orang ini.",
+      "total": "Total",
+      "working_days_note": "Hanya hari kerja yang dikurangkan dari akun cuti: hari libur nasional di tengah cuti tidak memotong apa pun, dan sakit yang dicatat pada cuti yang sudah dipesan mengambil hari itu sebagai gantinya. Karena itu satu bulan bisa lebih sedikit daripada ketidakhadiran yang tercantum di bawah.",
+      "clear_filters": "Hapus filter",
+      "nothing_matches": "Tidak ada entri yang cocok."
     }
   }
 }

@@ -815,6 +815,22 @@
       "column_state": "Stare",
       "not_counted": "Nu se scade din concediu",
       "refused_because": "Refuzată: {reason}"
+    },
+    "leave_page": {
+      "leave_year": "An de concediu",
+      "by_month": "Pe luni",
+      "time_away": "Absențe",
+      "column_month": "Luna",
+      "other_away": "Alte absențe",
+      "all_months": "Toate lunile",
+      "all_reasons": "Toate motivele",
+      "all_states": "Orice stare",
+      "of_total": "din {total} în total",
+      "no_account": "Pentru această persoană nu este încă înregistrat niciun cont de concediu.",
+      "total": "Total",
+      "working_days_note": "Din contul de concediu se scad doar zilele lucrătoare: o sărbătoare legală în mijlocul concediului nu costă nimic, iar o boală înregistrată peste un concediu programat ia ziua în locul lui. De aceea o lună poate ieși mai puțin decât absențele listate mai jos.",
+      "clear_filters": "Șterge filtrele",
+      "nothing_matches": "Nicio înregistrare nu se potrivește."
     }
   }
 }

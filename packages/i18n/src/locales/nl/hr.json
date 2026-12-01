@@ -815,6 +815,22 @@
       "column_state": "Stand van zaken",
       "not_counted": "Gaat niet van het verlof af",
       "refused_because": "Geweigerd: {reason}"
+    },
+    "leave_page": {
+      "leave_year": "Verlofjaar",
+      "by_month": "Per maand",
+      "time_away": "Afwezigheden",
+      "column_month": "Maand",
+      "other_away": "Overige afwezigheid",
+      "all_months": "Alle maanden",
+      "all_reasons": "Alle redenen",
+      "all_states": "Elke stand",
+      "of_total": "van in totaal {total}",
+      "no_account": "Voor deze persoon is nog geen verlofrekening vastgelegd.",
+      "total": "Totaal",
+      "working_days_note": "Alleen werkdagen gaan van de verlofrekening af: een feestdag midden in het verlof kost niets, en ziekte die over geboekt verlof is geregistreerd neemt de dag over in plaats van het verlof. Daarom kan een maand op minder uitkomen dan de afwezigheden hieronder.",
+      "clear_filters": "Filters wissen",
+      "nothing_matches": "Geen registraties komen overeen."
     }
   }
 }
