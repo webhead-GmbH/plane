@@ -35,7 +35,8 @@
       "sent_back_title": "Měsíc {month} vám byl vrácen",
       "reopened_title": "Měsíc {month} byl znovu otevřen",
       "sent_back_by": "Vráceno: {name}, {date}.",
-      "sent_back_hint": "Opravte, co je popsáno, a měsíc odevzdejte znovu."
+      "sent_back_hint": "Opravte, co je popsáno, a měsíc odevzdejte znovu.",
+      "leave_account": "Dovolená"
     },
     "team_time": {
       "title": "Čas týmu",
@@ -85,7 +86,8 @@
       "leave_left_hours": "Zbývá {amount} dovolené",
       "behind_so_far": "{duration} manko za tento měsíc",
       "ahead_so_far": "{duration} přesčas za tento měsíc",
-      "timer_counted": "Běží časovač. Jeho dosavadních {duration} je započteno v údajích a dál se připočítává; než měsíc odevzdáte, zastavte ho."
+      "timer_counted": "Běží časovač. Jeho dosavadních {duration} je započteno v údajích a dál se připočítává; než měsíc odevzdáte, zastavte ho.",
+      "leave_left_hours_and_days": "Zbývá {hours} dovolené ({days})"
     },
     "day_table": {
       "day": "Den",
@@ -797,6 +799,38 @@
       "placeholder": "Pátého byl den nemoci. Zapište ho a pak měsíc odevzdejte znovu.",
       "confirm": "Vrátit",
       "cancel": "Nechat beze změny"
+    },
+    "leave_panel": {
+      "title": "Dovolená, od {from} do {to}",
+      "granted": "Přiděleno",
+      "taken": "Vyčerpáno nebo naplánováno",
+      "waiting": "Čeká na schválení",
+      "waiting_hint": "Odečte se po schválení",
+      "left": "Zbývá",
+      "days": "Dny: {days}",
+      "none_yet": "V tomto dovolenkovém roce zatím není zapsána žádná nepřítomnost.",
+      "column_when": "Kdy",
+      "column_what": "Co",
+      "column_length": "Délka",
+      "column_state": "Stav",
+      "not_counted": "Neodečítá se z dovolené",
+      "refused_because": "Zamítnuto: {reason}"
+    },
+    "leave_page": {
+      "leave_year": "Dovolenkový rok",
+      "by_month": "Po měsících",
+      "time_away": "Nepřítomnosti",
+      "column_month": "Měsíc",
+      "other_away": "Jiné nepřítomnosti",
+      "all_months": "Všechny měsíce",
+      "all_reasons": "Všechny důvody",
+      "all_states": "Jakýkoli stav",
+      "of_total": "z celkových {total}",
+      "no_account": "Pro tuto osobu zatím není zapsán žádný dovolenkový účet.",
+      "total": "Celkem",
+      "working_days_note": "Z dovolenkového účtu se odečítají jen pracovní dny: státní svátek uprostřed dovolené nestojí nic a nemoc zapsaná přes plánovanou dovolenou vezme tento den místo ní. Proto může měsíc vyjít na méně než nepřítomnosti uvedené níže.",
+      "clear_filters": "Zrušit filtry",
+      "nothing_matches": "Nic takového nenalezeno."
     }
   }
 }

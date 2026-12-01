@@ -320,5 +320,8 @@ export function dailyMinutes(schedule: THrWorkSchedule | null | undefined): numb
 export function inDays(minutes: number, schedule: THrWorkSchedule | null | undefined): string | null {
   const daily = dailyMinutes(schedule);
   if (!daily) return null;
-  return (minutes / daily).toFixed(1);
+  // Up to two decimals, and none that are zero: 2 hours of leave on an eight-hour day is
+  // a quarter of a day, which one decimal turned into "0.3" and, a day later, into no change
+  // at all. The hours beside it are exact; this only has to be honest about the days.
+  return String(Number((minutes / daily).toFixed(2)));
 }

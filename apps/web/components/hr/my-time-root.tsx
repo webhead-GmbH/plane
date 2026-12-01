@@ -13,6 +13,7 @@ import {
   Download,
   ListTree,
   MoreHorizontal,
+  Palmtree,
   Plus,
   RefreshCw,
   Scale,
@@ -92,6 +93,9 @@ export const MyTimeRoot = observer(function MyTimeRoot() {
   const [isBusy, setIsBusy] = useState(false);
   const [openDay, setOpenDay] = useState<string | null>(null);
   const [showOpening, setShowOpening] = useState(false);
+  // Leave is a page of its own, where it is read month by month; this one only links to it.
+  const { workspaceSlug } = useParams();
+  const leaveHref = `/${workspaceSlug}/my-time/leave`;
 
   const { t, currentLocale } = useTranslation();
   const { data, isLoading, error, mutate } = useSWR(`HR_ME_${year}_${month}`, () => hrService.me(year, month), {
@@ -174,7 +178,13 @@ export const MyTimeRoot = observer(function MyTimeRoot() {
         />
       </div>
 
-      <MonthBody me={data} viewedMonth={viewedMonth} onPickDay={setOpenDay} onShowMonth={setMonth} />
+      <MonthBody
+        me={data}
+        viewedMonth={viewedMonth}
+        onPickDay={setOpenDay}
+        onShowMonth={setMonth}
+        leaveHref={leaveHref}
+      />
 
       <MonthDialogs
         me={data}
@@ -233,10 +243,12 @@ type TMonthBodyProps = {
   viewedMonth: string;
   onPickDay: (workDate: string) => void;
   onShowMonth: (month: [number, number]) => void;
+  /** Where the leave account is read. */
+  leaveHref: string;
 };
 
 /** The month itself, or why there is nothing in it to count. */
-const MonthBody = ({ me, viewedMonth, onPickDay, onShowMonth }: TMonthBodyProps) => {
+const MonthBody = ({ me, viewedMonth, onPickDay, onShowMonth, leaveHref }: TMonthBodyProps) => {
   const { t, currentLocale } = useTranslation();
   const hireDate = me.profile?.hire_date ?? "";
   const hireMonth = hireDate.slice(0, 7);
@@ -275,7 +287,7 @@ const MonthBody = ({ me, viewedMonth, onPickDay, onShowMonth }: TMonthBodyProps)
           {t(me.is_hr_manager ? "hr.my_time.no_working_week_manager" : "hr.my_time.no_working_week")}
         </p>
       ) : null}
-      <HrMonthFigures me={me} onPickDay={onPickDay} />
+      <HrMonthFigures me={me} onPickDay={onPickDay} leaveHref={me.leave ? leaveHref : undefined} />
     </>
   );
 };
@@ -425,6 +437,7 @@ const MonthActions = ({
           period={period}
           isHrManager={me.is_hr_manager}
           keepsLeaveAccount={keepsLeaveAccount}
+          hasLeave={Boolean(me.leave)}
           onOpeningBalance={onOpeningBalance}
           onRecompute={handleRecompute}
         />
@@ -508,12 +521,15 @@ const MonthMenu = ({
   period,
   isHrManager,
   keepsLeaveAccount,
+  hasLeave,
   onOpeningBalance,
   onRecompute,
 }: {
   period: THrPeriod | null;
   isHrManager: boolean;
   keepsLeaveAccount: boolean;
+  /** Whether a leave year is on record, so there is an account to open. */
+  hasLeave: boolean;
   onOpeningBalance: () => void;
   onRecompute: () => void;
 }) => {
@@ -536,6 +552,13 @@ const MonthMenu = ({
         }
       />
       <MenuContent side="bottom" align="end">
+        {hasLeave ? (
+          <MenuItem
+            icon={<Icon icon={Palmtree} />}
+            label={t("hr.my_time.leave_account")}
+            onClick={() => navigate(`/${workspaceSlug}/my-time/leave`)}
+          />
+        ) : null}
         <MenuItem icon={<Icon icon={Scale} />} label={t("hr.my_time.opening")} onClick={onOpeningBalance} />
         {period ? (
           <>

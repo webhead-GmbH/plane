@@ -35,7 +35,8 @@
       "sent_back_title": "Luna {month} v-a fost trimisă înapoi",
       "reopened_title": "Luna {month} a fost redeschisă",
       "sent_back_by": "Trimisă înapoi de {name} pe {date}.",
-      "sent_back_hint": "Corectați ce este descris, apoi predați din nou luna."
+      "sent_back_hint": "Corectați ce este descris, apoi predați din nou luna.",
+      "leave_account": "Concediu"
     },
     "team_time": {
       "title": "Timpul echipei",
@@ -85,7 +86,8 @@
       "leave_left_hours": "A rămas {amount} de concediu",
       "behind_so_far": "{duration} în urmă luna aceasta",
       "ahead_so_far": "{duration} în avans luna aceasta",
-      "timer_counted": "Un cronometru rulează. Cele {duration} de până acum sunt deja incluse în cifre și continuă să se adune; opriți-l înainte să predați luna."
+      "timer_counted": "Un cronometru rulează. Cele {duration} de până acum sunt deja incluse în cifre și continuă să se adune; opriți-l înainte să predați luna.",
+      "leave_left_hours_and_days": "A rămas {hours} de concediu ({days})"
     },
     "day_table": {
       "day": "Zi",
@@ -797,6 +799,38 @@
       "placeholder": "Pe 5 a fost zi de boală. Înregistrați-o, apoi predați din nou luna.",
       "confirm": "Trimite înapoi",
       "cancel": "Lasă așa"
+    },
+    "leave_panel": {
+      "title": "Concediu, de la {from} până la {to}",
+      "granted": "Acordate",
+      "taken": "Luate sau programate",
+      "waiting": "Așteaptă aprobarea",
+      "waiting_hint": "Se scade după aprobare",
+      "left": "Rămase",
+      "days": "{days, plural, one {# zi} other {# zile}}",
+      "none_yet": "În acest an de concediu nu este încă înregistrată nicio absență.",
+      "column_when": "Când",
+      "column_what": "Ce",
+      "column_length": "Durată",
+      "column_state": "Stare",
+      "not_counted": "Nu se scade din concediu",
+      "refused_because": "Refuzată: {reason}"
+    },
+    "leave_page": {
+      "leave_year": "An de concediu",
+      "by_month": "Pe luni",
+      "time_away": "Absențe",
+      "column_month": "Luna",
+      "other_away": "Alte absențe",
+      "all_months": "Toate lunile",
+      "all_reasons": "Toate motivele",
+      "all_states": "Orice stare",
+      "of_total": "din {total} în total",
+      "no_account": "Pentru această persoană nu este încă înregistrat niciun cont de concediu.",
+      "total": "Total",
+      "working_days_note": "Din contul de concediu se scad doar zilele lucrătoare: o sărbătoare legală în mijlocul concediului nu costă nimic, iar o boală înregistrată peste un concediu programat ia ziua în locul lui. De aceea o lună poate ieși mai puțin decât absențele listate mai jos.",
+      "clear_filters": "Șterge filtrele",
+      "nothing_matches": "Nicio înregistrare nu se potrivește."
     }
   }
 }

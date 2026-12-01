@@ -35,7 +35,8 @@
       "sent_back_title": "{month} ti è stato rimandato indietro",
       "reopened_title": "{month} è stato riaperto",
       "sent_back_by": "Rimandato indietro da {name} il {date}.",
-      "sent_back_hint": "Correggi quanto indicato, poi consegna di nuovo il mese."
+      "sent_back_hint": "Correggi quanto indicato, poi consegna di nuovo il mese.",
+      "leave_account": "Ferie"
     },
     "team_time": {
       "title": "Tempo del team",
@@ -85,7 +86,8 @@
       "leave_left_hours": "{amount} di ferie rimaste",
       "behind_so_far": "{duration} di arretrato questo mese",
       "ahead_so_far": "{duration} di anticipo questo mese",
-      "timer_counted": "Un timer è in funzione. I suoi {duration} finora sono già contati nelle cifre e continuano ad aumentare; lo fermi prima di consegnare il mese."
+      "timer_counted": "Un timer è in funzione. I suoi {duration} finora sono già contati nelle cifre e continuano ad aumentare; lo fermi prima di consegnare il mese.",
+      "leave_left_hours_and_days": "{hours} di ferie rimaste ({days})"
     },
     "day_table": {
       "day": "Giorno",
@@ -797,6 +799,38 @@
       "placeholder": "Il 5 era un giorno di malattia. Va registrato, poi il mese va consegnato di nuovo.",
       "confirm": "Rimanda indietro",
       "cancel": "Lascia com’è"
+    },
+    "leave_panel": {
+      "title": "Ferie, dal {from} al {to}",
+      "granted": "Concesse",
+      "taken": "Godute o prenotate",
+      "waiting": "In attesa di approvazione",
+      "waiting_hint": "Viene scalato una volta approvato",
+      "left": "Rimaste",
+      "days": "{days, plural, one {# giorno} other {# giorni}}",
+      "none_yet": "Nessuna assenza registrata in questo anno di ferie.",
+      "column_when": "Quando",
+      "column_what": "Cosa",
+      "column_length": "Durata",
+      "column_state": "Stato",
+      "not_counted": "Non viene scalato dalle ferie",
+      "refused_because": "Rifiutata: {reason}"
+    },
+    "leave_page": {
+      "leave_year": "Anno di ferie",
+      "by_month": "Per mese",
+      "time_away": "Assenze",
+      "column_month": "Mese",
+      "other_away": "Altre assenze",
+      "all_months": "Tutti i mesi",
+      "all_reasons": "Tutti i motivi",
+      "all_states": "Qualsiasi stato",
+      "of_total": "su {total} in tutto",
+      "no_account": "Per questa persona non è ancora registrato alcun conto ferie.",
+      "total": "Totale",
+      "working_days_note": "Dal conto ferie si scalano solo i giorni lavorativi: un giorno festivo durante le ferie non costa nulla, e una malattia registrata sopra ferie già prenotate prende il giorno al loro posto. Per questo un mese può risultare inferiore alle assenze elencate sotto.",
+      "clear_filters": "Cancella filtri",
+      "nothing_matches": "Nessuna voce corrisponde."
     }
   }
 }

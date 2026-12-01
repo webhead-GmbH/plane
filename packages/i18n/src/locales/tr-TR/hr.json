@@ -35,7 +35,8 @@
       "sent_back_title": "{month} size geri gönderildi",
       "reopened_title": "{month} yeniden açıldı",
       "sent_back_by": "{name} tarafından {date} tarihinde geri gönderildi.",
-      "sent_back_hint": "Anlatılanı düzeltin, ardından ayı yeniden teslim edin."
+      "sent_back_hint": "Anlatılanı düzeltin, ardından ayı yeniden teslim edin.",
+      "leave_account": "İzin"
     },
     "team_time": {
       "title": "Ekip zamanı",
@@ -85,7 +86,8 @@
       "leave_left_hours": "{amount} izin kaldı",
       "behind_so_far": "Bu ay {duration} geride",
       "ahead_so_far": "Bu ay {duration} ileride",
-      "timer_counted": "Bir zamanlayıcı çalışıyor. Şimdiye kadarki {duration} süresi rakamlara dahil ve artmaya devam ediyor; ayı teslim etmeden önce durdurun."
+      "timer_counted": "Bir zamanlayıcı çalışıyor. Şimdiye kadarki {duration} süresi rakamlara dahil ve artmaya devam ediyor; ayı teslim etmeden önce durdurun.",
+      "leave_left_hours_and_days": "{hours} izin kaldı ({days})"
     },
     "day_table": {
       "day": "Gün",
@@ -797,6 +799,38 @@
       "placeholder": "Ayın 5’i hastalık günüydü. Kaydedin, ardından ayı yeniden teslim edin.",
       "confirm": "Geri gönder",
       "cancel": "Olduğu gibi bırak"
+    },
+    "leave_panel": {
+      "title": "İzin, {from} – {to}",
+      "granted": "Tanınan",
+      "taken": "Kullanılan veya planlanan",
+      "waiting": "Onay bekliyor",
+      "waiting_hint": "Onaylanınca düşülür",
+      "left": "Kalan",
+      "days": "{days} gün",
+      "none_yet": "Bu izin yılında henüz kayıtlı bir devamsızlık yok.",
+      "column_when": "Ne zaman",
+      "column_what": "Ne",
+      "column_length": "Süre",
+      "column_state": "Durum",
+      "not_counted": "İzin hakkından düşülmez",
+      "refused_because": "Reddedildi: {reason}"
+    },
+    "leave_page": {
+      "leave_year": "İzin yılı",
+      "by_month": "Aylara göre",
+      "time_away": "Devamsızlıklar",
+      "column_month": "Ay",
+      "other_away": "Diğer devamsızlıklar",
+      "all_months": "Tüm aylar",
+      "all_reasons": "Tüm nedenler",
+      "all_states": "Tüm durumlar",
+      "of_total": "toplam {total} içinden",
+      "no_account": "Bu kişi için henüz kayıtlı bir izin hesabı yok.",
+      "total": "Toplam",
+      "working_days_note": "İzin hesabından yalnızca iş günleri düşülür: izin içine denk gelen bir resmî tatil hiçbir şeye mal olmaz, planlanmış iznin üzerine kaydedilen hastalık ise o günü izin yerine alır. Bu yüzden bir ay, aşağıda listelenen devamsızlıklardan daha az çıkabilir.",
+      "clear_filters": "Filtreleri temizle",
+      "nothing_matches": "Eşleşen kayıt yok."
     }
   }
 }

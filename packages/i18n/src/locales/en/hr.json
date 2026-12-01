@@ -35,7 +35,8 @@
       "sent_back_title": "{month} was sent back to you",
       "reopened_title": "{month} was reopened",
       "sent_back_by": "Sent back by {name} on {date}.",
-      "sent_back_hint": "Put right what it says, then hand the month in again."
+      "sent_back_hint": "Put right what it says, then hand the month in again.",
+      "leave_account": "Leave account"
     },
     "team_time": {
       "title": "Team time",
@@ -85,7 +86,8 @@
       "leave_left_hours": "{amount} of leave left",
       "behind_so_far": "{duration} behind so far this month",
       "ahead_so_far": "{duration} ahead so far this month",
-      "timer_counted": "A timer is running. Its {duration} so far is counted in the figures and keeps counting; stop it before you hand the month in."
+      "timer_counted": "A timer is running. Its {duration} so far is counted in the figures and keeps counting; stop it before you hand the month in.",
+      "leave_left_hours_and_days": "{hours} of leave left ({days})"
     },
     "day_table": {
       "day": "Day",
@@ -797,6 +799,38 @@
       "placeholder": "The 5th was a sick day. Record it, then hand the month in again.",
       "confirm": "Send back",
       "cancel": "Keep as it is"
+    },
+    "leave_panel": {
+      "title": "Leave, {from} to {to}",
+      "granted": "Granted",
+      "taken": "Taken or booked",
+      "waiting": "Waiting for agreement",
+      "waiting_hint": "Comes off once it is agreed",
+      "left": "Left",
+      "days": "{days, plural, one {# day} other {# days}}",
+      "none_yet": "No time off recorded in this leave year yet.",
+      "column_when": "When",
+      "column_what": "What",
+      "column_length": "Length",
+      "column_state": "Where it stands",
+      "not_counted": "Does not come off the leave account",
+      "refused_because": "Refused: {reason}"
+    },
+    "leave_page": {
+      "leave_year": "Leave year",
+      "by_month": "By month",
+      "time_away": "Time away",
+      "column_month": "Month",
+      "other_away": "Other time away",
+      "all_months": "All months",
+      "all_reasons": "All reasons",
+      "all_states": "Any state",
+      "of_total": "of {total} in all",
+      "no_account": "No leave account is on record for this person yet.",
+      "total": "Total",
+      "working_days_note": "Only working days come off the leave account: a public holiday inside leave costs none, and sickness recorded over booked leave takes the day instead. That is why a month can come to less than the absences listed below.",
+      "clear_filters": "Clear filters",
+      "nothing_matches": "No entries match that."
     }
   }
 }

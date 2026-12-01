@@ -35,7 +35,8 @@
       "sent_back_title": "Te han devuelto {month}",
       "reopened_title": "Se ha reabierto {month}",
       "sent_back_by": "Devuelto por {name} el {date}.",
-      "sent_back_hint": "Corrige lo que se indica y vuelve a entregar el mes."
+      "sent_back_hint": "Corrige lo que se indica y vuelve a entregar el mes.",
+      "leave_account": "Vacaciones"
     },
     "team_time": {
       "title": "Tiempo del equipo",
@@ -85,7 +86,8 @@
       "leave_left_hours": "Quedan {amount} de vacaciones",
       "behind_so_far": "{duration} de retraso este mes",
       "ahead_so_far": "{duration} de adelanto este mes",
-      "timer_counted": "Hay un temporizador en marcha. Sus {duration} hasta ahora ya cuentan en las cifras y siguen sumando; deténgalo antes de entregar el mes."
+      "timer_counted": "Hay un temporizador en marcha. Sus {duration} hasta ahora ya cuentan en las cifras y siguen sumando; deténgalo antes de entregar el mes.",
+      "leave_left_hours_and_days": "Quedan {hours} de vacaciones ({days})"
     },
     "day_table": {
       "day": "Día",
@@ -797,6 +799,38 @@
       "placeholder": "El día 5 fue una baja por enfermedad. Hay que registrarla y entregar el mes de nuevo.",
       "confirm": "Devolver",
       "cancel": "Dejarlo como está"
+    },
+    "leave_panel": {
+      "title": "Vacaciones, del {from} al {to}",
+      "granted": "Concedidos",
+      "taken": "Tomados o reservados",
+      "waiting": "Pendiente de aprobación",
+      "waiting_hint": "Se descuenta cuando se apruebe",
+      "left": "Restantes",
+      "days": "{days, plural, one {# día} other {# días}}",
+      "none_yet": "Todavía no hay ausencias registradas en este año de vacaciones.",
+      "column_when": "Cuándo",
+      "column_what": "Qué",
+      "column_length": "Duración",
+      "column_state": "Estado",
+      "not_counted": "No se descuenta de las vacaciones",
+      "refused_because": "Rechazada: {reason}"
+    },
+    "leave_page": {
+      "leave_year": "Año de vacaciones",
+      "by_month": "Por mes",
+      "time_away": "Ausencias",
+      "column_month": "Mes",
+      "other_away": "Otras ausencias",
+      "all_months": "Todos los meses",
+      "all_reasons": "Todos los motivos",
+      "all_states": "Cualquier estado",
+      "of_total": "de {total} en total",
+      "no_account": "Todavía no hay una cuenta de vacaciones registrada para esta persona.",
+      "total": "Total",
+      "working_days_note": "De la cuenta de vacaciones solo se descuentan los días laborables: un festivo dentro de las vacaciones no cuesta nada, y una baja por enfermedad registrada sobre vacaciones reservadas ocupa ese día en su lugar. Por eso un mes puede resultar menor que las ausencias de la lista de abajo.",
+      "clear_filters": "Quitar filtros",
+      "nothing_matches": "Ningún registro coincide."
     }
   }
 }

@@ -94,6 +94,7 @@ function PersonMonth() {
 /** What the person sees on My time, with when they were at work and no way to change anything. */
 const PersonMonthFigures = ({ me }: { me: THrMe }) => {
   const { t } = useTranslation();
+  const { workspaceSlug } = useParams();
   const { period, profile, contract } = me;
   const name = profile?.member_display_name ?? "";
 
@@ -109,7 +110,11 @@ const PersonMonthFigures = ({ me }: { me: THrMe }) => {
         <p className="text-13 text-tertiary">{t("hr.person_month.read_only", { name, page: t("hr.my_time.title") })}</p>
       </div>
 
-      <HrMonthFigures me={me} attendance={attendance} />
+      <HrMonthFigures
+        me={me}
+        attendance={attendance}
+        leaveHref={me.leave && profile ? `/${workspaceSlug}/my-time/leave?profile=${profile.id}` : undefined}
+      />
 
       {contract?.records_attendance && attendance?.length === 0 ? (
         <p className="text-13 text-tertiary">{t("hr.person_month.no_attendance")}</p>

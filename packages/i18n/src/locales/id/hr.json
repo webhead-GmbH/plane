@@ -35,7 +35,8 @@
       "sent_back_title": "{month} dikembalikan kepada Anda",
       "reopened_title": "{month} dibuka kembali",
       "sent_back_by": "Dikembalikan oleh {name} pada {date}.",
-      "sent_back_hint": "Perbaiki yang dijelaskan, lalu serahkan bulan itu lagi."
+      "sent_back_hint": "Perbaiki yang dijelaskan, lalu serahkan bulan itu lagi.",
+      "leave_account": "Cuti"
     },
     "team_time": {
       "title": "Waktu tim",
@@ -85,7 +86,8 @@
       "leave_left_hours": "Sisa cuti {amount}",
       "behind_so_far": "Kurang {duration} bulan ini",
       "ahead_so_far": "Lebih {duration} bulan ini",
-      "timer_counted": "Pengatur waktu sedang berjalan. {duration} sejauh ini sudah dihitung dalam angka dan terus bertambah; hentikan sebelum Anda menyerahkan bulan ini."
+      "timer_counted": "Pengatur waktu sedang berjalan. {duration} sejauh ini sudah dihitung dalam angka dan terus bertambah; hentikan sebelum Anda menyerahkan bulan ini.",
+      "leave_left_hours_and_days": "Sisa cuti {hours} ({days})"
     },
     "day_table": {
       "day": "Hari",
@@ -797,6 +799,38 @@
       "placeholder": "Tanggal 5 adalah hari sakit. Catat, lalu serahkan bulan itu lagi.",
       "confirm": "Kembalikan",
       "cancel": "Biarkan seperti ini"
+    },
+    "leave_panel": {
+      "title": "Cuti, {from} sampai {to}",
+      "granted": "Diberikan",
+      "taken": "Terpakai atau dijadwalkan",
+      "waiting": "Menunggu persetujuan",
+      "waiting_hint": "Dikurangi setelah disetujui",
+      "left": "Sisa",
+      "days": "{days} hari",
+      "none_yet": "Belum ada ketidakhadiran yang tercatat di tahun cuti ini.",
+      "column_when": "Kapan",
+      "column_what": "Apa",
+      "column_length": "Durasi",
+      "column_state": "Status",
+      "not_counted": "Tidak mengurangi jatah cuti",
+      "refused_because": "Ditolak: {reason}"
+    },
+    "leave_page": {
+      "leave_year": "Tahun cuti",
+      "by_month": "Per bulan",
+      "time_away": "Ketidakhadiran",
+      "column_month": "Bulan",
+      "other_away": "Ketidakhadiran lain",
+      "all_months": "Semua bulan",
+      "all_reasons": "Semua alasan",
+      "all_states": "Semua status",
+      "of_total": "dari total {total}",
+      "no_account": "Belum ada akun cuti yang tercatat untuk orang ini.",
+      "total": "Total",
+      "working_days_note": "Hanya hari kerja yang dikurangkan dari akun cuti: hari libur nasional di tengah cuti tidak memotong apa pun, dan sakit yang dicatat pada cuti yang sudah dipesan mengambil hari itu sebagai gantinya. Karena itu satu bulan bisa lebih sedikit daripada ketidakhadiran yang tercantum di bawah.",
+      "clear_filters": "Hapus filter",
+      "nothing_matches": "Tidak ada entri yang cocok."
     }
   }
 }

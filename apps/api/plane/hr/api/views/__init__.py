@@ -25,6 +25,7 @@ from .master_data import (
     HrDefaultHolidayCalendarEndpoint,
     HrStandardAbsenceTypesEndpoint,
 )
+from .leave import HrLeaveEndpoint
 from .period import (
     HrAccessEndpoint,
     HrMeEndpoint,
@@ -83,6 +84,7 @@ __all__ = [
     "HrMonthExportEndpoint",
     "HrOpeningBalanceAcknowledgeEndpoint",
     "HrOpeningBalanceEndpoint",
+    "HrLeaveEndpoint",
     "HrOverviewEndpoint",
     "HrPeriodApproveEndpoint",
     "HrPeriodDaySettleEndpoint",

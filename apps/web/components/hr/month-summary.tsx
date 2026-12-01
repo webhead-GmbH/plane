@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+import { Link } from "react-router";
 import { AlertTriangle, Clock, House, Palmtree, Timer } from "lucide-react";
 // plane imports
 import { useTranslation } from "@plane/i18n";
@@ -34,6 +35,8 @@ type TProps = {
   leave?: THrLeaveStanding | null;
   /** Only to say what a day is worth, so leave can be shown in days. */
   schedule?: THrWorkSchedule | null;
+  /** Where the leave account is read. Where there is none, the note about what is left is only text. */
+  leaveHref?: string;
 };
 
 /** The month's figures, or as much of them as has been counted so far. */
@@ -54,6 +57,7 @@ export const HrMonthSummary = ({
   teleworkDaysThisYear,
   leave,
   schedule,
+  leaveHref,
 }: TProps) => {
   // Before the early return: a hook that runs only sometimes breaks the moment
   // this month goes from nothing to something, which is the ordinary case.
@@ -84,6 +88,7 @@ export const HrMonthSummary = ({
         teleworkDaysThisYear={teleworkDaysThisYear}
         leave={leave}
         schedule={schedule}
+        leaveHref={leaveHref}
       />
     </div>
   );
@@ -181,6 +186,7 @@ const MonthNotes = ({
   teleworkDaysThisYear,
   leave,
   schedule,
+  leaveHref,
 }: {
   period: THrPeriod;
   shown: TFigures;
@@ -189,6 +195,7 @@ const MonthNotes = ({
   teleworkDaysThisYear?: number | null;
   leave?: THrLeaveStanding | null;
   schedule?: THrWorkSchedule | null;
+  leaveHref?: string;
 }) => {
   const { t } = useTranslation();
 
@@ -208,7 +215,7 @@ const MonthNotes = ({
         </span>
       ) : null}
 
-      <LeaveLeftNote leave={leave} schedule={schedule} />
+      <LeaveLeftNote leave={leave} schedule={schedule} leaveHref={leaveHref} />
 
       {/* The year's figure, not the month's: it is reported per calendar year
           and is what somebody actually needs to know before booking another. */}
@@ -270,19 +277,45 @@ const PeriodStateBadge = ({ state }: { state: EHrPeriodState }) => {
  * shown that way wherever the schedule says what a day is worth. The unit is
  * named either way: "8.4" on its own was a number nobody could act on.
  */
-const LeaveLeftNote = ({ leave, schedule }: { leave?: THrLeaveStanding | null; schedule?: THrWorkSchedule | null }) => {
+const LeaveLeftNote = ({
+  leave,
+  schedule,
+  leaveHref,
+}: {
+  leave?: THrLeaveStanding | null;
+  schedule?: THrWorkSchedule | null;
+  leaveHref?: string;
+}) => {
   const { t } = useTranslation();
 
   if (!leave) return null;
 
   const days = inDays(leave.remaining_minutes, schedule);
 
-  return (
-    <span className="inline-flex items-center gap-1 text-tertiary">
+  // Both, hours first: the hours are exact and are what moves when somebody takes two hours off,
+  // where days rounded to a decimal looked like they had not changed.
+  const note = (
+    <>
       <Palmtree className="size-3" />
       {days !== null
-        ? t("hr.summary.leave_left_days", { amount: days })
+        ? t("hr.summary.leave_left_hours_and_days", {
+            hours: formatMinutes(leave.remaining_minutes),
+            days: t("hr.leave_panel.days", { days: Number(days) }),
+          })
         : t("hr.summary.leave_left_hours", { amount: formatMinutes(leave.remaining_minutes) })}
-    </span>
+    </>
+  );
+
+  // The way into the leave account, which is too much to keep on this page: what was granted, what is
+  // waiting, and how much of it went in which month. Only a link where there is somewhere to go.
+  return leaveHref ? (
+    <Link
+      to={leaveHref}
+      className="inline-flex items-center gap-1 rounded text-tertiary underline-offset-2 hover:text-primary hover:underline focus-visible:ring-1 focus-visible:ring-accent-strong focus-visible:outline-none"
+    >
+      {note}
+    </Link>
+  ) : (
+    <span className="inline-flex items-center gap-1 text-tertiary">{note}</span>
   );
 };
