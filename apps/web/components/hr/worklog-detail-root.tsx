@@ -29,7 +29,8 @@ import {
 // local imports
 import { HrFigure } from "./figure";
 import { HrPeriodStepper } from "./period-stepper";
-import { CATEGORY_KEY, DetailFilters, ExportButton, FilteredNote, GroupingTabs } from "./worklog-detail-tools";
+import { DetailFilters, ExportButton, FilteredNote, GroupingTabs } from "./worklog-detail-tools";
+import { CATEGORY_KEY } from "./worklog-detail-export";
 import {
   formatDayLabel,
   formatDayWithYear,
