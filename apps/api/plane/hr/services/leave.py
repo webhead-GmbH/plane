@@ -174,7 +174,8 @@ def year_view(profile, today, start=None):
     is on record at all, which is a different thing from a year with none of it left.
 
     Every month is the ledger's own arithmetic over that month, cut from the same days the
-    account is summed from, so the months add up to what is taken. Waiting requests and time
+    account is summed from, so the months add up to what is taken. Waiting requests, by the
+    same arithmetic as if they were agreed (a public holiday inside one costs nothing), and time
     away that costs the account nothing (sickness, say) are shown beside them per month, and
     not in them: a refusal must not have to put anything back, and the month would disagree
     with the account.
@@ -192,6 +193,7 @@ def year_view(profile, today, start=None):
 
     slices = months_of(first, last)
     charged = leave_charged_by_day(profile, first, last)
+    waiting = leave_charged_by_day(profile, first, last, state=HrAbsence.State.REQUESTED)
     entries = history(profile, first, last, slices)
 
     months = []
@@ -201,12 +203,9 @@ def year_view(profile, today, start=None):
                 "year": year,
                 "month": month,
                 "leave_minutes": sum(minutes for day, minutes in charged.items() if month_first <= day <= month_last),
-                # Asked for and not yet agreed, for a reason that would come off the account if it is.
-                "waiting_minutes": sum(
-                    entry["by_month"].get(key, 0)
-                    for entry in entries
-                    if entry["state"] == HrAbsence.State.REQUESTED and entry["draws_on_leave"]
-                ),
+                # Asked for and not yet agreed, for a reason that would come off the account if it is: as
+                # much as would come off, so a request over a public holiday does not wait for more.
+                "waiting_minutes": sum(minutes for day, minutes in waiting.items() if month_first <= day <= month_last),
                 # Agreed, and costing the account nothing: sickness, unpaid leave, and the like.
                 "other_minutes": sum(
                     entry["by_month"].get(key, 0)

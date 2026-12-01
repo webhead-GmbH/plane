@@ -281,6 +281,23 @@ class TestMonthByMonth:
         assert december["leave_minutes"] == 0
         assert page["year"]["pending_minutes"] == sum(m["waiting_minutes"] for m in page["months"]) == 2 * DAY
 
+    def test_a_request_over_a_public_holiday_waits_for_what_would_come_off_not_its_length(self, workspace, person):
+        user, profile = person
+        calendar = HrHolidayCalendar.objects.create(
+            workspace=workspace, name="Austria", country_code="AT", is_default=True
+        )
+        HrHoliday.objects.create(workspace=workspace, calendar=calendar, date=date(2026, 3, 3), name_de="Feiertag")
+        annual = a_reason(workspace, draws_on_leave=True)
+        # Monday to Wednesday, with the Tuesday a public holiday: three days long, two of them leave.
+        record(user, profile, annual, "2026-03-02", "2026-03-04", as_self=True)
+
+        page = page_of(user)
+
+        assert month_of(page, "2026-03")["waiting_minutes"] == 2 * DAY
+        assert page["year"]["pending_minutes"] == 2 * DAY
+        # The list still shows the request as asked for.
+        assert page["entries"][0]["total_minutes"] == 3 * DAY
+
     def test_time_away_that_costs_the_account_nothing_is_a_column_of_its_own(self, workspace, manager, person):
         user, profile = person
         sick = a_reason(workspace, draws_on_leave=False, name="Krankenstand")

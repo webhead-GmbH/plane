@@ -134,8 +134,12 @@ def _keeps_a_leave_account(contract):
     return contract.records_leave_account if contract else True
 
 
-def leave_charged_by_day(profile, first, last):
+def leave_charged_by_day(profile, first, last, state=HrAbsence.State.APPROVED):
     """Leave drawn down on each day between two days, inclusive, by the month's own arithmetic.
+
+    Of agreed absences, unless another `state` is asked for: asking for the requested ones answers
+    what would come off if they were all agreed, with the holiday and sickness rules applied, which
+    is what a request that is still waiting should be shown as.
 
     Only the days that cost something are in it. Kept as days, rather than as their
     sum, so the same answer can be cut along months for the leave page and still add
@@ -158,7 +162,7 @@ def leave_charged_by_day(profile, first, last):
     personal_schedules = list(HrWorkSchedule.objects.filter(profile_id=profile.id))
     default_schedules = list(HrWorkSchedule.objects.filter(profile__isnull=True))
     holidays = _holiday_lookup(profile, first, last)
-    absences = _absence_lookup(profile, first, last)
+    absences = _absence_lookup(profile, first, last, state)
 
     charged = {}
     for day in iter_days(first, last):
@@ -351,11 +355,11 @@ def _holiday_lookup(profile, first, last):
     return HolidayLookup(list(holidays))
 
 
-def _absence_lookup(profile, first, last):
+def _absence_lookup(profile, first, last, state=HrAbsence.State.APPROVED):
     absences = (
         HrAbsence.objects.filter(
             profile_id=profile.id,
-            state=HrAbsence.State.APPROVED,
+            state=state,
             start_date__lte=last,
             end_date__gte=first,
         )
