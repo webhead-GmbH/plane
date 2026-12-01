@@ -826,6 +826,22 @@
       "column_state": "Statut",
       "not_counted": "Ne compte pas dans le solde de congés",
       "refused_because": "Refusée : {reason}"
+    },
+    "leave_page": {
+      "leave_year": "Année de congés",
+      "by_month": "Par mois",
+      "time_away": "Absences",
+      "column_month": "Mois",
+      "other_away": "Autres absences",
+      "all_months": "Tous les mois",
+      "all_reasons": "Tous les motifs",
+      "all_states": "Tous les statuts",
+      "of_total": "sur {total} au total",
+      "no_account": "Aucun compte de congés n’est encore enregistré pour cette personne.",
+      "total": "Total",
+      "working_days_note": "Seuls les jours ouvrés sont déduits du compte de congés : un jour férié au milieu des congés ne coûte rien, et une maladie enregistrée sur des congés posés prend le jour à leur place. C’est pourquoi un mois peut compter moins que les absences listées plus bas.",
+      "clear_filters": "Effacer les filtres",
+      "nothing_matches": "Aucune saisie ne correspond."
     }
   }
 }

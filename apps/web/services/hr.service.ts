@@ -195,15 +195,13 @@ export type THrLeaveStanding = {
   /** Signed: somebody allowed leave in advance is over, and that is worth seeing. */
   remaining_minutes: number;
   is_final: boolean;
-  /** Leave asked for and not yet agreed. Not in `taken_minutes`: a refusal must not have to put it back. */
-  pending_minutes: number;
-  /** The time away recorded in this leave year, newest first, whether or not it came off the account. */
-  entries: THrLeaveEntry[];
 };
 
-/** One absence of a leave year, as the personal view lists it. */
+/** One absence of a leave year, as the leave page lists it. */
 export type THrLeaveEntry = {
   id: string;
+  /** What the list can be narrowed to one reason by. */
+  absence_type_id: string;
   absence_type_name: string;
   absence_type_name_en: string;
   start_date: string;
@@ -215,6 +213,43 @@ export type THrLeaveEntry = {
   /** Whether its reason comes off the leave account. Sick leave, for one, does not. */
   draws_on_leave: boolean;
   rejection_reason: string;
+  /**
+   * How much of the absence falls in each month of the leave year, by "2026-03". The absence itself can
+   * be longer than the year, or than one month, and a month shows only its part.
+   */
+  by_month: Record<string, number>;
+};
+
+/** One month of a leave year: what came off the account, what is waiting to, and what cost it nothing. */
+export type THrLeaveMonth = {
+  year: number;
+  month: number;
+  /** Agreed leave that came off the account. Adds up, over the year, to what is taken. */
+  leave_minutes: number;
+  /** Leave asked for and not yet agreed. Not in `leave_minutes`: a refusal must not have to put it back. */
+  waiting_minutes: number;
+  /** Agreed time away whose reason costs the account nothing, sickness for one. */
+  other_minutes: number;
+};
+
+/** One leave year of somebody's account, as the leave page shows it. */
+export type THrLeavePage = {
+  /** Whose it is. Null where the reader is not employed through the module. */
+  profile: THrEmploymentProfile | null;
+  /** Only to say what a day is worth, so the figures can be shown in days. */
+  schedule: THrWorkSchedule | null;
+  /** The leave years on record, newest first, for choosing another. */
+  years: { start: string; end: string }[];
+  /** Null where no leave account is kept for the person, or no year's entitlement is on record yet. */
+  year:
+    | (THrLeaveStanding & {
+        /** Leave asked for and not yet agreed, in all. Not in `taken_minutes`. */
+        pending_minutes: number;
+      })
+    | null;
+  months: THrLeaveMonth[];
+  /** The time away recorded in this leave year, newest first, whether or not it came off the account. */
+  entries: THrLeaveEntry[];
 };
 
 /** Everything the personal view needs, in one response. */
@@ -722,6 +757,19 @@ export class HrService extends APIService {
     if (profileId) params.set("profile_id", profileId);
     const query = params.size > 0 ? `?${params.toString()}` : "";
     return this.get(`${this.base}/me/${query}`)
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw withStatus(error);
+      });
+  }
+
+  /** One leave year of somebody's account. `start` picks the year that starts on that day; none opens the current one. */
+  async leave(profileId?: string, start?: string): Promise<THrLeavePage> {
+    const params = new URLSearchParams();
+    if (profileId) params.set("profile_id", profileId);
+    if (start) params.set("start", start);
+    const query = params.size > 0 ? `?${params.toString()}` : "";
+    return this.get(`${this.base}/leave/${query}`)
       .then((response) => response?.data)
       .catch((error) => {
         throw withStatus(error);

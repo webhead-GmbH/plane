@@ -20,8 +20,8 @@ type TProps = {
   /** Opens a day for editing. Absent where the month is only being read. */
   onPickDay?: (workDate: string) => void;
   attendance?: THrAttendanceDay[];
-  /** Opens the leave account, which is not kept on this page. */
-  onShowLeave?: () => void;
+  /** Where the leave account is read, which is not kept on this page. */
+  leaveHref?: string;
 };
 
 /**
@@ -29,7 +29,7 @@ type TProps = {
  * day-by-day behind both. Shared with the page a manager reads, so the two cannot
  * come to show different figures for the same month.
  */
-export const HrMonthFigures = ({ me, onPickDay, attendance, onShowLeave }: TProps) => {
+export const HrMonthFigures = ({ me, onPickDay, attendance, leaveHref }: TProps) => {
   // A timer still running counts as it goes, so nobody has to stop it to see where they stand.
   const runningMinutes = useRunningMinutes(me.running_timer);
   const period = withRunningTimer(me.period, me.running_timer, runningMinutes);
@@ -44,7 +44,7 @@ export const HrMonthFigures = ({ me, onPickDay, attendance, onShowLeave }: TProp
         teleworkDaysThisYear={me.telework_days_this_year}
         leave={me.leave}
         schedule={me.schedule}
-        onShowLeave={onShowLeave}
+        leaveHref={leaveHref}
       />
 
       <HrStatementPanel periodId={period?.id ?? null} arrangement={me.contract?.arrangement ?? null} />

@@ -826,6 +826,22 @@
       "column_state": "Stan",
       "not_counted": "Nie jest odliczane od urlopu",
       "refused_because": "Odrzucona: {reason}"
+    },
+    "leave_page": {
+      "leave_year": "Rok urlopowy",
+      "by_month": "Według miesięcy",
+      "time_away": "Nieobecności",
+      "column_month": "Miesiąc",
+      "other_away": "Inne nieobecności",
+      "all_months": "Wszystkie miesiące",
+      "all_reasons": "Wszystkie powody",
+      "all_states": "Dowolny stan",
+      "of_total": "z łącznie {total}",
+      "no_account": "Dla tej osoby nie zapisano jeszcze konta urlopowego.",
+      "total": "Razem",
+      "working_days_note": "Z konta urlopowego odejmowane są tylko dni robocze: święto w trakcie urlopu nic nie kosztuje, a choroba zapisana na zaplanowany urlop zajmuje ten dzień zamiast niego. Dlatego miesiąc może wyjść mniej niż nieobecności wypisane poniżej.",
+      "clear_filters": "Wyczyść filtry",
+      "nothing_matches": "Żaden wpis nie pasuje."
     }
   }
 }

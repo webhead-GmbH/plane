@@ -36,7 +36,6 @@ import { setToast } from "@plane/blocks/toast";
 // local imports
 import { EHrPeriodState, HrService, type THrMe, type THrPeriod } from "@/services/hr.service";
 import { HrDayEntriesModal } from "./day-entries-modal";
-import { HrLeaveAccountModal } from "./leave-account-modal";
 import { HrMonthFigures } from "./month-figures";
 import { HrOpeningBalanceModal } from "./opening-balance-modal";
 import { HrPeriodStepper } from "./period-stepper";
@@ -94,7 +93,9 @@ export const MyTimeRoot = observer(function MyTimeRoot() {
   const [isBusy, setIsBusy] = useState(false);
   const [openDay, setOpenDay] = useState<string | null>(null);
   const [showOpening, setShowOpening] = useState(false);
-  const [showLeave, setShowLeave] = useState(false);
+  // Leave is a page of its own, where it is read month by month; this one only links to it.
+  const { workspaceSlug } = useParams();
+  const leaveHref = `/${workspaceSlug}/my-time/leave`;
 
   const { t, currentLocale } = useTranslation();
   const { data, isLoading, error, mutate } = useSWR(`HR_ME_${year}_${month}`, () => hrService.me(year, month), {
@@ -173,7 +174,6 @@ export const MyTimeRoot = observer(function MyTimeRoot() {
           onBusyChange={setIsBusy}
           onRecordToday={openToday}
           onOpeningBalance={() => setShowOpening(true)}
-          onShowLeave={() => setShowLeave(true)}
           onRefresh={mutate}
         />
       </div>
@@ -183,14 +183,7 @@ export const MyTimeRoot = observer(function MyTimeRoot() {
         viewedMonth={viewedMonth}
         onPickDay={setOpenDay}
         onShowMonth={setMonth}
-        onShowLeave={() => setShowLeave(true)}
-      />
-
-      <HrLeaveAccountModal
-        isOpen={showLeave}
-        leave={data.leave}
-        schedule={data.schedule}
-        onClose={() => setShowLeave(false)}
+        leaveHref={leaveHref}
       />
 
       <MonthDialogs
@@ -250,11 +243,12 @@ type TMonthBodyProps = {
   viewedMonth: string;
   onPickDay: (workDate: string) => void;
   onShowMonth: (month: [number, number]) => void;
-  onShowLeave: () => void;
+  /** Where the leave account is read. */
+  leaveHref: string;
 };
 
 /** The month itself, or why there is nothing in it to count. */
-const MonthBody = ({ me, viewedMonth, onPickDay, onShowMonth, onShowLeave }: TMonthBodyProps) => {
+const MonthBody = ({ me, viewedMonth, onPickDay, onShowMonth, leaveHref }: TMonthBodyProps) => {
   const { t, currentLocale } = useTranslation();
   const hireDate = me.profile?.hire_date ?? "";
   const hireMonth = hireDate.slice(0, 7);
@@ -293,7 +287,7 @@ const MonthBody = ({ me, viewedMonth, onPickDay, onShowMonth, onShowLeave }: TMo
           {t(me.is_hr_manager ? "hr.my_time.no_working_week_manager" : "hr.my_time.no_working_week")}
         </p>
       ) : null}
-      <HrMonthFigures me={me} onPickDay={onPickDay} onShowLeave={me.leave ? onShowLeave : undefined} />
+      <HrMonthFigures me={me} onPickDay={onPickDay} leaveHref={me.leave ? leaveHref : undefined} />
     </>
   );
 };
@@ -344,7 +338,6 @@ const MonthActions = ({
   onBusyChange,
   onRecordToday,
   onOpeningBalance,
-  onShowLeave,
   onRefresh,
 }: {
   me: THrMe;
@@ -353,7 +346,6 @@ const MonthActions = ({
   onBusyChange: (value: boolean) => void;
   onRecordToday: () => void;
   onOpeningBalance: () => void;
-  onShowLeave: () => void;
   onRefresh: () => Promise<unknown>;
 }) => {
   const { t, currentLocale } = useTranslation();
@@ -447,7 +439,6 @@ const MonthActions = ({
           keepsLeaveAccount={keepsLeaveAccount}
           hasLeave={Boolean(me.leave)}
           onOpeningBalance={onOpeningBalance}
-          onShowLeave={onShowLeave}
           onRecompute={handleRecompute}
         />
       </div>
@@ -532,7 +523,6 @@ const MonthMenu = ({
   keepsLeaveAccount,
   hasLeave,
   onOpeningBalance,
-  onShowLeave,
   onRecompute,
 }: {
   period: THrPeriod | null;
@@ -541,7 +531,6 @@ const MonthMenu = ({
   /** Whether a leave year is on record, so there is an account to open. */
   hasLeave: boolean;
   onOpeningBalance: () => void;
-  onShowLeave: () => void;
   onRecompute: () => void;
 }) => {
   const { t } = useTranslation();
@@ -564,7 +553,11 @@ const MonthMenu = ({
       />
       <MenuContent side="bottom" align="end">
         {hasLeave ? (
-          <MenuItem icon={<Icon icon={Palmtree} />} label={t("hr.my_time.leave_account")} onClick={onShowLeave} />
+          <MenuItem
+            icon={<Icon icon={Palmtree} />}
+            label={t("hr.my_time.leave_account")}
+            onClick={() => navigate(`/${workspaceSlug}/my-time/leave`)}
+          />
         ) : null}
         <MenuItem icon={<Icon icon={Scale} />} label={t("hr.my_time.opening")} onClick={onOpeningBalance} />
         {period ? (

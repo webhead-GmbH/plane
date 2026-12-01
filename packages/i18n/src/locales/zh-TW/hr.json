@@ -826,6 +826,22 @@
       "column_state": "狀態",
       "not_counted": "不從假期餘額中扣除",
       "refused_because": "已拒絕：{reason}"
+    },
+    "leave_page": {
+      "leave_year": "假期年度",
+      "by_month": "按月",
+      "time_away": "缺勤",
+      "column_month": "月份",
+      "other_away": "其他缺勤",
+      "all_months": "所有月份",
+      "all_reasons": "所有原因",
+      "all_states": "所有狀態",
+      "of_total": "共 {total} 中",
+      "no_account": "此人尚無假期帳戶紀錄。",
+      "total": "合計",
+      "working_days_note": "假期帳戶只扣除工作日：假期中的國定假日不扣，在已安排的假期上登記的病假會占用當天，而不是扣假期。因此某個月的數值可能少於下方列出的缺勤時長。",
+      "clear_filters": "清除篩選",
+      "nothing_matches": "沒有符合的項目。"
     }
   }
 }

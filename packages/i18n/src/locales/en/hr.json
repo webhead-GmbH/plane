@@ -826,6 +826,22 @@
       "column_state": "Where it stands",
       "not_counted": "Does not come off the leave account",
       "refused_because": "Refused: {reason}"
+    },
+    "leave_page": {
+      "leave_year": "Leave year",
+      "by_month": "By month",
+      "time_away": "Time away",
+      "column_month": "Month",
+      "other_away": "Other time away",
+      "all_months": "All months",
+      "all_reasons": "All reasons",
+      "all_states": "Any state",
+      "of_total": "of {total} in all",
+      "no_account": "No leave account is on record for this person yet.",
+      "total": "Total",
+      "working_days_note": "Only working days come off the leave account: a public holiday inside leave costs none, and sickness recorded over booked leave takes the day instead. That is why a month can come to less than the absences listed below.",
+      "clear_filters": "Clear filters",
+      "nothing_matches": "No entries match that."
     }
   }
 }

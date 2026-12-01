@@ -826,6 +826,22 @@
       "column_state": "状态",
       "not_counted": "不从假期余额中扣除",
       "refused_because": "已拒绝：{reason}"
+    },
+    "leave_page": {
+      "leave_year": "假期年度",
+      "by_month": "按月",
+      "time_away": "缺勤",
+      "column_month": "月份",
+      "other_away": "其他缺勤",
+      "all_months": "所有月份",
+      "all_reasons": "所有原因",
+      "all_states": "所有状态",
+      "of_total": "共 {total} 中",
+      "no_account": "此人尚无假期账户记录。",
+      "total": "合计",
+      "working_days_note": "假期账户只扣除工作日：假期中的法定假日不扣，在已安排的假期上登记的病假会占用当天，而不是扣假期。因此某个月的数值可能少于下方列出的缺勤时长。",
+      "clear_filters": "清除筛选",
+      "nothing_matches": "没有匹配的条目。"
     }
   }
 }

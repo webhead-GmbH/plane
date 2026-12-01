@@ -826,6 +826,22 @@
       "column_state": "Estado",
       "not_counted": "No se descuenta de las vacaciones",
       "refused_because": "Rechazada: {reason}"
+    },
+    "leave_page": {
+      "leave_year": "Año de vacaciones",
+      "by_month": "Por mes",
+      "time_away": "Ausencias",
+      "column_month": "Mes",
+      "other_away": "Otras ausencias",
+      "all_months": "Todos los meses",
+      "all_reasons": "Todos los motivos",
+      "all_states": "Cualquier estado",
+      "of_total": "de {total} en total",
+      "no_account": "Todavía no hay una cuenta de vacaciones registrada para esta persona.",
+      "total": "Total",
+      "working_days_note": "De la cuenta de vacaciones solo se descuentan los días laborables: un festivo dentro de las vacaciones no cuesta nada, y una baja por enfermedad registrada sobre vacaciones reservadas ocupa ese día en su lugar. Por eso un mes puede resultar menor que las ausencias de la lista de abajo.",
+      "clear_filters": "Quitar filtros",
+      "nothing_matches": "Ningún registro coincide."
     }
   }
 }

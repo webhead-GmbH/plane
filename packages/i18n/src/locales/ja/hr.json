@@ -826,6 +826,22 @@
       "column_state": "状況",
       "not_counted": "休暇の残りからは差し引かれません",
       "refused_because": "却下: {reason}"
+    },
+    "leave_page": {
+      "leave_year": "休暇年度",
+      "by_month": "月ごと",
+      "time_away": "休暇・欠勤",
+      "column_month": "月",
+      "other_away": "その他の不在",
+      "all_months": "すべての月",
+      "all_reasons": "すべての理由",
+      "all_states": "すべての状況",
+      "of_total": "全体 {total} のうち",
+      "no_account": "この人の休暇アカウントはまだ登録されていません。",
+      "total": "合計",
+      "working_days_note": "休暇アカウントから引かれるのは勤務日だけです。休暇中の祝日は消化されず、予定した休暇に重ねて記録した病欠は、その日を休暇の代わりに使います。そのため、月ごとの数値が下に並ぶ不在の長さより少なくなることがあります。",
+      "clear_filters": "フィルターをクリア",
+      "nothing_matches": "一致する件はありません。"
     }
   }
 }

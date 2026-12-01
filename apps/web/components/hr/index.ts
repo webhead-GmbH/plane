@@ -15,6 +15,7 @@ export * from "./figure";
 export * from "./holidays-root";
 export * from "./import-root";
 export * from "./leave-modal";
+export * from "./leave-root";
 export * from "./month-summary";
 export * from "./my-time-root";
 export * from "./nav-link";

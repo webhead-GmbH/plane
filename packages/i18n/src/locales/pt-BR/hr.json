@@ -826,6 +826,22 @@
       "column_state": "Situação",
       "not_counted": "Não é descontado das férias",
       "refused_because": "Recusada: {reason}"
+    },
+    "leave_page": {
+      "leave_year": "Ano de férias",
+      "by_month": "Por mês",
+      "time_away": "Ausências",
+      "column_month": "Mês",
+      "other_away": "Outras ausências",
+      "all_months": "Todos os meses",
+      "all_reasons": "Todos os motivos",
+      "all_states": "Qualquer situação",
+      "of_total": "de {total} no total",
+      "no_account": "Ainda não há uma conta de férias registrada para esta pessoa.",
+      "total": "Total",
+      "working_days_note": "Da conta de férias só saem os dias úteis: um feriado no meio das férias não custa nada, e uma doença registrada sobre férias marcadas ocupa o dia no lugar delas. Por isso um mês pode dar menos do que as ausências listadas abaixo.",
+      "clear_filters": "Limpar filtros",
+      "nothing_matches": "Nenhum registro corresponde."
     }
   }
 }

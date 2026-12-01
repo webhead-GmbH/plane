@@ -826,6 +826,22 @@
       "column_state": "Stato",
       "not_counted": "Non viene scalato dalle ferie",
       "refused_because": "Rifiutata: {reason}"
+    },
+    "leave_page": {
+      "leave_year": "Anno di ferie",
+      "by_month": "Per mese",
+      "time_away": "Assenze",
+      "column_month": "Mese",
+      "other_away": "Altre assenze",
+      "all_months": "Tutti i mesi",
+      "all_reasons": "Tutti i motivi",
+      "all_states": "Qualsiasi stato",
+      "of_total": "su {total} in tutto",
+      "no_account": "Per questa persona non è ancora registrato alcun conto ferie.",
+      "total": "Totale",
+      "working_days_note": "Dal conto ferie si scalano solo i giorni lavorativi: un giorno festivo durante le ferie non costa nulla, e una malattia registrata sopra ferie già prenotate prende il giorno al loro posto. Per questo un mese può risultare inferiore alle assenze elencate sotto.",
+      "clear_filters": "Cancella filtri",
+      "nothing_matches": "Nessuna voce corrisponde."
     }
   }
 }

@@ -826,6 +826,22 @@
       "column_state": "Tình trạng",
       "not_counted": "Không trừ vào ngày phép",
       "refused_because": "Bị từ chối: {reason}"
+    },
+    "leave_page": {
+      "leave_year": "Năm phép",
+      "by_month": "Theo tháng",
+      "time_away": "Vắng mặt",
+      "column_month": "Tháng",
+      "other_away": "Vắng mặt khác",
+      "all_months": "Tất cả các tháng",
+      "all_reasons": "Tất cả lý do",
+      "all_states": "Mọi tình trạng",
+      "of_total": "trong tổng {total}",
+      "no_account": "Người này chưa có tài khoản phép nào được ghi.",
+      "total": "Tổng",
+      "working_days_note": "Chỉ ngày làm việc mới bị trừ khỏi tài khoản phép: ngày lễ nằm trong kỳ nghỉ không tốn gì, còn ngày ốm ghi đè lên phép đã đặt thì lấy ngày đó thay cho phép. Vì vậy một tháng có thể ra ít hơn các lần vắng mặt liệt kê bên dưới.",
+      "clear_filters": "Xóa bộ lọc",
+      "nothing_matches": "Không có mục nào khớp."
     }
   }
 }

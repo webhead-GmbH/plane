@@ -41,7 +41,7 @@ from plane.hr.permissions import (
     visible_profiles,
 )
 from plane.hr.services.attendance import telework_days_in_year
-from plane.hr.services.leave import account as leave_account
+from plane.hr.services.leave import standing as leave_standing
 from plane.hr.services.closing import TransitionRefused, approve, lock, reopen, send_back, submit
 from plane.hr.services.ledger import (
     counted_through_for,
@@ -199,7 +199,7 @@ class HrMeEndpoint(BaseAPIView):
                 # person, and null again where one is kept but nobody has said yet
                 # what the year's entitlement is.
                 "leave": (
-                    leave_account(profile, today) if contract is None or contract.records_leave_account else None
+                    leave_standing(profile, today) if contract is None or contract.records_leave_account else None
                 ),
             },
             status=status.HTTP_200_OK,

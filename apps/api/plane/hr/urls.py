@@ -32,6 +32,7 @@ from plane.hr.api.views import (
     HrInvoiceEndpoint,
     HrInvoiceReconcileEndpoint,
     HrLeaveAdjustmentEndpoint,
+    HrLeaveEndpoint,
     HrLeaveEntitlementEndpoint,
     HrAccessEndpoint,
     HrMeEndpoint,
@@ -171,6 +172,8 @@ urlpatterns = [
     # other person-scoped reads rather than under a month, because it is asked
     # by year and month like the rest of them and a month row need not exist yet.
     path("worklogs/", HrWorklogDetailEndpoint.as_view(), name="hr-worklogs"),
+    # One leave year of somebody's account, month by month, with the absences behind it
+    path("leave/", HrLeaveEndpoint.as_view(), name="hr-leave"),
     path("time-entries/", HrTimeEntryEndpoint.as_view(), name="hr-time-entries"),
     path("time-entries/<uuid:pk>/", HrTimeEntryEndpoint.as_view(), name="hr-time-entry-detail"),
     # Rates and invoices

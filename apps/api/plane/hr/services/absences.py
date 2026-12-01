@@ -17,7 +17,18 @@ from plane.hr.utils.calendar import iter_days
 from plane.hr.utils.resolve import credited_day_minutes, effective_schedule
 
 
-def resolve_total_minutes(absence, first=None, last=None):
+def schedules_of(profile):
+    """The schedules a person's days are measured against: their own, and the default ones.
+
+    Read once by whoever slices one absence several ways, so a year of months does not ask
+    for them again for each month.
+    """
+    personal = list(HrWorkSchedule.objects.filter(profile_id=profile.id))
+    defaults = list(HrWorkSchedule.objects.filter(profile__isnull=True))
+    return personal, defaults
+
+
+def resolve_total_minutes(absence, first=None, last=None, schedules=None):
     """How many minutes this absence covers, against the schedule in force now.
 
     Days the person does not work contribute nothing, so a week of leave over a
@@ -29,9 +40,9 @@ def resolve_total_minutes(absence, first=None, last=None):
     to the absence's own first and last day: the middle of a range is whole days
     however it is sliced for counting.
     """
-    profile = absence.profile
-    personal = list(HrWorkSchedule.objects.filter(profile_id=profile.id))
-    defaults = list(HrWorkSchedule.objects.filter(profile__isnull=True))
+    if schedules is None:
+        schedules = schedules_of(absence.profile)
+    personal, defaults = schedules
 
     from_day = max(absence.start_date, first) if first else absence.start_date
     to_day = min(absence.end_date, last) if last else absence.end_date

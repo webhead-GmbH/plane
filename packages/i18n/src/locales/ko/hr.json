@@ -826,6 +826,22 @@
       "column_state": "상태",
       "not_counted": "휴가 잔여에서 차감되지 않음",
       "refused_because": "거절됨: {reason}"
+    },
+    "leave_page": {
+      "leave_year": "휴가 연도",
+      "by_month": "월별",
+      "time_away": "부재",
+      "column_month": "월",
+      "other_away": "기타 부재",
+      "all_months": "모든 월",
+      "all_reasons": "모든 사유",
+      "all_states": "모든 상태",
+      "of_total": "전체 {total} 중",
+      "no_account": "이 사람의 휴가 계정이 아직 등록되어 있지 않습니다.",
+      "total": "합계",
+      "working_days_note": "휴가 계정에서는 근무일만 차감됩니다. 휴가 중 공휴일은 차감되지 않고, 예약한 휴가 위에 기록된 병가는 휴가 대신 그날을 차지합니다. 그래서 월별 합계가 아래에 나열된 부재 기간보다 적을 수 있습니다.",
+      "clear_filters": "필터 지우기",
+      "nothing_matches": "일치하는 항목이 없습니다."
     }
   }
 }

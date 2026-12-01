@@ -826,6 +826,22 @@
       "column_state": "Stand",
       "not_counted": "Wird nicht vom Urlaubskonto abgezogen",
       "refused_because": "Abgelehnt: {reason}"
+    },
+    "leave_page": {
+      "leave_year": "Urlaubsjahr",
+      "by_month": "Nach Monaten",
+      "time_away": "Abwesenheiten",
+      "column_month": "Monat",
+      "other_away": "Andere Abwesenheiten",
+      "all_months": "Alle Monate",
+      "all_reasons": "Alle Gründe",
+      "all_states": "Jeder Stand",
+      "of_total": "von insgesamt {total}",
+      "no_account": "Für diese Person ist noch kein Urlaubskonto hinterlegt.",
+      "total": "Gesamt",
+      "working_days_note": "Vom Urlaubskonto werden nur Arbeitstage abgezogen: Ein Feiertag mitten im Urlaub kostet nichts, und eine über gebuchten Urlaub eingetragene Krankheit nimmt den Tag anstelle des Urlaubs. Deshalb kann ein Monat weniger ergeben als die unten aufgeführten Abwesenheiten.",
+      "clear_filters": "Filter zurücksetzen",
+      "nothing_matches": "Dazu passt kein Eintrag."
     }
   }
 }
