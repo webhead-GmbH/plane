@@ -252,6 +252,12 @@ export type THrMe = {
 /** How the detail rows may be gathered. The server offers exactly these. */
 export type THrWorklogGrouping = "day" | "work_item" | "project" | "workspace" | "week";
 
+/** What one work item has taken in all, whatever the month. The total of everybody is for whoever looks after the team. */
+export type THrWorkItemTotals = {
+  person_seconds: number;
+  everyone_seconds: number | null;
+};
+
 /** One hour logged against a work item, as the month counts it. */
 export type THrWorklogRow = {
   id: string;
@@ -325,6 +331,12 @@ export type THrWorklogDetail = {
   missing: number;
   /** Whether the group subtotals add up to the figure above them. */
   totals_reconcile: boolean;
+  /** A project or a search is narrowing what is listed, and the figures describe only that. */
+  filtered: boolean;
+  /** The projects the month's hours were logged on, whatever is being listed. */
+  projects: { id: string; name: string; minutes: number }[];
+  /** By work item id, for the work items that are listed. */
+  work_item_totals: Record<string, THrWorkItemTotals>;
   groups: THrWorklogGroup[];
   other: THrWorklogOtherRow[];
 };
@@ -835,9 +847,14 @@ export class HrService extends APIService {
     profileId: string,
     year: number,
     month: number,
-    groupBy: THrWorklogGrouping
+    groupBy: THrWorklogGrouping,
+    project = "",
+    query = ""
   ): Promise<THrWorklogDetail> {
-    return this.get(`${this.base}/worklogs/?profile_id=${profileId}&year=${year}&month=${month}&group_by=${groupBy}`)
+    const narrowed = `${project ? `&project=${encodeURIComponent(project)}` : ""}${query ? `&q=${encodeURIComponent(query)}` : ""}`;
+    return this.get(
+      `${this.base}/worklogs/?profile_id=${profileId}&year=${year}&month=${month}&group_by=${groupBy}${narrowed}`
+    )
       .then((response) => response?.data)
       .catch((error) => {
         throw withStatus(error);

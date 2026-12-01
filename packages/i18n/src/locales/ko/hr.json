@@ -790,7 +790,18 @@
       },
       "under_a_minute": "1분 미만",
       "auto_stopped": "· 시스템이 중지, 수정 필요",
-      "auto_stopped_hint": "이 타이머는 계속 켜져 있어서 시스템이 허용하는 최대 시간에서 중지되었습니다. 그것은 상한이지 실제로 일한 시간이 아닙니다. 월을 제출하기 전에 작업 항목에서 수정하세요."
+      "auto_stopped_hint": "이 타이머는 계속 켜져 있어서 시스템이 허용하는 최대 시간에서 중지되었습니다. 그것은 상한이지 실제로 일한 시간이 아닙니다. 월을 제출하기 전에 작업 항목에서 수정하세요.",
+      "search_placeholder": "작업 항목과 메모 검색",
+      "all_projects": "모든 프로젝트",
+      "export_csv": "CSV로 내보내기",
+      "item_all_time": "이 작업 항목의 누적: 이 사람 {person}, 전체 {everyone}",
+      "item_all_time_person": "이 작업 항목의 누적: 이 사람 {person}",
+      "filtered_note": "일치하는 항목만 표시됩니다. 위의 수치는 해당 항목의 것입니다.",
+      "clear_filters": "필터 지우기",
+      "nothing_matches": "일치하는 항목이 없습니다.",
+      "share": "전체의 {percent}%",
+      "column_project": "프로젝트",
+      "column_workspace": "워크스페이스"
     },
     "send_back": {
       "title": "{person}님의 {month}을(를) 되돌릴까요?",

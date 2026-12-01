@@ -790,7 +790,18 @@
       },
       "under_a_minute": "menos de um minuto",
       "auto_stopped": "· parado pelo sistema, precisa de correção",
-      "auto_stopped_hint": "Este cronômetro ficou ativo, então o sistema o parou no tempo máximo que permite. Isso é um limite, não tempo trabalhado. Corrija no item de trabalho antes de enviar o mês."
+      "auto_stopped_hint": "Este cronômetro ficou ativo, então o sistema o parou no tempo máximo que permite. Isso é um limite, não tempo trabalhado. Corrija no item de trabalho antes de enviar o mês.",
+      "search_placeholder": "Buscar itens de trabalho e notas",
+      "all_projects": "Todos os projetos",
+      "export_csv": "Exportar para CSV",
+      "item_all_time": "Neste item de trabalho no total: {person} desta pessoa, {everyone} de todos",
+      "item_all_time_person": "Neste item de trabalho no total: {person} desta pessoa",
+      "filtered_note": "Mostrando apenas o que corresponde. Os números acima são desses registros.",
+      "clear_filters": "Limpar filtros",
+      "nothing_matches": "Nenhum registro corresponde.",
+      "share": "{percent}% do total",
+      "column_project": "Projeto",
+      "column_workspace": "Workspace"
     },
     "send_back": {
       "title": "Devolver {month} de {person}?",

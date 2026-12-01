@@ -790,7 +790,18 @@
       },
       "under_a_minute": "sub un minut",
       "auto_stopped": "· oprit de sistem, trebuie corectat",
-      "auto_stopped_hint": "Acest cronometru a rămas pornit, așa că sistemul l-a oprit la durata maximă permisă. Aceasta este o limită, nu timp lucrat. Corectați-l pe elementul de lucru înainte ca luna să fie predată."
+      "auto_stopped_hint": "Acest cronometru a rămas pornit, așa că sistemul l-a oprit la durata maximă permisă. Aceasta este o limită, nu timp lucrat. Corectați-l pe elementul de lucru înainte ca luna să fie predată.",
+      "search_placeholder": "Caută în elementele de lucru și notițe",
+      "all_projects": "Toate proiectele",
+      "export_csv": "Exportă în CSV",
+      "item_all_time": "Pe acest element de lucru în total: {person} de la această persoană, {everyone} de la toți",
+      "item_all_time_person": "Pe acest element de lucru în total: {person} de la această persoană",
+      "filtered_note": "Se arată doar ce se potrivește. Cifrele de mai sus sunt pentru aceste înregistrări.",
+      "clear_filters": "Șterge filtrele",
+      "nothing_matches": "Nicio înregistrare nu se potrivește.",
+      "share": "{percent}% din total",
+      "column_project": "Proiect",
+      "column_workspace": "Spațiu de lucru"
     },
     "send_back": {
       "title": "Trimiteți înapoi luna {month} a persoanei {person}?",

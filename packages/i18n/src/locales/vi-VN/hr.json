@@ -790,7 +790,18 @@
       },
       "under_a_minute": "dưới một phút",
       "auto_stopped": "· hệ thống đã dừng, cần sửa lại",
-      "auto_stopped_hint": "Bộ đếm giờ này bị để chạy, nên hệ thống đã dừng nó ở mức thời gian dài nhất cho phép. Đó là một giới hạn, không phải thời gian đã làm. Hãy sửa lại ở mục công việc trước khi gửi duyệt tháng."
+      "auto_stopped_hint": "Bộ đếm giờ này bị để chạy, nên hệ thống đã dừng nó ở mức thời gian dài nhất cho phép. Đó là một giới hạn, không phải thời gian đã làm. Hãy sửa lại ở mục công việc trước khi gửi duyệt tháng.",
+      "search_placeholder": "Tìm hạng mục công việc và ghi chú",
+      "all_projects": "Tất cả dự án",
+      "export_csv": "Xuất CSV",
+      "item_all_time": "Trên hạng mục công việc này tổng cộng: {person} từ người này, {everyone} từ tất cả mọi người",
+      "item_all_time_person": "Trên hạng mục công việc này tổng cộng: {person} từ người này",
+      "filtered_note": "Chỉ hiển thị những mục khớp. Các con số ở trên là của những mục này.",
+      "clear_filters": "Xóa bộ lọc",
+      "nothing_matches": "Không có mục nào khớp.",
+      "share": "{percent}% tổng",
+      "column_project": "Dự án",
+      "column_workspace": "Không gian làm việc"
     },
     "send_back": {
       "title": "Trả lại {month} của {person}?",

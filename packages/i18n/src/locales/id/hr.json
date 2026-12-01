@@ -790,7 +790,18 @@
       },
       "under_a_minute": "kurang dari semenit",
       "auto_stopped": "· dihentikan sistem, perlu diperbaiki",
-      "auto_stopped_hint": "Pengatur waktu ini dibiarkan berjalan, sehingga sistem menghentikannya pada durasi terpanjang yang diizinkan. Itu batas, bukan waktu yang benar-benar dikerjakan. Perbaiki di item pekerjaannya sebelum bulan ini diserahkan."
+      "auto_stopped_hint": "Pengatur waktu ini dibiarkan berjalan, sehingga sistem menghentikannya pada durasi terpanjang yang diizinkan. Itu batas, bukan waktu yang benar-benar dikerjakan. Perbaiki di item pekerjaannya sebelum bulan ini diserahkan.",
+      "search_placeholder": "Cari item pekerjaan dan catatan",
+      "all_projects": "Semua proyek",
+      "export_csv": "Ekspor ke CSV",
+      "item_all_time": "Pada item pekerjaan ini secara keseluruhan: {person} oleh orang ini, {everyone} oleh semua orang",
+      "item_all_time_person": "Pada item pekerjaan ini secara keseluruhan: {person} oleh orang ini",
+      "filtered_note": "Hanya yang cocok yang ditampilkan. Angka di atas untuk entri tersebut.",
+      "clear_filters": "Hapus filter",
+      "nothing_matches": "Tidak ada entri yang cocok.",
+      "share": "{percent}% dari total",
+      "column_project": "Proyek",
+      "column_workspace": "Ruang kerja"
     },
     "send_back": {
       "title": "Kembalikan {month} milik {person}?",

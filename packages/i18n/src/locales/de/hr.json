@@ -790,7 +790,18 @@
       },
       "under_a_minute": "unter einer Minute",
       "auto_stopped": "· vom System beendet, muss korrigiert werden",
-      "auto_stopped_hint": "Dieser Timer lief weiter, deshalb hat das System ihn bei der längsten zulässigen Dauer beendet. Das ist eine Obergrenze, keine gearbeitete Zeit. Korrigieren Sie ihn auf dem Arbeitspaket, bevor der Monat eingereicht wird."
+      "auto_stopped_hint": "Dieser Timer lief weiter, deshalb hat das System ihn bei der längsten zulässigen Dauer beendet. Das ist eine Obergrenze, keine gearbeitete Zeit. Korrigieren Sie ihn auf dem Arbeitspaket, bevor der Monat eingereicht wird.",
+      "search_placeholder": "Arbeitspakete und Notizen durchsuchen",
+      "all_projects": "Alle Projekte",
+      "export_csv": "Als CSV exportieren",
+      "item_all_time": "Auf diesem Arbeitspaket insgesamt: {person} von dieser Person, {everyone} von allen",
+      "item_all_time_person": "Auf diesem Arbeitspaket insgesamt: {person} von dieser Person",
+      "filtered_note": "Es wird nur angezeigt, was passt. Die Zahlen oben gelten für diese Einträge.",
+      "clear_filters": "Filter zurücksetzen",
+      "nothing_matches": "Dazu passt kein Eintrag.",
+      "share": "{percent} % der Summe",
+      "column_project": "Projekt",
+      "column_workspace": "Workspace"
     },
     "send_back": {
       "title": "Den Monat {month} von {person} zurückgeben?",

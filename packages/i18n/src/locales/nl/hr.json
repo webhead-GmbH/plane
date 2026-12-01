@@ -790,7 +790,18 @@
       },
       "under_a_minute": "minder dan een minuut",
       "auto_stopped": "· door het systeem gestopt, moet worden gecorrigeerd",
-      "auto_stopped_hint": "Deze timer bleef lopen, dus het systeem heeft hem gestopt op de langste tijd die het toestaat. Dat is een grens, geen gewerkte tijd. Corrigeer het op het werkitem voordat de maand wordt ingeleverd."
+      "auto_stopped_hint": "Deze timer bleef lopen, dus het systeem heeft hem gestopt op de langste tijd die het toestaat. Dat is een grens, geen gewerkte tijd. Corrigeer het op het werkitem voordat de maand wordt ingeleverd.",
+      "search_placeholder": "Werkitems en notities zoeken",
+      "all_projects": "Alle projecten",
+      "export_csv": "Exporteren als CSV",
+      "item_all_time": "Op dit werkitem in totaal: {person} door deze persoon, {everyone} door iedereen",
+      "item_all_time_person": "Op dit werkitem in totaal: {person} door deze persoon",
+      "filtered_note": "Alleen wat overeenkomt wordt getoond. De cijfers hierboven gelden voor die registraties.",
+      "clear_filters": "Filters wissen",
+      "nothing_matches": "Geen registraties komen overeen.",
+      "share": "{percent}% van het totaal",
+      "column_project": "Project",
+      "column_workspace": "Werkruimte"
     },
     "send_back": {
       "title": "{month} van {person} terugsturen?",

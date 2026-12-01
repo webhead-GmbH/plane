@@ -32,6 +32,7 @@ from collections import defaultdict
 from datetime import timedelta
 
 # Django imports
+from django.db.models import Q, Sum
 from django.db.models.functions import Coalesce
 
 # Module imports
@@ -265,13 +266,77 @@ def group(rows, grouping):
     return groups
 
 
-def detail_for(profile, year, month, grouping="day"):
+def _matches(row, needle):
+    """Whether a work-item row mentions what was searched for: its key, name, note or project."""
+    key = f"{row['project_identifier']}-{row['issue_sequence_id']}" if row["issue_sequence_id"] else ""
+    return needle in " ".join((key, row["issue_name"], row["note"], row["project_name"])).lower()
+
+
+def narrow(rows, entries, project=None, query=""):
+    """The rows and the other hours that are left after a project and a search are applied.
+
+    A project keeps whole (day, project) rounding buckets, so its subtotals still add up to what the
+    month says for it. A search can cut through one, and the caller says so when it does.
+    """
+    needle = (query or "").strip().lower()
+    if project:
+        rows = [row for row in rows if row["project_id"] == project]
+        entries = [entry for entry in entries if entry["project_id"] == project]
+    if needle:
+        rows = [row for row in rows if _matches(row, needle)]
+        entries = [entry for entry in entries if needle in f"{entry['note']} {entry['project_name']}".lower()]
+    return rows, entries
+
+
+def _projects_in(rows):
+    """The projects these hours were logged on, for choosing one to look at."""
+    names, minutes = {}, {}
+    for project_id in {row["project_id"] for row in rows if row["project_id"]}:
+        of_project = [row for row in rows if row["project_id"] == project_id]
+        names[project_id] = of_project[0]["project_name"]
+        minutes[project_id] = _bucketed_minutes(of_project)
+    return [
+        {"id": project_id, "name": names[project_id], "minutes": minutes[project_id]}
+        for project_id in sorted(names, key=lambda identifier: (-minutes[identifier], names[identifier]))
+    ]
+
+
+def work_item_totals(profile, rows, include_everyone=False):
+    """What each work item in these rows has taken in all, whatever month and whoever logged it.
+
+    The question the month cannot answer: this entry is two hours, but what has the work item cost?
+    Counted from every finished timer and entry on it. What everybody else logged is only included
+    for whoever looks after the team: a colleague's hours on a work item are not the business of
+    somebody reading their own month, and the work item may be in a project they cannot open.
+    """
+    ids = {row["issue_id"] for row in rows if row["issue_id"]}
+    if not ids:
+        return {}
+    totals = (
+        IssueWorkLog.objects.filter(issue_id__in=ids, duration__isnull=False)
+        .values("issue_id")
+        .annotate(person=Sum("duration", filter=Q(logged_by_id=profile.member_id)), everyone=Sum("duration"))
+    )
+    return {
+        str(total["issue_id"]): {
+            "person_seconds": total["person"] or 0,
+            "everyone_seconds": (total["everyone"] or 0) if include_everyone else None,
+        }
+        for total in totals
+    }
+
+
+def detail_for(profile, year, month, grouping="day", *, project=None, query="", include_everyone=False):
     """A month's hours, entry by entry, grouped as asked.
 
     Reads only. A closed month is explained by what it counted, an open one by
     what is there now — and nothing here rebuilds anything, because a screen
     that recomputed on being looked at would rewrite figures somebody had
     already read.
+
+    A project and a search narrow what is listed; the figures and the groups then describe what is
+    listed, and `filtered` says so. The project list and the "rows it cannot show" count stay about
+    the whole month.
     """
     # The local first and last of the month. Taken from the calendar rather than
     # from the UTC bounds: east of Greenwich the lower bound is the previous
@@ -303,6 +368,9 @@ def detail_for(profile, year, month, grouping="day"):
     # figure is the difference, and the screen can say how many rows it cannot
     # show rather than quietly showing fewer.
     missing = max(len(counted) - len(rows), 0) if counted is not None else 0
+    projects = _projects_in(rows)
+    filtered = bool(project) or bool((query or "").strip())
+    rows, entries = narrow(rows, entries, project=project, query=query)
 
     return {
         "year": year,
@@ -325,7 +393,10 @@ def detail_for(profile, year, month, grouping="day"):
         # the grouping never splits a (day, project) rounding bucket; by work
         # item or by workspace it can, and the screen says so rather than
         # showing arithmetic that quietly does not close.
-        "totals_reconcile": (grouping if grouping in GROUPINGS else "day") in RECONCILING,
+        "totals_reconcile": (grouping if grouping in GROUPINGS else "day") in RECONCILING and not (query or "").strip(),
+        "filtered": filtered,
+        "projects": projects,
+        "work_item_totals": work_item_totals(profile, rows, include_everyone),
         "groups": group(rows, grouping),
         "other": entries,
     }

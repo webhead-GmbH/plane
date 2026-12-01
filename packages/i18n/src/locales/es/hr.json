@@ -790,7 +790,18 @@
       },
       "under_a_minute": "menos de un minuto",
       "auto_stopped": "· detenido por el sistema, hay que corregirlo",
-      "auto_stopped_hint": "Este cronómetro se quedó en marcha, así que el sistema lo detuvo en el tiempo máximo que permite. Eso es un tope, no tiempo trabajado. Corríjalo en el elemento de trabajo antes de entregar el mes."
+      "auto_stopped_hint": "Este cronómetro se quedó en marcha, así que el sistema lo detuvo en el tiempo máximo que permite. Eso es un tope, no tiempo trabajado. Corríjalo en el elemento de trabajo antes de entregar el mes.",
+      "search_placeholder": "Buscar elementos de trabajo y notas",
+      "all_projects": "Todos los proyectos",
+      "export_csv": "Exportar a CSV",
+      "item_all_time": "En este elemento de trabajo en total: {person} de esta persona, {everyone} de todos",
+      "item_all_time_person": "En este elemento de trabajo en total: {person} de esta persona",
+      "filtered_note": "Solo se muestra lo que coincide. Las cifras de arriba son de esos registros.",
+      "clear_filters": "Quitar filtros",
+      "nothing_matches": "Ningún registro coincide.",
+      "share": "{percent} % del total",
+      "column_project": "Proyecto",
+      "column_workspace": "Espacio de trabajo"
     },
     "send_back": {
       "title": "¿Devolver {month} de {person}?",

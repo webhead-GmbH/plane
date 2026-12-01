@@ -11,6 +11,7 @@ onto the month when it closes, and from then on that is what is read.
 
 # Python imports
 from datetime import date
+from uuid import UUID
 
 # Django imports
 from django.utils import timezone
@@ -274,7 +275,25 @@ class HrWorklogDetailEndpoint(BaseAPIView):
 
         year, month = _requested_month(request, profile)
         grouping = request.query_params.get("group_by") or "day"
-        return Response(detail_for(profile, year, month, grouping), status=status.HTTP_200_OK)
+        # A project to look at, and something to search for. A project that is not an id is no project:
+        # a typo should show everything rather than nothing, and never reach the query.
+        try:
+            project = str(UUID(request.query_params.get("project") or "")) or None
+        except ValueError:
+            project = None
+        return Response(
+            detail_for(
+                profile,
+                year,
+                month,
+                grouping,
+                project=project,
+                query=(request.query_params.get("q") or "")[:100],
+                # What everybody else logged on a work item is for whoever looks after the team.
+                include_everyone=request.hr_is_manager,
+            ),
+            status=status.HTTP_200_OK,
+        )
 
 
 class HrPeriodRecomputeEndpoint(BaseAPIView):

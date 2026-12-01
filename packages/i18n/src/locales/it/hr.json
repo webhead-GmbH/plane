@@ -790,7 +790,18 @@
       },
       "under_a_minute": "meno di un minuto",
       "auto_stopped": "· fermato dal sistema, va corretto",
-      "auto_stopped_hint": "Questo timer è rimasto in funzione, perciò il sistema lo ha fermato alla durata massima consentita. È un limite, non tempo lavorato. Lo corregga sull’elemento di lavoro prima che il mese venga consegnato."
+      "auto_stopped_hint": "Questo timer è rimasto in funzione, perciò il sistema lo ha fermato alla durata massima consentita. È un limite, non tempo lavorato. Lo corregga sull’elemento di lavoro prima che il mese venga consegnato.",
+      "search_placeholder": "Cerca elementi di lavoro e note",
+      "all_projects": "Tutti i progetti",
+      "export_csv": "Esporta in CSV",
+      "item_all_time": "Su questo elemento di lavoro in tutto: {person} di questa persona, {everyone} di tutti",
+      "item_all_time_person": "Su questo elemento di lavoro in tutto: {person} di questa persona",
+      "filtered_note": "Vengono mostrate solo le voci corrispondenti. Le cifre sopra si riferiscono a quelle voci.",
+      "clear_filters": "Cancella filtri",
+      "nothing_matches": "Nessuna voce corrisponde.",
+      "share": "{percent}% del totale",
+      "column_project": "Progetto",
+      "column_workspace": "Spazio di lavoro"
     },
     "send_back": {
       "title": "Rimandare indietro {month} di {person}?",

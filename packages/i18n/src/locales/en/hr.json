@@ -790,7 +790,18 @@
       },
       "under_a_minute": "under a minute",
       "auto_stopped": "· stopped by the system, needs correcting",
-      "auto_stopped_hint": "This timer was left running, so the system stopped it at the longest time it allows. That is a limit, not time that was worked. Correct it on the work item before the month is handed in."
+      "auto_stopped_hint": "This timer was left running, so the system stopped it at the longest time it allows. That is a limit, not time that was worked. Correct it on the work item before the month is handed in.",
+      "search_placeholder": "Search work items and notes",
+      "all_projects": "All projects",
+      "export_csv": "Export CSV",
+      "item_all_time": "On this work item in all: {person} by this person, {everyone} by everyone",
+      "item_all_time_person": "On this work item in all: {person} by this person",
+      "filtered_note": "Showing only what matches. The figures above are for those entries.",
+      "clear_filters": "Clear filters",
+      "nothing_matches": "No entries match that.",
+      "share": "{percent}% of the total",
+      "column_project": "Project",
+      "column_workspace": "Workspace"
     },
     "send_back": {
       "title": "Send {person}'s {month} back?",
