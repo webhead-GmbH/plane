@@ -790,7 +790,18 @@
       },
       "under_a_minute": "moins d’une minute",
       "auto_stopped": "· arrêté par le système, à corriger",
-      "auto_stopped_hint": "Ce chronomètre est resté en cours, le système l’a donc arrêté à la durée maximale qu’il autorise. C’est un plafond, pas du temps travaillé. Corrigez-le sur l’élément de travail avant que le mois soit soumis."
+      "auto_stopped_hint": "Ce chronomètre est resté en cours, le système l’a donc arrêté à la durée maximale qu’il autorise. C’est un plafond, pas du temps travaillé. Corrigez-le sur l’élément de travail avant que le mois soit soumis.",
+      "search_placeholder": "Rechercher des éléments de travail et des notes",
+      "all_projects": "Tous les projets",
+      "export_csv": "Exporter en CSV",
+      "item_all_time": "Sur cet élément de travail au total : {person} par cette personne, {everyone} par tout le monde",
+      "item_all_time_person": "Sur cet élément de travail au total : {person} par cette personne",
+      "filtered_note": "Seul ce qui correspond est affiché. Les chiffres ci-dessus portent sur ces saisies.",
+      "clear_filters": "Effacer les filtres",
+      "nothing_matches": "Aucune saisie ne correspond.",
+      "share": "{percent} % du total",
+      "column_project": "Projet",
+      "column_workspace": "Espace de travail"
     },
     "send_back": {
       "title": "Renvoyer le mois {month} de {person} ?",

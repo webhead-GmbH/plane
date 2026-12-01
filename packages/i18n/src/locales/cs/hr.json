@@ -790,7 +790,18 @@
       },
       "under_a_minute": "méně než minuta",
       "auto_stopped": "· zastaveno systémem, je třeba opravit",
-      "auto_stopped_hint": "Tento časovač zůstal běžet, systém ho proto zastavil na nejdelší povolené době. To je strop, ne odpracovaný čas. Opravte ho na pracovní položce, než se měsíc odevzdá."
+      "auto_stopped_hint": "Tento časovač zůstal běžet, systém ho proto zastavil na nejdelší povolené době. To je strop, ne odpracovaný čas. Opravte ho na pracovní položce, než se měsíc odevzdá.",
+      "search_placeholder": "Hledat v pracovních položkách a poznámkách",
+      "all_projects": "Všechny projekty",
+      "export_csv": "Exportovat do CSV",
+      "item_all_time": "Na této pracovní položce celkem: {person} od této osoby, {everyone} od všech",
+      "item_all_time_person": "Na této pracovní položce celkem: {person} od této osoby",
+      "filtered_note": "Zobrazuje se jen to, co odpovídá. Čísla výše platí pro tyto záznamy.",
+      "clear_filters": "Zrušit filtry",
+      "nothing_matches": "Nic takového nenalezeno.",
+      "share": "{percent} % celku",
+      "column_project": "Projekt",
+      "column_workspace": "Prostor"
     },
     "send_back": {
       "title": "Vrátit měsíc {month} osoby {person}?",

@@ -17,10 +17,10 @@ import { Loader } from "@plane/blocks/skeleton";
 // services
 import {
   EHrPeriodState,
-  EHrTimeCategory,
   HrService,
   type THrEmploymentProfile,
   type THrWorklogDetail,
+  type THrWorkItemTotals,
   type THrWorklogGroup,
   type THrWorklogGrouping,
   type THrWorklogOtherRow,
@@ -29,6 +29,8 @@ import {
 // local imports
 import { HrFigure } from "./figure";
 import { HrPeriodStepper } from "./period-stepper";
+import { DetailFilters, ExportButton, FilteredNote, GroupingTabs } from "./worklog-detail-tools";
+import { CATEGORY_KEY } from "./worklog-detail-export";
 import {
   formatDayLabel,
   formatDayWithYear,
@@ -40,18 +42,6 @@ import {
 } from "./utils";
 
 const hrService = new HrService();
-
-const GROUPINGS: THrWorklogGrouping[] = ["day", "work_item", "project", "week", "workspace"];
-
-const CATEGORY_KEY: Record<number, string> = {
-  [EHrTimeCategory.MEETING]: "meeting",
-  [EHrTimeCategory.TRAINING]: "training",
-  [EHrTimeCategory.ADMIN]: "admin",
-  [EHrTimeCategory.TRAVEL]: "travel",
-  [EHrTimeCategory.ON_CALL]: "on_call",
-  [EHrTimeCategory.CORRECTION]: "correction",
-  [EHrTimeCategory.IMPORTED]: "imported",
-};
 
 /** The text columns of the work-item table, in reading order. */
 const DETAIL_COLUMNS = ["hr.detail.column_what", "hr.detail.column_when", "hr.detail.column_note"];
@@ -105,17 +95,27 @@ const useHrViewer = (personId: string) => {
  * on the same thing: a month already on the table outranks a request that is
  * still in the air or has just come back empty-handed.
  */
-const useWorklogDetail = (personId: string, year: number, month: number, grouping: THrWorklogGrouping) => {
+const useWorklogDetail = (
+  personId: string,
+  year: number,
+  month: number,
+  grouping: THrWorklogGrouping,
+  project: string,
+  query: string
+) => {
   const viewer = useHrViewer(personId);
   const { subjectId } = viewer;
 
-  const question = subjectId ? `HR_WORKLOG_DETAIL_${subjectId}_${year}_${month}_${grouping}` : null;
+  const question = subjectId ? `HR_WORKLOG_DETAIL_${subjectId}_${year}_${month}_${grouping}_${project}_${query}` : null;
 
   const { data, isLoading, error, mutate } = useSWR(
     question,
     // Each month is kept alongside the question it answers, because the answer
     // itself cannot say whose hours it is.
-    async () => ({ question, detail: await hrService.worklogDetail(subjectId, year, month, grouping) }),
+    async () => ({
+      question,
+      detail: await hrService.worklogDetail(subjectId, year, month, grouping, project, query),
+    }),
     // The month, the person and the grouping are all in the key, so changing any
     // of them would otherwise empty the table and unmount the very control that
     // was just used — taking the keyboard focus, or the button under the cursor,
@@ -166,13 +166,17 @@ export const HrWorklogDetailRoot = observer(function HrWorklogDetailRoot() {
   const [[year, month], setMonth] = useState<[number, number]>([now.getFullYear(), now.getMonth() + 1]);
   const [grouping, setGrouping] = useState<THrWorklogGrouping>("day");
   const [personId, setPersonId] = useState("");
+  const [project, setProject] = useState("");
+  const [query, setQuery] = useState("");
   const [opened, setOpened] = useState<Record<string, boolean>>({});
 
   const { isManager, people, subjectId, detail, notAllowed, isLoading, hasFailed, retry } = useWorklogDetail(
     personId,
     year,
     month,
-    grouping
+    grouping,
+    project,
+    query
   );
 
   const monthLabel = formatMonthLabel(`${year}-${String(month).padStart(2, "0")}-01`, currentLocale);
@@ -201,14 +205,32 @@ export const HrWorklogDetailRoot = observer(function HrWorklogDetailRoot() {
         isManager={isManager}
         people={people}
         personId={personId}
-        onPersonChange={setPersonId}
+        // Somebody else's month has other projects, so the one chosen for the last person would show nothing.
+        onPersonChange={(value) => {
+          setPersonId(value);
+          setProject("");
+        }}
         grouping={grouping}
         onGroupingChange={setGrouping}
+        detail={detail}
+        project={project}
+        onProject={setProject}
+        query={query}
+        onQuery={setQuery}
+        fileName={`hours-${year}-${String(month).padStart(2, "0")}.csv`}
       />
 
       {subjectId ? (
         <>
           <DetailSummary detail={detail} />
+
+          <FilteredNote
+            detail={detail}
+            onClear={() => {
+              setProject("");
+              setQuery("");
+            }}
+          />
 
           <DetailTable
             detail={detail}
@@ -241,6 +263,12 @@ const DetailControls = ({
   onPersonChange,
   grouping,
   onGroupingChange,
+  detail,
+  project,
+  onProject,
+  query,
+  onQuery,
+  fileName,
 }: {
   monthLabel: string;
   onPreviousMonth: () => void;
@@ -251,42 +279,50 @@ const DetailControls = ({
   onPersonChange: (value: string) => void;
   grouping: THrWorklogGrouping;
   onGroupingChange: (value: THrWorklogGrouping) => void;
+  detail: THrWorklogDetail | null;
+  project: string;
+  onProject: (id: string) => void;
+  query: string;
+  onQuery: (text: string) => void;
+  fileName: string;
 }) => {
   const { t } = useTranslation();
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <HrPeriodStepper label={monthLabel} onPrevious={onPreviousMonth} onNext={onNextMonth} />
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <HrPeriodStepper label={monthLabel} onPrevious={onPreviousMonth} onNext={onNextMonth} />
 
-      <div className="flex flex-wrap items-center gap-3">
-        {isManager ? (
-          <select
-            value={personId}
-            onChange={(event) => onPersonChange(event.target.value)}
-            aria-label={t("hr.detail.whose")}
-            className="rounded-md border border-subtle bg-layer-1 px-3 py-1.5 text-13 text-secondary"
-          >
-            <option value="">{t("hr.detail.mine")}</option>
-            {people.map((person) => (
-              <option key={person.id} value={person.id}>
-                {person.member_display_name || person.member_email}
-              </option>
-            ))}
-          </select>
-        ) : null}
+        <div className="flex flex-wrap items-center gap-3">
+          {isManager ? (
+            <select
+              value={personId}
+              onChange={(event) => onPersonChange(event.target.value)}
+              aria-label={t("hr.detail.whose")}
+              className="rounded-md border border-subtle bg-layer-1 px-3 py-1.5 text-13 text-secondary"
+            >
+              <option value="">{t("hr.detail.mine")}</option>
+              {people.map((person) => (
+                <option key={person.id} value={person.id}>
+                  {person.member_display_name || person.member_email}
+                </option>
+              ))}
+            </select>
+          ) : null}
 
-        <select
-          value={grouping}
-          onChange={(event) => onGroupingChange(event.target.value as THrWorklogGrouping)}
-          aria-label={t("hr.detail.group_by")}
-          className="rounded-md border border-subtle bg-layer-1 px-3 py-1.5 text-13 text-secondary"
-        >
-          {GROUPINGS.map((value) => (
-            <option key={value} value={value}>
-              {t(`hr.detail.grouping.${value}`)}
-            </option>
-          ))}
-        </select>
+          <ExportButton detail={detail} fileName={fileName} />
+        </div>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <GroupingTabs value={grouping} onChange={onGroupingChange} />
+        <DetailFilters
+          projects={detail?.projects ?? []}
+          project={project}
+          onProject={onProject}
+          query={query}
+          onQuery={onQuery}
+        />
       </div>
     </div>
   );
@@ -395,7 +431,7 @@ const DetailTable = ({
   if (groups.length === 0)
     return (
       <div className="rounded-md border border-subtle bg-layer-1 px-4 py-6 text-13 text-tertiary">
-        {t("hr.detail.nothing_logged")}
+        {detail?.filtered ? t("hr.detail.nothing_matches") : t("hr.detail.nothing_logged")}
       </div>
     );
 
@@ -418,6 +454,10 @@ const DetailTable = ({
                 onToggle={() => onToggle(seat, !isOpen)}
                 locale={locale}
                 showDay={grouping !== "day"}
+                // A day is a sliver of a month and the share says nothing there; for the rest it says which
+                // work item, project or week took the month.
+                shareOf={grouping === "day" ? 0 : (detail?.work_item_minutes ?? 0)}
+                itemTotals={grouping === "work_item" ? detail?.work_item_totals?.[row.key] : undefined}
               />
             );
           })}
@@ -465,6 +505,9 @@ const OtherHours = ({ detail, locale }: { detail: THrWorklogDetail | null; local
   );
 };
 
+/** A total of seconds as hours and minutes, rounded once, at the end. */
+const allTime = (seconds: number) => formatMinutes(Math.round(seconds / 60));
+
 /** One group's header row, and its entries when it is open. */
 const GroupRows = ({
   group,
@@ -473,6 +516,8 @@ const GroupRows = ({
   onToggle,
   locale,
   showDay,
+  shareOf,
+  itemTotals,
 }: {
   group: THrWorklogGroup;
   label: string;
@@ -481,6 +526,10 @@ const GroupRows = ({
   locale?: string;
   /** False when the group header already names the day these rows fall on. */
   showDay: boolean;
+  /** The minutes of everything listed, to say what share of it this group is. Zero says nothing. */
+  shareOf: number;
+  /** What the work item has taken in all, whatever month and whoever logged it. */
+  itemTotals?: THrWorkItemTotals;
 }) => {
   const { t } = useTranslation();
 
@@ -504,6 +553,21 @@ const GroupRows = ({
               {t("hr.detail.entry_count", { count: group.entries })}
             </span>
           </button>
+          {shareOf > 0 ? (
+            <span className="ml-2 text-13 text-tertiary">
+              {t("hr.detail.share", { percent: Math.round((group.minutes / shareOf) * 100) })}
+            </span>
+          ) : null}
+          {itemTotals ? (
+            <div className="font-normal mt-0.5 pl-5 text-13 text-tertiary">
+              {itemTotals.everyone_seconds === null
+                ? t("hr.detail.item_all_time_person", { person: allTime(itemTotals.person_seconds) })
+                : t("hr.detail.item_all_time", {
+                    person: allTime(itemTotals.person_seconds),
+                    everyone: allTime(itemTotals.everyone_seconds),
+                  })}
+            </div>
+          ) : null}
         </td>
         <td className="px-4 py-2 text-right font-medium text-primary tabular-nums">{formatMinutes(group.minutes)}</td>
       </tr>

@@ -579,3 +579,160 @@ class TestGroupingShapes:
 
         assert [group["minutes"] for group in groups] == sorted([group["minutes"] for group in groups], reverse=True)
         assert "Large" in groups[0]["label"]
+
+
+def ask_for(user, profile, **params):
+    query = "&".join(f"{key}={value}" for key, value in params.items())
+    return client_for(user).get(f"{URL}?profile_id={profile.id}&year=2026&month=3&{query}")
+
+
+def hours_in(body):
+    return [row for group in body["groups"] for row in group["rows"]]
+
+
+class TestNarrowingWhatIsListed:
+    """A project and a search narrow the list; the figures then describe what is listed."""
+
+    @pytest.fixture
+    def two_projects(self, person):
+        user, profile = person
+        project_a, issue_a = somewhere_to_work(user, profile.workspace, name="Fix the login")
+        project_b, issue_b = somewhere_to_work(user, profile.workspace, name="Plan the launch")
+        log(profile, issue_a, utc_at(2026, 3, 2, 8), 3600)
+        log(profile, issue_b, utc_at(2026, 3, 3, 8), 7200)
+        rebuild_period(profile, *MARCH)
+        return user, profile, (project_a, issue_a), (project_b, issue_b)
+
+    def test_a_project_keeps_only_its_own_hours_and_the_figure_follows(self, two_projects):
+        user, profile, (project_a, _), (project_b, _) = two_projects
+
+        body = ask_for(user, profile, project=project_b.id).json()
+
+        assert [row["issue_name"] for row in hours_in(body)] == ["Plan the launch"]
+        assert body["work_item_minutes"] == 120
+        assert body["filtered"] is True
+        # It cuts along the rounding buckets, so the subtotals still close.
+        assert body["totals_reconcile"] is True
+
+    def test_the_list_of_projects_stays_about_the_whole_month(self, two_projects):
+        user, profile, (project_a, _), (project_b, _) = two_projects
+
+        body = ask_for(user, profile, project=project_b.id).json()
+
+        assert {item["id"]: item["minutes"] for item in body["projects"]} == {
+            str(project_a.id): 60,
+            str(project_b.id): 120,
+        }
+
+    def test_something_that_is_not_a_project_shows_everything(self, two_projects):
+        user, profile, *_ = two_projects
+
+        for junk in ("not-a-uuid", "", "00000000-0000-0000-0000-000000000000x"):
+            body = ask_for(user, profile, project=junk).json()
+            assert len(hours_in(body)) == 2 and body["filtered"] is False
+
+    def test_a_search_finds_the_name_the_key_and_the_note_whatever_the_case(self, two_projects):
+        user, profile, (project_a, issue_a), (project_b, issue_b) = two_projects
+        IssueWorkLog.objects.filter(issue=issue_b).update(description="Called the Hartmann office")
+        key_a = f"{project_a.identifier}-{issue_a.sequence_id}"
+
+        def found(text):
+            return sorted(row["issue_name"] for row in hours_in(ask_for(user, profile, q=text).json()))
+
+        assert found("LOGIN") == ["Fix the login"]
+        assert found(key_a.lower()) == ["Fix the login"]
+        assert found("hartmann") == ["Plan the launch"]
+        assert found("nothing%20like%20it") == []
+        assert found("%20%20%20") == ["Fix the login", "Plan the launch"]
+
+    def test_a_search_can_cut_through_a_rounding_bucket_and_says_the_totals_may_not_close(self, two_projects):
+        user, profile, *_ = two_projects
+
+        searched = ask_for(user, profile, q="login").json()
+        everything = ask_for(user, profile).json()
+
+        assert searched["filtered"] is True and searched["totals_reconcile"] is False
+        assert everything["filtered"] is False and everything["totals_reconcile"] is True
+
+    def test_the_other_hours_follow_the_project_and_the_search_too(self, person):
+        user, profile = person
+        project, issue = somewhere_to_work(user, profile.workspace, name="Something")
+        log(profile, issue, utc_at(2026, 3, 2, 8), 3600)
+        HrTimeEntry.objects.create(
+            workspace=profile.workspace, profile=profile, entry_date=date(2026, 3, 2), minutes=90, note="Team meeting"
+        )
+        HrTimeEntry.objects.create(
+            workspace=profile.workspace,
+            profile=profile,
+            project=project,
+            entry_date=date(2026, 3, 3),
+            minutes=30,
+            note="Planning",
+        )
+        rebuild_period(profile, *MARCH)
+
+        assert ask_for(user, profile, q="meeting").json()["other_minutes"] == 90
+        assert ask_for(user, profile, project=project.id).json()["other_minutes"] == 30
+        assert ask_for(user, profile).json()["other_minutes"] == 120
+
+
+class TestWhatAWorkItemHasTakenInAll:
+    """The question a month cannot answer: this entry is two hours, but what has the work item cost?"""
+
+    @pytest.fixture
+    def shared(self, person):
+        user, profile = person
+        colleague = new_user()
+        theirs = employ(profile.workspace, colleague)
+        _, issue = somewhere_to_work(user, profile.workspace, name="Shared work")
+        ProjectMemberFactory(project=issue.project, member=colleague, role=ROLE.MEMBER.value)
+        log(profile, issue, utc_at(2026, 3, 2, 8), 3600)
+        log(profile, issue, utc_at(2026, 2, 10, 8), 7200)  # another month, the same person
+        log(theirs, issue, utc_at(2026, 3, 5, 8), 1800)  # a colleague, this month
+        rebuild_period(profile, *MARCH)
+        return user, profile, colleague, theirs, issue
+
+    def test_a_manager_sees_this_person_and_everybody_in_all_months(self, shared):
+        user, profile, _, _, issue = shared
+
+        totals = ask_for(user, profile, group_by="work_item").json()["work_item_totals"]
+
+        assert totals[str(issue.id)] == {"person_seconds": 3600 + 7200, "everyone_seconds": 3600 + 7200 + 1800}
+
+    def test_the_month_still_only_counts_the_month(self, shared):
+        user, profile, *_ = shared
+
+        body = ask_for(user, profile, group_by="work_item").json()
+
+        assert body["work_item_minutes"] == 60
+
+    def test_somebody_reading_their_own_month_gets_their_own_total_and_not_their_colleagues(self, shared):
+        _, profile, colleague, theirs, issue = shared
+        log(theirs, issue, utc_at(2026, 3, 9, 8), 600)
+        rebuild_period(theirs, *MARCH)
+
+        totals = ask_for(colleague, theirs, group_by="work_item").json()["work_item_totals"]
+
+        assert totals[str(issue.id)] == {"person_seconds": 1800 + 600, "everyone_seconds": None}
+
+    def test_a_timer_still_running_counts_nothing_yet(self, shared):
+        user, profile, _, _, issue = shared
+        running = log(profile, issue, utc_at(2026, 3, 6, 8), 5000)
+        IssueWorkLog.objects.filter(pk=running.pk).update(duration=None)
+
+        totals = ask_for(user, profile, group_by="work_item").json()["work_item_totals"]
+
+        assert totals[str(issue.id)]["person_seconds"] == 3600 + 7200
+
+    def test_only_the_work_items_that_are_listed_are_totalled(self, shared):
+        user, profile, *_ = shared
+        _, other = somewhere_to_work(user, profile.workspace, name="Not this month")
+        log(profile, other, utc_at(2026, 1, 5, 8), 600)
+
+        totals = ask_for(user, profile, group_by="work_item").json()["work_item_totals"]
+
+        assert str(other.id) not in totals
+
+    def test_a_listing_without_work_items_has_no_totals(self, person):
+        user, profile = person
+        assert ask_for(user, profile).json()["work_item_totals"] == {}

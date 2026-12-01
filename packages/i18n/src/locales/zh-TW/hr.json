@@ -790,7 +790,18 @@
       },
       "under_a_minute": "不到一分鐘",
       "auto_stopped": "· 系統已停止，需要更正",
-      "auto_stopped_hint": "這個計時器一直沒有停止，系統便以允許的最長時間停止了它。那是上限，不是實際工作的時間。請在送出這個月份之前，到工作項上更正。"
+      "auto_stopped_hint": "這個計時器一直沒有停止，系統便以允許的最長時間停止了它。那是上限，不是實際工作的時間。請在送出這個月份之前，到工作項上更正。",
+      "search_placeholder": "搜尋工作項和備註",
+      "all_projects": "所有專案",
+      "export_csv": "匯出為 CSV",
+      "item_all_time": "此工作項累計：此人 {person}，所有人 {everyone}",
+      "item_all_time_person": "此工作項累計：此人 {person}",
+      "filtered_note": "僅顯示符合的項目。上方的數字只針對這些項目。",
+      "clear_filters": "清除篩選",
+      "nothing_matches": "沒有符合的項目。",
+      "share": "佔總數的{percent}%",
+      "column_project": "專案",
+      "column_workspace": "工作區"
     },
     "send_back": {
       "title": "要退回{person}的{month}嗎？",

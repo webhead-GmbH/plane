@@ -790,7 +790,18 @@
       },
       "under_a_minute": "bir dakikadan az",
       "auto_stopped": "· sistem durdurdu, düzeltilmesi gerekiyor",
-      "auto_stopped_hint": "Bu zamanlayıcı açık kaldı, bu yüzden sistem onu izin verdiği en uzun sürede durdurdu. Bu bir sınır, çalışılmış süre değil. Ay teslim edilmeden önce iş öğesinde düzeltin."
+      "auto_stopped_hint": "Bu zamanlayıcı açık kaldı, bu yüzden sistem onu izin verdiği en uzun sürede durdurdu. Bu bir sınır, çalışılmış süre değil. Ay teslim edilmeden önce iş öğesinde düzeltin.",
+      "search_placeholder": "İş öğelerinde ve notlarda ara",
+      "all_projects": "Tüm projeler",
+      "export_csv": "CSV olarak dışa aktar",
+      "item_all_time": "Bu iş öğesinde toplam: bu kişiden {person}, herkesten {everyone}",
+      "item_all_time_person": "Bu iş öğesinde toplam: bu kişiden {person}",
+      "filtered_note": "Yalnızca eşleşenler gösteriliyor. Yukarıdaki rakamlar bu kayıtlara aittir.",
+      "clear_filters": "Filtreleri temizle",
+      "nothing_matches": "Eşleşen kayıt yok.",
+      "share": "Toplamın %{percent} kadarı",
+      "column_project": "Proje",
+      "column_workspace": "Çalışma alanı"
     },
     "send_back": {
       "title": "{person} için {month} geri gönderilsin mi?",

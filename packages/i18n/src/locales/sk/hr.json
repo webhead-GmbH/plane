@@ -790,7 +790,18 @@
       },
       "under_a_minute": "menej než minúta",
       "auto_stopped": "· zastavené systémom, treba opraviť",
-      "auto_stopped_hint": "Tento časovač zostal bežať, preto ho systém zastavil na najdlhšom čase, aký povoľuje. To je strop, nie odpracovaný čas. Opravte to na pracovnej položke pred odovzdaním mesiaca."
+      "auto_stopped_hint": "Tento časovač zostal bežať, preto ho systém zastavil na najdlhšom čase, aký povoľuje. To je strop, nie odpracovaný čas. Opravte to na pracovnej položke pred odovzdaním mesiaca.",
+      "search_placeholder": "Hľadať v pracovných položkách a poznámkach",
+      "all_projects": "Všetky projekty",
+      "export_csv": "Exportovať do CSV",
+      "item_all_time": "Na tejto pracovnej položke celkom: {person} od tejto osoby, {everyone} od všetkých",
+      "item_all_time_person": "Na tejto pracovnej položke celkom: {person} od tejto osoby",
+      "filtered_note": "Zobrazuje sa len to, čo zodpovedá. Čísla vyššie platia pre tieto záznamy.",
+      "clear_filters": "Zrušiť filtre",
+      "nothing_matches": "Nič také sa nenašlo.",
+      "share": "{percent} % celku",
+      "column_project": "Projekt",
+      "column_workspace": "Priestor"
     },
     "send_back": {
       "title": "Vrátiť mesiac {month} osoby {person}?",

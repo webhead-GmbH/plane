@@ -790,7 +790,18 @@
       },
       "under_a_minute": "不到一分钟",
       "auto_stopped": "· 系统已停止，需要更正",
-      "auto_stopped_hint": "该计时器一直没有停止，系统按允许的最长时间将其停止。那是上限，不是实际工作的时间。请在提交本月之前，在工作项上更正。"
+      "auto_stopped_hint": "该计时器一直没有停止，系统按允许的最长时间将其停止。那是上限，不是实际工作的时间。请在提交本月之前，在工作项上更正。",
+      "search_placeholder": "搜索工作项和备注",
+      "all_projects": "所有项目",
+      "export_csv": "导出为 CSV",
+      "item_all_time": "此工作项累计：此人 {person}，所有人 {everyone}",
+      "item_all_time_person": "此工作项累计：此人 {person}",
+      "filtered_note": "仅显示匹配的条目。上方的数字只针对这些条目。",
+      "clear_filters": "清除筛选",
+      "nothing_matches": "没有匹配的条目。",
+      "share": "占总数的{percent}%",
+      "column_project": "项目",
+      "column_workspace": "工作区"
     },
     "send_back": {
       "title": "要退回{person}的{month}吗？",

@@ -790,7 +790,18 @@
       },
       "under_a_minute": "1分未満",
       "auto_stopped": "· システムが停止、要修正",
-      "auto_stopped_hint": "このタイマーは動いたままだったため、システムが上限の時間で停止しました。これは上限であって、実際に働いた時間ではありません。月を提出する前に、作業アイテムで修正してください。"
+      "auto_stopped_hint": "このタイマーは動いたままだったため、システムが上限の時間で停止しました。これは上限であって、実際に働いた時間ではありません。月を提出する前に、作業アイテムで修正してください。",
+      "search_placeholder": "作業アイテムとメモを検索",
+      "all_projects": "すべてのプロジェクト",
+      "export_csv": "CSV でエクスポート",
+      "item_all_time": "この作業アイテムの累計: この人 {person}、全員 {everyone}",
+      "item_all_time_person": "この作業アイテムの累計: この人 {person}",
+      "filtered_note": "一致するものだけを表示しています。上の数値はそれらの件のものです。",
+      "clear_filters": "フィルターをクリア",
+      "nothing_matches": "一致する件はありません。",
+      "share": "全体の{percent}%",
+      "column_project": "プロジェクト",
+      "column_workspace": "ワークスペース"
     },
     "send_back": {
       "title": "{person}さんの{month}を差し戻しますか？",

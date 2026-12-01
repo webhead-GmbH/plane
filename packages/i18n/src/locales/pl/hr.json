@@ -790,7 +790,18 @@
       },
       "under_a_minute": "poniżej minuty",
       "auto_stopped": "· zatrzymane przez system, wymaga poprawki",
-      "auto_stopped_hint": "Ten licznik został zostawiony włączony, więc system zatrzymał go na najdłuższym dopuszczalnym czasie. To limit, a nie czas przepracowany. Popraw go na elemencie pracy, zanim miesiąc zostanie przekazany."
+      "auto_stopped_hint": "Ten licznik został zostawiony włączony, więc system zatrzymał go na najdłuższym dopuszczalnym czasie. To limit, a nie czas przepracowany. Popraw go na elemencie pracy, zanim miesiąc zostanie przekazany.",
+      "search_placeholder": "Szukaj elementów pracy i notatek",
+      "all_projects": "Wszystkie projekty",
+      "export_csv": "Eksportuj do CSV",
+      "item_all_time": "Na tym elemencie pracy łącznie: {person} od tej osoby, {everyone} od wszystkich",
+      "item_all_time_person": "Na tym elemencie pracy łącznie: {person} od tej osoby",
+      "filtered_note": "Pokazano tylko pasujące wpisy. Liczby powyżej dotyczą tych wpisów.",
+      "clear_filters": "Wyczyść filtry",
+      "nothing_matches": "Żaden wpis nie pasuje.",
+      "share": "{percent}% sumy",
+      "column_project": "Projekt",
+      "column_workspace": "Przestrzeń"
     },
     "send_back": {
       "title": "Zwrócić miesiąc {month} dla osoby {person}?",
