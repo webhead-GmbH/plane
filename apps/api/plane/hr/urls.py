@@ -48,6 +48,7 @@ from plane.hr.api.views import (
     HrPeriodLockEndpoint,
     HrPeriodRecomputeEndpoint,
     HrPeriodReopenEndpoint,
+    HrPeriodReturnEndpoint,
     HrPeriodSubmitEndpoint,
     HrRateCardEndpoint,
     HrSetupEndpoint,
@@ -80,6 +81,7 @@ urlpatterns = [
     path("periods/<uuid:pk>/approve/", HrPeriodApproveEndpoint.as_view(), name="hr-period-approve"),
     path("periods/<uuid:pk>/lock/", HrPeriodLockEndpoint.as_view(), name="hr-period-lock"),
     path("periods/<uuid:pk>/reopen/", HrPeriodReopenEndpoint.as_view(), name="hr-period-reopen"),
+    path("periods/<uuid:pk>/return/", HrPeriodReturnEndpoint.as_view(), name="hr-period-return"),
     path("periods/<uuid:pk>/export/", HrPeriodExportEndpoint.as_view(), name="hr-period-export"),
     path("periods/<uuid:pk>/statement/", HrStatementEndpoint.as_view(), name="hr-period-statement"),
     # Old data in, finished months out

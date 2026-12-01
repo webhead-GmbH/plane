@@ -162,33 +162,44 @@ class HrAbsenceEndpoint(BaseAPIView):
         if not serializer.is_valid():
             return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
-        refusal = _refuse_settled(
-            settled_month_across(
-                profile,
-                serializer.validated_data.get("start_date"),
-                serializer.validated_data.get("end_date"),
-            )
-        )
-        if refusal:
+        start_date = serializer.validated_data.get("start_date")
+        end_date = serializer.validated_data.get("end_date")
+        settled = settled_months_across(profile, start_date, end_date)
+        reopening = bool(settled) and request.hr_is_manager and request.query_params.get("reopen") in ("1", "true")
+        if settled and not reopening:
+            refusal = _refuse_settled(settled[0])
+            if request.hr_is_manager:
+                # Whoever looks after the team can still put it in, as when deleting one:
+                # the months it falls in go back to be counted again with it, and have
+                # to be handed in or closed once more. The person is told.
+                refusal["can_reopen"] = True
+                refusal["months"] = [period.period_start.isoformat() for period in settled]
             return Response(refusal, status=status.HTTP_409_CONFLICT)
 
         # A manager recording an agreed absence does not need to request it from
         # themselves; anybody else is asking.
         state = HrAbsence.State.APPROVED if request.hr_is_manager else HrAbsence.State.REQUESTED
-        absence = serializer.save(workspace_id=profile.workspace_id, profile=profile, state=state)
-        _settle_minutes(absence)
-        if state == HrAbsence.State.APPROVED:
-            absence.approved_by = request.user
-            absence.approved_at = timezone.now()
-            absence.save()
-        record(
-            profile,
-            request.user,
-            absence,
-            "absence_created",
-            snapshot(absence, WATCHED["absence"]),
-            request=request,
-        )
+        with transaction.atomic():
+            reason = f"Recording an absence from {start_date.isoformat()} to {end_date.isoformat()}."
+            for period in settled:
+                return_for_correction(period, request.user, reason)
+            absence = serializer.save(workspace_id=profile.workspace_id, profile=profile, state=state)
+            _settle_minutes(absence)
+            if state == HrAbsence.State.APPROVED:
+                absence.approved_by = request.user
+                absence.approved_at = timezone.now()
+                absence.save()
+            record(
+                profile,
+                request.user,
+                absence,
+                "absence_created",
+                snapshot(absence, WATCHED["absence"]),
+                request=request,
+            )
+            # The months it was put into, counted again with it.
+            for period in settled:
+                rebuild_period(profile, period.period_start.year, period.period_start.month, actor=request.user)
         return Response(HrAbsenceSerializer(absence).data, status=status.HTTP_201_CREATED)
 
     @hr_permission(SELF)

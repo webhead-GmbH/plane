@@ -24,6 +24,7 @@ type TProps = {
   onApprove: (row: THrOverviewRow) => void;
   onLock: (row: THrOverviewRow) => void;
   onReopen: (row: THrOverviewRow) => void;
+  onSendBack: (row: THrOverviewRow) => void;
   onReview: (row: THrOverviewRow) => void;
 };
 
@@ -62,6 +63,7 @@ export const HrOverviewTable = ({
   onApprove,
   onLock,
   onReopen,
+  onSendBack,
   onReview,
 }: TProps) => {
   const { t } = useTranslation();
@@ -152,54 +154,74 @@ export const HrOverviewTable = ({
                   {formatBalance(row.closing_balance_minutes)}
                 </td>
                 <td className="px-4 py-2 text-right">
-                  {/* The flagged days are offered ahead of an agreed month,
+                  <div className="flex flex-wrap items-center justify-end gap-2">
+                    {/* The flagged days are offered ahead of an agreed month,
                       because closing is refused while any day is flagged and a
                       Close button there can only fail. Handing a month in and
                       reopening one are not blocked by a flag, so those two keep
                       their own action. */}
-                  {row.state === EHrPeriodState.SUBMITTED ? (
-                    <Button
-                      variant="primary"
-                      size="md"
-                      stretch="auto"
-                      label={t("hr.overview_table.agree")}
-                      loading={isBusy}
-                      onClick={() => onApprove(row)}
-                    />
-                  ) : row.state === EHrPeriodState.LOCKED ? (
-                    <Button
-                      variant="ghost"
-                      size="md"
-                      stretch="auto"
-                      label={t("hr.overview_table.reopen")}
-                      loading={isBusy}
-                      onClick={() => onReopen(row)}
-                    />
-                  ) : row.needs_review ? (
-                    <Button
-                      variant="secondary"
-                      size="md"
-                      stretch="auto"
-                      label={t("hr.overview_table.blocked_by_review")}
-                      icon={<Icon icon={AlertTriangle} />}
-                      onClick={() => onReview(row)}
-                    />
-                  ) : row.state === EHrPeriodState.APPROVED ? (
-                    <Button
-                      variant="primary"
-                      size="md"
-                      stretch="auto"
-                      label={t("hr.overview_table.close")}
-                      loading={isBusy}
-                      onClick={() => onLock(row)}
-                    />
-                  ) : (
-                    <span className="text-13 text-tertiary">
-                      {monthStillRunning
-                        ? t("hr.overview_table.month_running")
-                        : t("hr.overview_table.waiting_for", { person: row.member_display_name })}
-                    </span>
-                  )}
+                    {row.state === EHrPeriodState.SUBMITTED ? (
+                      row.can_agree ? (
+                        <Button
+                          variant="primary"
+                          size="md"
+                          stretch="auto"
+                          label={t("hr.overview_table.agree")}
+                          loading={isBusy}
+                          onClick={() => onApprove(row)}
+                        />
+                      ) : (
+                        // Their own month: agreeing to it is not a second pair of eyes,
+                        // so the button is not offered rather than offered to be refused.
+                        <span className="text-13 text-tertiary">{t("hr.overview_table.agree_elsewhere")}</span>
+                      )
+                    ) : row.state === EHrPeriodState.LOCKED ? (
+                      <Button
+                        variant="ghost"
+                        size="md"
+                        stretch="auto"
+                        label={t("hr.overview_table.reopen")}
+                        loading={isBusy}
+                        onClick={() => onReopen(row)}
+                      />
+                    ) : row.needs_review ? (
+                      <Button
+                        variant="secondary"
+                        size="md"
+                        stretch="auto"
+                        label={t("hr.overview_table.blocked_by_review")}
+                        icon={<Icon icon={AlertTriangle} />}
+                        onClick={() => onReview(row)}
+                      />
+                    ) : row.state === EHrPeriodState.APPROVED ? (
+                      <Button
+                        variant="primary"
+                        size="md"
+                        stretch="auto"
+                        label={t("hr.overview_table.close")}
+                        loading={isBusy}
+                        onClick={() => onLock(row)}
+                      />
+                    ) : (
+                      <span className="text-13 text-tertiary">
+                        {monthStillRunning
+                          ? t("hr.overview_table.month_running")
+                          : t("hr.overview_table.waiting_for", { person: row.member_display_name })}
+                      </span>
+                    )}
+                    {/* The way back for a month that is not right: handed in, or agreed but
+                      not yet closed. A closed one has Reopen, which is its own step. */}
+                    {row.state === EHrPeriodState.SUBMITTED || row.state === EHrPeriodState.APPROVED ? (
+                      <Button
+                        variant="ghost"
+                        size="md"
+                        stretch="auto"
+                        label={t("hr.overview_table.send_back")}
+                        loading={isBusy}
+                        onClick={() => onSendBack(row)}
+                      />
+                    ) : null}
+                  </div>
                 </td>
               </tr>
             );

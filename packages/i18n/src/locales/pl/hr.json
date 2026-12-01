@@ -31,7 +31,11 @@
       "show_first_month": "Pokaż ten miesiąc",
       "no_working_week": "Nie masz jeszcze ustawionego tygodnia pracy, więc w żaden dzień nie są oczekiwane godziny. Poproś osobę prowadzącą zespół o jego uzupełnienie.",
       "no_working_week_manager": "Nie masz jeszcze ustawionego tygodnia pracy, więc w żaden dzień nie są oczekiwane godziny. Uzupełnij go w swoim wpisie w sekcji Osoby.",
-      "confirm_hand_in": "Po przekazaniu miesiąca {month} nie zmienisz już samodzielnie jego godzin, nieobecności ani zapisów obecności. Jeśli coś wymaga poprawki, zgłoś się do osoby prowadzącej zespół."
+      "confirm_hand_in": "Po przekazaniu miesiąca {month} nie zmienisz już samodzielnie jego godzin, nieobecności ani zapisów obecności. Jeśli coś wymaga poprawki, zgłoś się do osoby prowadzącej zespół.",
+      "sent_back_title": "Miesiąc {month} został Ci zwrócony",
+      "reopened_title": "Miesiąc {month} został ponownie otwarty",
+      "sent_back_by": "Zwrot: {name}, {date}.",
+      "sent_back_hint": "Popraw to, co opisano, i ponownie oddaj miesiąc."
     },
     "team_time": {
       "title": "Czas zespołu",
@@ -48,7 +52,8 @@
         "try_again": "Proszę spróbować ponownie.",
         "agreed": "Zatwierdzono",
         "closed": "Zamknięto",
-        "reopened": "Otwarto ponownie"
+        "reopened": "Otwarto ponownie",
+        "sent_back": "Miesiąc został zwrócony"
       },
       "earlier": "Wcześniej",
       "later": "Później",
@@ -117,7 +122,9 @@
       "needs_review": "Niektóre dni wymagają sprawdzenia, zanim miesiąc będzie można zamknąć",
       "blocked_by_review": "Sprawdź te dni",
       "month_running": "Miesiąc jeszcze się nie skończył",
-      "waiting_for": "Oczekiwanie, aż {person} przekaże miesiąc"
+      "waiting_for": "Oczekiwanie, aż {person} przekaże miesiąc",
+      "send_back": "Zwróć",
+      "agree_elsewhere": "Musi to zatwierdzić ktoś inny"
     },
     "reopen": {
       "title": "Otworzyć ponownie {month}?",
@@ -229,7 +236,9 @@
       "pick_somebody_first": "Najpierw wybierz kogoś z listy",
       "pick_date_first": "Podaj datę rozpoczęcia",
       "nobody_matches_detail": "Rekord zatrudnienia można założyć tylko osobom, które mają tu konto. Konta tworzy się w ustawieniach przestrzeni, w Członkach.",
-      "everybody_added_detail": "Wszyscy, którzy mają tu konto, mają już rekord zatrudnienia."
+      "everybody_added_detail": "Wszyscy, którzy mają tu konto, mają już rekord zatrudnienia.",
+      "can_approve_own": "Może zatwierdzać własny miesiąc",
+      "can_approve_own_hint": "Zatwierdzanie własnego miesiąca to nie jest druga para oczu, dlatego ta opcja jest domyślnie wyłączona, chyba że nikt inny nie mógłby go zatwierdzić. Włączyć ją musi ktoś inny, a zmiana jest zapisywana."
     },
     "arrangement": {
       "onsite_full_time": "Na miejscu, pełny wymiar godzin",
@@ -543,7 +552,10 @@
       "errors": {},
       "confirm_reopen_title": "Usunąć ją z już rozliczonego miesiąca?",
       "confirm_reopen_body": "Miesiące już oddane lub zamknięte dla osoby {person}: {months}. Usunięcie tej nieobecności cofa je, aby zostały przeliczone bez niej, a potem trzeba je ponownie oddać lub zamknąć.",
-      "delete_and_reopen": "Usuń i otwórz ponownie"
+      "delete_and_reopen": "Usuń i otwórz ponownie",
+      "confirm_record_reopen_title": "Dodać do już rozliczonego miesiąca?",
+      "confirm_record_reopen_body": "Miesiące już oddane lub zamknięte dla osoby {person}: {months}. Dodanie tej nieobecności cofa je, aby zostały przeliczone razem z nią. {person} dostaje powiadomienie i musi oddać je ponownie.",
+      "record_and_reopen": "Dodaj i zwróć"
     },
     "rates": {
       "title": "Ile jest wart czas osoby {person}",
@@ -734,7 +746,8 @@
         "closed": "zamknięty"
       },
       "last_manager": "To jedyna osoba prowadząca zespół. Odebranie tego sprawi, że nikt nie sięgnie do żadnego miesiąca i nikt tego nie przywróci. Najpierw wyznacz kogoś innego.",
-      "leave_year_agreed": "Ten rok urlopowy jest uznany za ostateczny, więc nie można go już edytować ani usunąć. Naciśnij Skoryguj, aby zapisać zmianę wraz z powodem."
+      "leave_year_agreed": "Ten rok urlopowy jest uznany za ostateczny, więc nie można go już edytować ani usunąć. Naciśnij Skoryguj, aby zapisać zmianę wraz z powodem.",
+      "own_approval": "Nikt nie może sam sobie nadać prawa do zatwierdzania własnego miesiąca. Poproś kogoś innego, kto prowadzi zespół."
     },
     "detail": {
       "title": "Godziny szczegółowo",
@@ -776,6 +789,14 @@
       "under_a_minute": "poniżej minuty",
       "auto_stopped": "· zatrzymane przez system, wymaga poprawki",
       "auto_stopped_hint": "Ten licznik został zostawiony włączony, więc system zatrzymał go na najdłuższym dopuszczalnym czasie. To limit, a nie czas przepracowany. Popraw go na elemencie pracy, zanim miesiąc zostanie przekazany."
+    },
+    "send_back": {
+      "title": "Zwrócić miesiąc {month} dla osoby {person}?",
+      "body": "{person} otrzymuje powód i widzi go przy swoim miesiącu. Poprawia to, co opisano, na przykład dodając brakujący dzień wolny, a potem ponownie oddaje miesiąc. Do tego czasu nie jest on liczony jako oddany.",
+      "label": "Co trzeba poprawić",
+      "placeholder": "Piąty był dniem choroby. Wpisz go, a potem ponownie oddaj miesiąc.",
+      "confirm": "Zwróć",
+      "cancel": "Zostaw bez zmian"
     }
   }
 }

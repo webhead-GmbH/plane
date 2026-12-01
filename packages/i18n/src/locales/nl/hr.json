@@ -31,7 +31,11 @@
       "show_first_month": "Die maand tonen",
       "no_working_week": "Er is nog geen werkweek voor je ingesteld, dus op geen enkele dag worden uren verwacht. Vraag degene die het team beheert om die in te vullen.",
       "no_working_week_manager": "Er is nog geen werkweek voor je ingesteld, dus op geen enkele dag worden uren verwacht. Vul die in bij je eigen gegevens onder Mensen.",
-      "confirm_hand_in": "Zodra {month} is ingeleverd, kun je de uren, afwezigheid en aanwezigheid ervan niet meer zelf wijzigen. Vraag degene die het team beheert als er iets gecorrigeerd moet worden."
+      "confirm_hand_in": "Zodra {month} is ingeleverd, kun je de uren, afwezigheid en aanwezigheid ervan niet meer zelf wijzigen. Vraag degene die het team beheert als er iets gecorrigeerd moet worden.",
+      "sent_back_title": "{month} is naar je teruggestuurd",
+      "reopened_title": "{month} is heropend",
+      "sent_back_by": "Teruggestuurd door {name} op {date}.",
+      "sent_back_hint": "Pas aan wat er staat en lever de maand daarna opnieuw in."
     },
     "team_time": {
       "title": "Teamtijd",
@@ -48,7 +52,8 @@
         "try_again": "Probeer het opnieuw.",
         "agreed": "Akkoord gegeven",
         "closed": "Afgesloten",
-        "reopened": "Heropend"
+        "reopened": "Heropend",
+        "sent_back": "De maand is teruggestuurd"
       },
       "earlier": "Eerder",
       "later": "Later",
@@ -117,7 +122,9 @@
       "needs_review": "Sommige dagen moeten worden nagekeken voordat deze maand kan worden afgesloten",
       "blocked_by_review": "Bekijk die dagen",
       "month_running": "De maand is nog niet voorbij",
-      "waiting_for": "Wacht tot {person} de maand inlevert"
+      "waiting_for": "Wacht tot {person} de maand inlevert",
+      "send_back": "Terugsturen",
+      "agree_elsewhere": "Iemand anders geeft hiervoor akkoord"
     },
     "reopen": {
       "title": "{month} heropenen?",
@@ -229,7 +236,9 @@
       "pick_somebody_first": "Kies eerst iemand uit de lijst",
       "pick_date_first": "Geef aan wanneer die persoon is begonnen",
       "nobody_matches_detail": "Alleen mensen die hier al een account hebben, kunnen een dienstverband krijgen. Accounts worden aangemaakt in de werkruimte-instellingen, onder Leden.",
-      "everybody_added_detail": "Iedereen met een account hier heeft al een dienstverband."
+      "everybody_added_detail": "Iedereen met een account hier heeft al een dienstverband.",
+      "can_approve_own": "Mag de eigen maand goedkeuren",
+      "can_approve_own_hint": "De eigen maand goedkeuren is geen tweede paar ogen. Daarom staat dit uit, tenzij niemand anders kan goedkeuren. Iemand anders moet dit aanzetten en het wordt vastgelegd."
     },
     "arrangement": {
       "onsite_full_time": "Op locatie, voltijd",
@@ -543,7 +552,10 @@
       "errors": {},
       "confirm_reopen_title": "Verwijderen uit een al afgeronde maand?",
       "confirm_reopen_body": "Maanden die voor {person} al zijn ingeleverd of afgesloten: {months}. Als je deze afwezigheid verwijdert, gaan ze terug zodat ze zonder haar opnieuw worden berekend; daarna moeten ze opnieuw worden ingeleverd of afgesloten.",
-      "delete_and_reopen": "Verwijderen en heropenen"
+      "delete_and_reopen": "Verwijderen en heropenen",
+      "confirm_record_reopen_title": "Toevoegen aan een afgehandelde maand?",
+      "confirm_record_reopen_body": "Maanden die voor {person} al zijn ingeleverd of afgesloten: {months}. Als je deze afwezigheid toevoegt, gaan ze terug en worden ze er opnieuw mee berekend. {person} krijgt bericht en moet ze opnieuw inleveren.",
+      "record_and_reopen": "Toevoegen en terugsturen"
     },
     "rates": {
       "title": "Wat de tijd van {person} waard is",
@@ -734,7 +746,8 @@
         "closed": "afgesloten"
       },
       "last_manager": "Dit is de enige persoon die het team beheert. Als je dat weghaalt, kan niemand meer bij de maand van wie dan ook, en kan niemand het teruggeven. Maak eerst iemand anders beheerder.",
-      "leave_year_agreed": "Dit verlofjaar is definitief vastgelegd, dus het kan niet meer worden bewerkt of verwijderd. Kies Aanpassen om een wijziging met de reden vast te leggen."
+      "leave_year_agreed": "Dit verlofjaar is definitief vastgelegd, dus het kan niet meer worden bewerkt of verwijderd. Kies Aanpassen om een wijziging met de reden vast te leggen.",
+      "own_approval": "Niemand kan zichzelf het recht geven de eigen maand goed te keuren. Vraag iemand anders die het team beheert."
     },
     "detail": {
       "title": "Uren in detail",
@@ -776,6 +789,14 @@
       "under_a_minute": "minder dan een minuut",
       "auto_stopped": "· door het systeem gestopt, moet worden gecorrigeerd",
       "auto_stopped_hint": "Deze timer bleef lopen, dus het systeem heeft hem gestopt op de langste tijd die het toestaat. Dat is een grens, geen gewerkte tijd. Corrigeer het op het werkitem voordat de maand wordt ingeleverd."
+    },
+    "send_back": {
+      "title": "{month} van {person} terugsturen?",
+      "body": "{person} krijgt de reden te horen en ziet die bij de eigen maand. Die past aan wat beschreven staat, bijvoorbeeld door een ontbrekende vrije dag te registreren, en levert de maand daarna opnieuw in. Tot die tijd telt hij niet als ingeleverd.",
+      "label": "Wat moet er worden gecorrigeerd",
+      "placeholder": "De 5e was een ziektedag. Registreer die en lever de maand daarna opnieuw in.",
+      "confirm": "Terugsturen",
+      "cancel": "Laten zoals het is"
     }
   }
 }

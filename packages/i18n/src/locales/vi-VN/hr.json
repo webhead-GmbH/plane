@@ -31,7 +31,11 @@
       "show_first_month": "Hiển thị tháng đó",
       "no_working_week": "Bạn chưa được thiết lập tuần làm việc, nên không ngày nào có giờ làm dự kiến. Hãy nhờ người phụ trách nhóm điền vào.",
       "no_working_week_manager": "Bạn chưa được thiết lập tuần làm việc, nên không ngày nào có giờ làm dự kiến. Hãy điền vào hồ sơ của bạn trong mục Nhân sự.",
-      "confirm_hand_in": "Sau khi gửi duyệt {month}, bạn không tự sửa được giờ làm, ngày nghỉ hay chấm công của tháng đó. Hãy nhờ người phụ trách nhóm nếu có gì cần sửa."
+      "confirm_hand_in": "Sau khi gửi duyệt {month}, bạn không tự sửa được giờ làm, ngày nghỉ hay chấm công của tháng đó. Hãy nhờ người phụ trách nhóm nếu có gì cần sửa.",
+      "sent_back_title": "{month} đã được trả lại cho bạn",
+      "reopened_title": "{month} đã được mở lại",
+      "sent_back_by": "{name} đã trả lại vào {date}.",
+      "sent_back_hint": "Hãy sửa những gì được nêu rồi nộp lại tháng."
     },
     "team_time": {
       "title": "Thời gian của nhóm",
@@ -48,7 +52,8 @@
         "try_again": "Vui lòng thử lại.",
         "agreed": "Đã phê duyệt",
         "closed": "Đã đóng",
-        "reopened": "Đã mở lại"
+        "reopened": "Đã mở lại",
+        "sent_back": "Đã trả lại tháng"
       },
       "earlier": "Trước đó",
       "later": "Sau đó",
@@ -117,7 +122,9 @@
       "needs_review": "Có một số ngày cần xem lại trước khi đóng được tháng này",
       "blocked_by_review": "Xem những ngày đó",
       "month_running": "Tháng chưa kết thúc",
-      "waiting_for": "Đang chờ {person} gửi duyệt tháng"
+      "waiting_for": "Đang chờ {person} gửi duyệt tháng",
+      "send_back": "Trả lại",
+      "agree_elsewhere": "Cần người khác phê duyệt"
     },
     "reopen": {
       "title": "Mở lại {month}?",
@@ -229,7 +236,9 @@
       "pick_somebody_first": "Hãy chọn một người trong danh sách trước",
       "pick_date_first": "Nhập ngày bắt đầu",
       "nobody_matches_detail": "Chỉ những người đã có tài khoản ở đây mới có thể tạo hồ sơ nhân sự. Tài khoản được tạo trong cài đặt không gian làm việc, mục Thành viên.",
-      "everybody_added_detail": "Mọi người có tài khoản ở đây đều đã có hồ sơ nhân sự."
+      "everybody_added_detail": "Mọi người có tài khoản ở đây đều đã có hồ sơ nhân sự.",
+      "can_approve_own": "Được phê duyệt tháng của chính mình",
+      "can_approve_own_hint": "Tự phê duyệt tháng của mình không phải là một lượt kiểm tra thứ hai, nên tùy chọn này tắt, trừ khi không còn ai khác có thể phê duyệt. Người khác phải bật nó, và việc này được ghi lại."
     },
     "rates": {
       "title": "Giá trị thời gian của {person}",
@@ -691,7 +700,10 @@
       "errors": {},
       "confirm_reopen_title": "Xóa khỏi tháng đã chốt?",
       "confirm_reopen_body": "Các tháng của {person} đã nộp hoặc đã chốt: {months}. Xóa vắng mặt này sẽ trả các tháng đó lại để tính lại mà không có nó, sau đó cần nộp hoặc chốt lại một lần nữa.",
-      "delete_and_reopen": "Xóa và mở lại"
+      "delete_and_reopen": "Xóa và mở lại",
+      "confirm_record_reopen_title": "Thêm vào tháng đã chốt?",
+      "confirm_record_reopen_body": "Các tháng của {person} đã nộp hoặc đã chốt: {months}. Thêm vắng mặt này sẽ trả các tháng đó lại để tính lại cùng với nó. {person} được báo và cần nộp lại.",
+      "record_and_reopen": "Thêm và trả lại"
     },
     "statement": {
       "title": "Trước khi xuất hóa đơn",
@@ -734,7 +746,8 @@
         "closed": "chốt"
       },
       "last_manager": "Đây là người duy nhất phụ trách nhóm. Bỏ quyền này sẽ khiến không ai truy cập được tháng nào, và cũng không ai cấp lại được. Hãy chỉ định người khác trước.",
-      "leave_year_agreed": "Năm phép này đã được chốt nên không thể sửa hoặc xóa nữa. Hãy bấm Điều chỉnh để ghi nhận một thay đổi kèm lý do."
+      "leave_year_agreed": "Năm phép này đã được chốt nên không thể sửa hoặc xóa nữa. Hãy bấm Điều chỉnh để ghi nhận một thay đổi kèm lý do.",
+      "own_approval": "Không ai có thể tự cấp cho mình quyền phê duyệt tháng của chính mình. Hãy nhờ người khác phụ trách nhóm."
     },
     "detail": {
       "title": "Chi tiết giờ làm",
@@ -776,6 +789,14 @@
       "under_a_minute": "dưới một phút",
       "auto_stopped": "· hệ thống đã dừng, cần sửa lại",
       "auto_stopped_hint": "Bộ đếm giờ này bị để chạy, nên hệ thống đã dừng nó ở mức thời gian dài nhất cho phép. Đó là một giới hạn, không phải thời gian đã làm. Hãy sửa lại ở mục công việc trước khi gửi duyệt tháng."
+    },
+    "send_back": {
+      "title": "Trả lại {month} của {person}?",
+      "body": "{person} được báo lý do và thấy lý do đó ở tháng của mình. Họ sửa những gì được nêu, ví dụ ghi thêm ngày nghỉ còn thiếu, rồi nộp lại tháng. Cho đến lúc đó, tháng chưa được tính là đã nộp.",
+      "label": "Cần sửa những gì",
+      "placeholder": "Ngày 5 là ngày nghỉ ốm. Hãy ghi lại rồi nộp lại tháng.",
+      "confirm": "Trả lại",
+      "cancel": "Giữ nguyên"
     }
   }
 }

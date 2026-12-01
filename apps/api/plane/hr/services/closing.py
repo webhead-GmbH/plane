@@ -40,6 +40,7 @@ from plane.hr.models import (
     HrTimeEntry,
     HrWorkSchedule,
 )
+from plane.hr.services.notify import tell_month_returned
 from plane.hr.services.refusal import Refused
 from plane.hr.services.ledger import (
     has_running_timer,
@@ -241,6 +242,11 @@ def submit(period, actor):
     period.state = HrPeriod.State.SUBMITTED
     period.submitted_by = actor
     period.submitted_at = timezone.now()
+    # Handed in again, so what was asked of the person last time has been answered.
+    # The audit log keeps every return and its reason; the month only shows the open one.
+    period.returned_by = None
+    period.returned_at = None
+    period.return_reason = ""
     period.save()
     _audit(period, actor, "period_submitted")
     return period
@@ -398,6 +404,7 @@ def reopen(period, actor, reason):
 
     _release_contributing_records(period)
     _audit(period, actor, "period_reopened", reason=reason)
+    tell_month_returned(period, actor, reason, reopened=True)
     return period
 
 
@@ -415,9 +422,28 @@ def return_for_correction(period, actor, reason):
         return period
     before = period.state
     period.state = HrPeriod.State.OPEN
+    period.returned_by = actor if actor is not None and not actor.is_anonymous else None
+    period.returned_at = timezone.now()
+    period.return_reason = (reason or "").strip()
     period.save()
     _audit(period, actor, "period_returned", {"state": {"from": before, "to": period.state}}, reason=reason)
+    tell_month_returned(period, actor, reason)
     return period
+
+
+def send_back(period, actor, reason):
+    """Whoever checks the month says it is not right yet, and why.
+
+    The reason is the point: the person gets it as a notification and sees it on
+    their month, and it is what tells them what to put right (a missing leave
+    entry, hours on the wrong day) before they hand the month in again. A month
+    that was closed is reopened instead, which has its own step and its own wording.
+    """
+    if period.state not in (HrPeriod.State.SUBMITTED, HrPeriod.State.APPROVED):
+        raise TransitionRefused("Only a month that has been handed in or agreed can be sent back.")
+    if not (reason or "").strip():
+        raise TransitionRefused("Say what needs correcting, so the person knows what to put right.", conflict=False)
+    return return_for_correction(period, actor, reason)
 
 
 def _release_contributing_records(period):

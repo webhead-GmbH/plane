@@ -31,7 +31,11 @@
       "show_first_month": "显示该月",
       "no_working_week": "尚未为您设置工作周，因此任何一天都没有预期工时。请联系团队负责人填写。",
       "no_working_week_manager": "尚未为您设置工作周，因此任何一天都没有预期工时。请在「成员」中为自己的记录填写。",
-      "confirm_hand_in": "{month}提交后，您将无法自行更改该月的工时、缺勤和考勤。如需更正，请联系团队负责人。"
+      "confirm_hand_in": "{month}提交后，您将无法自行更改该月的工时、缺勤和考勤。如需更正，请联系团队负责人。",
+      "sent_back_title": "{month}已退回给你",
+      "reopened_title": "{month}已重新打开",
+      "sent_back_by": "{name}于{date}退回。",
+      "sent_back_hint": "请更正所述内容，然后重新提交该月。"
     },
     "team_time": {
       "title": "团队工时",
@@ -48,7 +52,8 @@
         "try_again": "请重试。",
         "agreed": "已批准",
         "closed": "已关闭",
-        "reopened": "已重新打开"
+        "reopened": "已重新打开",
+        "sent_back": "该月已退回"
       },
       "earlier": "更早",
       "later": "更晚",
@@ -117,7 +122,9 @@
       "needs_review": "有些日期需要查看，本月才能关闭",
       "blocked_by_review": "查看这些日期",
       "month_running": "本月尚未结束",
-      "waiting_for": "等待 {person} 提交该月"
+      "waiting_for": "等待 {person} 提交该月",
+      "send_back": "退回",
+      "agree_elsewhere": "需要由其他人批准"
     },
     "reopen": {
       "title": "重新打开{month}？",
@@ -229,7 +236,9 @@
       "pick_somebody_first": "请先从列表中选择一个人",
       "pick_date_first": "请填写入职日期",
       "nobody_matches_detail": "只有已在此拥有账号的人才能建立雇佣记录。账号在工作区设置的成员中创建。",
-      "everybody_added_detail": "所有拥有账号的人都已有雇佣记录。"
+      "everybody_added_detail": "所有拥有账号的人都已有雇佣记录。",
+      "can_approve_own": "可批准自己的月份",
+      "can_approve_own_hint": "自己批准自己的月份并不是第二双眼睛的把关，因此除非没有其他人能批准，否则保持关闭。需要由其他人开启，并且会留下记录。"
     },
     "arrangement": {
       "onsite_full_time": "现场办公，全职",
@@ -543,7 +552,10 @@
       "errors": {},
       "confirm_reopen_title": "要从已确定的月份中删除吗？",
       "confirm_reopen_body": "{person}已提交或已关闭的月份：{months}。删除这条缺勤会将这些月份退回，按删除后的情况重新计算，之后需要重新提交或关闭。",
-      "delete_and_reopen": "删除并重新打开"
+      "delete_and_reopen": "删除并重新打开",
+      "confirm_record_reopen_title": "要加入已处理的月份吗？",
+      "confirm_record_reopen_body": "{person}已提交或已关闭的月份：{months}。添加这条缺勤会将这些月份退回，按添加后的情况重新计算。{person}会收到通知，并需要重新提交。",
+      "record_and_reopen": "添加并退回"
     },
     "rates": {
       "title": "{person} 的工时价值",
@@ -734,7 +746,8 @@
         "closed": "关闭"
       },
       "last_manager": "这是唯一负责团队的人。取消后将没有人能访问任何月份，也没有人能恢复。请先指定另一个人。",
-      "leave_year_agreed": "此年假年度已确定为最终值，因此无法再编辑或删除。如需连同原因记录更改，请点击“调整”。"
+      "leave_year_agreed": "此年假年度已确定为最终值，因此无法再编辑或删除。如需连同原因记录更改，请点击“调整”。",
+      "own_approval": "任何人都不能自己赋予自己批准本人月份的权限。请让负责团队的其他人来操作。"
     },
     "detail": {
       "title": "工时明细",
@@ -776,6 +789,14 @@
       "under_a_minute": "不到一分钟",
       "auto_stopped": "· 系统已停止，需要更正",
       "auto_stopped_hint": "该计时器一直没有停止，系统按允许的最长时间将其停止。那是上限，不是实际工作的时间。请在提交本月之前，在工作项上更正。"
+    },
+    "send_back": {
+      "title": "要退回{person}的{month}吗？",
+      "body": "{person}会收到退回原因，并在自己的月份上看到。对方修正所述内容（例如补录漏掉的休假），然后重新提交该月。在此之前，该月不算已提交。",
+      "label": "需要更正的内容",
+      "placeholder": "5日是病假。请补录后再重新提交该月。",
+      "confirm": "退回",
+      "cancel": "保持不变"
     }
   }
 }

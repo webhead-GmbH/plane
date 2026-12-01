@@ -31,7 +31,11 @@
       "show_first_month": "Mostrar ese mes",
       "no_working_week": "Todavía no tiene una semana laboral definida, así que no se esperan horas ningún día. Pida a quien lleva el equipo que la complete.",
       "no_working_week_manager": "Todavía no tiene una semana laboral definida, así que no se esperan horas ningún día. Complétela en su registro, en Personas.",
-      "confirm_hand_in": "Una vez entregado {month}, ya no podrá cambiar por su cuenta sus horas, ausencias ni presencias. Hable con quien lleva el equipo si hay que corregir algo."
+      "confirm_hand_in": "Una vez entregado {month}, ya no podrá cambiar por su cuenta sus horas, ausencias ni presencias. Hable con quien lleva el equipo si hay que corregir algo.",
+      "sent_back_title": "Te han devuelto {month}",
+      "reopened_title": "Se ha reabierto {month}",
+      "sent_back_by": "Devuelto por {name} el {date}.",
+      "sent_back_hint": "Corrige lo que se indica y vuelve a entregar el mes."
     },
     "team_time": {
       "title": "Tiempo del equipo",
@@ -48,7 +52,8 @@
         "try_again": "Vuelva a intentarlo.",
         "agreed": "Aprobado",
         "closed": "Cerrado",
-        "reopened": "Reabierto"
+        "reopened": "Reabierto",
+        "sent_back": "El mes se ha devuelto"
       },
       "earlier": "Anterior",
       "later": "Siguiente",
@@ -117,7 +122,9 @@
       "needs_review": "Hay días que revisar antes de poder cerrar este mes",
       "blocked_by_review": "Revisar esos días",
       "month_running": "El mes aún no ha terminado",
-      "waiting_for": "Esperando a que {person} entregue el mes"
+      "waiting_for": "Esperando a que {person} entregue el mes",
+      "send_back": "Devolver",
+      "agree_elsewhere": "Otra persona debe aprobarlo"
     },
     "reopen": {
       "title": "¿Reabrir {month}?",
@@ -229,7 +236,9 @@
       "pick_somebody_first": "Elija primero a alguien de la lista",
       "pick_date_first": "Indique la fecha de incorporación",
       "nobody_matches_detail": "Solo las personas que ya tienen cuenta aquí pueden tener un registro laboral. Las cuentas se crean en la configuración del espacio, en Miembros.",
-      "everybody_added_detail": "Todas las personas con cuenta aquí ya tienen un registro laboral."
+      "everybody_added_detail": "Todas las personas con cuenta aquí ya tienen un registro laboral.",
+      "can_approve_own": "Puede aprobar su propio mes",
+      "can_approve_own_hint": "Aprobar el propio mes no es una segunda opinión, por eso esta opción está desactivada salvo que nadie más pudiera aprobarlo. Otra persona tiene que activarla y queda registrada."
     },
     "arrangement": {
       "onsite_full_time": "Presencial, jornada completa",
@@ -543,7 +552,10 @@
       "errors": {},
       "confirm_reopen_title": "¿Eliminarla de un mes ya cerrado?",
       "confirm_reopen_body": "Meses ya entregados o cerrados de {person}: {months}. Al eliminar esta ausencia, vuelven atrás para calcularse de nuevo sin ella, y después habrá que entregarlos o cerrarlos otra vez.",
-      "delete_and_reopen": "Eliminar y reabrir"
+      "delete_and_reopen": "Eliminar y reabrir",
+      "confirm_record_reopen_title": "¿Añadirla a un mes ya cerrado?",
+      "confirm_record_reopen_body": "Meses ya entregados o cerrados de {person}: {months}. Al añadir esta ausencia, vuelven atrás para calcularse de nuevo con ella. {person} recibe un aviso y tendrá que entregarlos otra vez.",
+      "record_and_reopen": "Añadir y devolver"
     },
     "rates": {
       "title": "Lo que vale el tiempo de {person}",
@@ -734,7 +746,8 @@
         "closed": "cerrado"
       },
       "last_manager": "Es la única persona que se ocupa del equipo. Quitárselo dejaría a nadie con acceso a ningún mes, y a nadie que pueda devolverlo. Nombre antes a otra persona.",
-      "leave_year_agreed": "Este año de vacaciones tiene la cifra fijada, así que ya no se puede editar ni eliminar. Pulse Ajustar para registrar un cambio con su motivo."
+      "leave_year_agreed": "Este año de vacaciones tiene la cifra fijada, así que ya no se puede editar ni eliminar. Pulse Ajustar para registrar un cambio con su motivo.",
+      "own_approval": "Nadie puede darse a sí mismo el derecho de aprobar su propio mes. Pídeselo a otra persona que se ocupe del equipo."
     },
     "detail": {
       "title": "Horas en detalle",
@@ -776,6 +789,14 @@
       "under_a_minute": "menos de un minuto",
       "auto_stopped": "· detenido por el sistema, hay que corregirlo",
       "auto_stopped_hint": "Este cronómetro se quedó en marcha, así que el sistema lo detuvo en el tiempo máximo que permite. Eso es un tope, no tiempo trabajado. Corríjalo en el elemento de trabajo antes de entregar el mes."
+    },
+    "send_back": {
+      "title": "¿Devolver {month} de {person}?",
+      "body": "{person} recibe el motivo y lo ve en su mes. Corrige lo que se describe, por ejemplo registrando un día libre que falta, y vuelve a entregar el mes. Hasta entonces no cuenta como entregado.",
+      "label": "Qué hay que corregir",
+      "placeholder": "El día 5 fue una baja por enfermedad. Hay que registrarla y entregar el mes de nuevo.",
+      "confirm": "Devolver",
+      "cancel": "Dejarlo como está"
     }
   }
 }

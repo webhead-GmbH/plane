@@ -31,7 +31,11 @@
       "show_first_month": "O ayı göster",
       "no_working_week": "Henüz sizin için bir çalışma haftası tanımlanmadı, bu yüzden hiçbir gün saat beklenmiyor. Ekipten sorumlu kişiden doldurmasını isteyin.",
       "no_working_week_manager": "Henüz sizin için bir çalışma haftası tanımlanmadı, bu yüzden hiçbir gün saat beklenmiyor. Kişiler bölümünde kendi kaydınızda doldurun.",
-      "confirm_hand_in": "{month} teslim edildikten sonra saatlerini, izinlerini ve mesai kayıtlarını kendiniz değiştiremezsiniz. Bir düzeltme gerekiyorsa ekipten sorumlu kişiye başvurun."
+      "confirm_hand_in": "{month} teslim edildikten sonra saatlerini, izinlerini ve mesai kayıtlarını kendiniz değiştiremezsiniz. Bir düzeltme gerekiyorsa ekipten sorumlu kişiye başvurun.",
+      "sent_back_title": "{month} size geri gönderildi",
+      "reopened_title": "{month} yeniden açıldı",
+      "sent_back_by": "{name} tarafından {date} tarihinde geri gönderildi.",
+      "sent_back_hint": "Anlatılanı düzeltin, ardından ayı yeniden teslim edin."
     },
     "team_time": {
       "title": "Ekip zamanı",
@@ -48,7 +52,8 @@
         "try_again": "Lütfen tekrar deneyin.",
         "agreed": "Onaylandı",
         "closed": "Kapatıldı",
-        "reopened": "Yeniden açıldı"
+        "reopened": "Yeniden açıldı",
+        "sent_back": "Ay geri gönderildi"
       },
       "earlier": "Önceki",
       "later": "Sonraki",
@@ -117,7 +122,9 @@
       "needs_review": "Bu ay kapatılmadan önce bazı günlerin gözden geçirilmesi gerekiyor",
       "blocked_by_review": "Bu günlere bak",
       "month_running": "Ay henüz bitmedi",
-      "waiting_for": "{person} adlı kişinin ayı teslim etmesi bekleniyor"
+      "waiting_for": "{person} adlı kişinin ayı teslim etmesi bekleniyor",
+      "send_back": "Geri gönder",
+      "agree_elsewhere": "Bunu başka biri onaylamalı"
     },
     "reopen": {
       "title": "{month} yeniden açılsın mı?",
@@ -229,7 +236,9 @@
       "pick_somebody_first": "Önce listeden birini seçin",
       "pick_date_first": "İşe başlama tarihini girin",
       "nobody_matches_detail": "Yalnızca burada hesabı olan kişilere çalışan kaydı açılabilir. Hesaplar çalışma alanı ayarlarında Üyeler altında oluşturulur.",
-      "everybody_added_detail": "Burada hesabı olan herkesin çalışan kaydı zaten var."
+      "everybody_added_detail": "Burada hesabı olan herkesin çalışan kaydı zaten var.",
+      "can_approve_own": "Kendi ayını onaylayabilir",
+      "can_approve_own_hint": "Kendi ayını onaylamak ikinci bir göz sayılmaz; bu yüzden başka kimse onaylayamayacaksa dışında kapalıdır. Başka birinin açması gerekir ve bu kaydedilir."
     },
     "arrangement": {
       "onsite_full_time": "İş yerinde, tam zamanlı",
@@ -543,7 +552,10 @@
       "errors": {},
       "confirm_reopen_title": "Kesinleşmiş bir aydan silinsin mi?",
       "confirm_reopen_body": "{person} için teslim edilmiş ya da kapatılmış aylar: {months}. Bu devamsızlığı silmek bu ayları geri gönderir; ayrıca onsuz yeniden hesaplanırlar ve ardından tekrar teslim edilmeleri ya da kapatılmaları gerekir.",
-      "delete_and_reopen": "Sil ve yeniden aç"
+      "delete_and_reopen": "Sil ve yeniden aç",
+      "confirm_record_reopen_title": "Kapatılmış bir aya eklensin mi?",
+      "confirm_record_reopen_body": "{person} için teslim edilmiş ya da kapatılmış aylar: {months}. Bu devamsızlığı eklemek bu ayları geri gönderir; devamsızlıkla birlikte yeniden hesaplanırlar. {person} bilgilendirilir ve ayları yeniden teslim etmesi gerekir.",
+      "record_and_reopen": "Ekle ve geri gönder"
     },
     "rates": {
       "title": "{person} adlı kişinin zamanının karşılığı",
@@ -734,7 +746,8 @@
         "closed": "kapatıldı"
       },
       "last_manager": "Ekibi yöneten tek kişi bu. Bunu almak, kimsenin hiçbir aya erişememesine ve kimsenin geri verememesine yol açar. Önce başka birini yönetici yapın.",
-      "leave_year_agreed": "Bu izin yılı kesinleştirildi, bu yüzden artık düzenlenemez veya silinemez. Gerekçesiyle bir değişiklik kaydetmek için Düzelt düğmesine basın."
+      "leave_year_agreed": "Bu izin yılı kesinleştirildi, bu yüzden artık düzenlenemez veya silinemez. Gerekçesiyle bir değişiklik kaydetmek için Düzelt düğmesine basın.",
+      "own_approval": "Hiç kimse kendine kendi ayını onaylama yetkisi veremez. Ekibe bakan başka birinden isteyin."
     },
     "detail": {
       "title": "Saatler ayrıntılı",
@@ -776,6 +789,14 @@
       "under_a_minute": "bir dakikadan az",
       "auto_stopped": "· sistem durdurdu, düzeltilmesi gerekiyor",
       "auto_stopped_hint": "Bu zamanlayıcı açık kaldı, bu yüzden sistem onu izin verdiği en uzun sürede durdurdu. Bu bir sınır, çalışılmış süre değil. Ay teslim edilmeden önce iş öğesinde düzeltin."
+    },
+    "send_back": {
+      "title": "{person} için {month} geri gönderilsin mi?",
+      "body": "{person} nedeni öğrenir ve kendi ayında görür. Anlatılanı düzeltir, örneğin eksik bir izin gününü kaydeder, sonra ayı yeniden teslim eder. O zamana kadar teslim edilmiş sayılmaz.",
+      "label": "Nelerin düzeltilmesi gerekiyor",
+      "placeholder": "Ayın 5’i hastalık günüydü. Kaydedin, ardından ayı yeniden teslim edin.",
+      "confirm": "Geri gönder",
+      "cancel": "Olduğu gibi bırak"
     }
   }
 }

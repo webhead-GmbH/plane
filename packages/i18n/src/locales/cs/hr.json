@@ -31,7 +31,11 @@
       "show_first_month": "Zobrazit tento měsíc",
       "no_working_week": "Zatím nemáte nastavený pracovní týden, takže se v žádný den neočekávají žádné hodiny. Požádejte toho, kdo vede tým, aby ho vyplnil.",
       "no_working_week_manager": "Zatím nemáte nastavený pracovní týden, takže se v žádný den neočekávají žádné hodiny. Vyplňte ho ve svém záznamu v sekci Lidé.",
-      "confirm_hand_in": "Jakmile měsíc {month} odevzdáte, nemůžete už sami měnit jeho hodiny, nepřítomnosti ani docházku. Pokud je třeba něco opravit, ozvěte se tomu, kdo vede tým."
+      "confirm_hand_in": "Jakmile měsíc {month} odevzdáte, nemůžete už sami měnit jeho hodiny, nepřítomnosti ani docházku. Pokud je třeba něco opravit, ozvěte se tomu, kdo vede tým.",
+      "sent_back_title": "Měsíc {month} vám byl vrácen",
+      "reopened_title": "Měsíc {month} byl znovu otevřen",
+      "sent_back_by": "Vráceno: {name}, {date}.",
+      "sent_back_hint": "Opravte, co je popsáno, a měsíc odevzdejte znovu."
     },
     "team_time": {
       "title": "Čas týmu",
@@ -48,7 +52,8 @@
         "try_again": "Zkuste to prosím znovu.",
         "agreed": "Schváleno",
         "closed": "Uzavřeno",
-        "reopened": "Znovu otevřeno"
+        "reopened": "Znovu otevřeno",
+        "sent_back": "Měsíc byl vrácen"
       },
       "earlier": "Dříve",
       "later": "Později",
@@ -117,7 +122,9 @@
       "needs_review": "Než půjde tento měsíc uzavřít, je třeba zkontrolovat některé dny",
       "blocked_by_review": "Zkontrolovat tyto dny",
       "month_running": "Měsíc ještě neskončil",
-      "waiting_for": "Čeká se, až {person} odevzdá měsíc"
+      "waiting_for": "Čeká se, až {person} odevzdá měsíc",
+      "send_back": "Vrátit",
+      "agree_elsewhere": "Musí to schválit někdo jiný"
     },
     "reopen": {
       "title": "Znovu otevřít měsíc {month}?",
@@ -229,7 +236,9 @@
       "pick_somebody_first": "Nejprve vyberte někoho ze seznamu",
       "pick_date_first": "Zadejte datum nástupu",
       "nobody_matches_detail": "Personální záznam lze založit jen lidem, kteří tu už mají účet. Účty se zakládají v nastavení prostoru v sekci Členové.",
-      "everybody_added_detail": "Všichni, kdo tu mají účet, už mají personální záznam."
+      "everybody_added_detail": "Všichni, kdo tu mají účet, už mají personální záznam.",
+      "can_approve_own": "Může schvalovat vlastní měsíc",
+      "can_approve_own_hint": "Schvalovat vlastní měsíc není druhý pár očí, proto je tato volba vypnutá, pokud by nikdo jiný nemohl schvalovat. Zapnout ji musí někdo jiný a zapisuje se to."
     },
     "rates": {
       "title": "Hodnota času – {person}",
@@ -691,7 +700,10 @@
       "errors": {},
       "confirm_reopen_title": "Smazat ji z již vyřízeného měsíce?",
       "confirm_reopen_body": "Měsíce, které už byly za osobu {person} odevzdány nebo uzavřeny: {months}. Smazáním této nepřítomnosti se vrátí, aby se přepočítaly bez ní, a poté je bude nutné znovu odevzdat nebo uzavřít.",
-      "delete_and_reopen": "Smazat a znovu otevřít"
+      "delete_and_reopen": "Smazat a znovu otevřít",
+      "confirm_record_reopen_title": "Přidat do již uzavřeného měsíce?",
+      "confirm_record_reopen_body": "Měsíce, které už byly za osobu {person} odevzdány nebo uzavřeny: {months}. Přidáním této nepřítomnosti se vrátí, aby se přepočítaly s ní. {person} dostane upozornění a bude je muset odevzdat znovu.",
+      "record_and_reopen": "Přidat a vrátit"
     },
     "statement": {
       "title": "Než vystavíte fakturu",
@@ -734,7 +746,8 @@
         "closed": "uzavřen"
       },
       "last_manager": "Toto je jediný člověk, který vede tým. Odebráním by se nikdo nedostal k žádnému měsíci a nikdo by to nemohl vrátit. Nejdřív určete někoho jiného.",
-      "leave_year_agreed": "Tento dovolenkový rok je potvrzen jako konečný, proto jej už nelze upravit ani smazat. Stiskněte Korigovat a zaznamenejte změnu i s důvodem."
+      "leave_year_agreed": "Tento dovolenkový rok je potvrzen jako konečný, proto jej už nelze upravit ani smazat. Stiskněte Korigovat a zaznamenejte změnu i s důvodem.",
+      "own_approval": "Nikdo si nemůže sám dát právo schvalovat vlastní měsíc. Požádejte někoho jiného, kdo vede tým."
     },
     "detail": {
       "title": "Hodiny podrobně",
@@ -776,6 +789,14 @@
       "under_a_minute": "méně než minuta",
       "auto_stopped": "· zastaveno systémem, je třeba opravit",
       "auto_stopped_hint": "Tento časovač zůstal běžet, systém ho proto zastavil na nejdelší povolené době. To je strop, ne odpracovaný čas. Opravte ho na pracovní položce, než se měsíc odevzdá."
+    },
+    "send_back": {
+      "title": "Vrátit měsíc {month} osoby {person}?",
+      "body": "{person} se dozví důvod a uvidí ho u svého měsíce. Opraví, co je popsáno, například zapíše chybějící volný den, a pak měsíc odevzdá znovu. Do té doby se nepočítá jako odevzdaný.",
+      "label": "Co je potřeba opravit",
+      "placeholder": "Pátého byl den nemoci. Zapište ho a pak měsíc odevzdejte znovu.",
+      "confirm": "Vrátit",
+      "cancel": "Nechat beze změny"
     }
   }
 }

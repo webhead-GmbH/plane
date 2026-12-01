@@ -73,6 +73,7 @@ export const HrTeamMonthRoot = observer(function HrTeamMonthRoot() {
   const [busyPeriodId, setBusyPeriodId] = useState<string | null>(null);
   const [reviewing, setReviewing] = useState<THrOverviewRow | null>(null);
   const [reopening, setReopening] = useState<THrOverviewRow | null>(null);
+  const [sendingBack, setSendingBack] = useState<THrOverviewRow | null>(null);
   const [closing, setClosing] = useState<THrOverviewRow | null>(null);
   const [personFilter, setPersonFilter] = useState("");
 
@@ -126,6 +127,16 @@ export const HrTeamMonthRoot = observer(function HrTeamMonthRoot() {
     // screen beside the refusal.
     if (await act(row, () => hrService.lock(row.id), t("hr.team_time.toasts.closed"))) {
       setClosing(null);
+    }
+  };
+
+  const handleSendBack = async (reason: string) => {
+    const row = sendingBack;
+    if (!row) return;
+    // Stays open when refused, for the same reason as the reopen dialog: the reason
+    // was typed by hand and is the whole point of sending a month back.
+    if (await act(row, () => hrService.sendBack(row.id, reason), t("hr.team_time.toasts.sent_back"))) {
+      setSendingBack(null);
     }
   };
 
@@ -190,7 +201,16 @@ export const HrTeamMonthRoot = observer(function HrTeamMonthRoot() {
             onApprove={(row) => void act(row, () => hrService.approve(row.id), t("hr.team_time.toasts.agreed"))}
             onLock={setClosing}
             onReopen={setReopening}
+            onSendBack={setSendingBack}
             onReview={setReviewing}
+          />
+
+          <SendBackDialog
+            row={sendingBack}
+            monthLabel={monthLabel}
+            busyPeriodId={busyPeriodId}
+            onClose={() => setSendingBack(null)}
+            onConfirm={(reason) => void handleSendBack(reason)}
           />
 
           <CloseMonthDialog
@@ -436,6 +456,39 @@ const ReopenMonthDialog = ({ row, monthLabel, busyPeriodId, onClose, onConfirm }
       placeholder={t("hr.reopen.placeholder")}
       confirmLabel={t("hr.reopen.confirm")}
       cancelLabel={t("hr.reopen.cancel")}
+      isBusy={busyPeriodId === row?.id}
+      onClose={onClose}
+      onConfirm={onConfirm}
+    />
+  );
+};
+
+type TSendBackProps = {
+  /** Whose month is being sent back, or null while nobody's is. */
+  row: THrOverviewRow | null;
+  monthLabel: string;
+  busyPeriodId: string | null;
+  onClose: () => void;
+  onConfirm: (reason: string) => void;
+};
+
+/**
+ * Giving a month that was handed in back to its person, which nobody may do without
+ * saying what is wrong: the reason is what they are told, and what tells them what
+ * to put right before they hand it in again.
+ */
+const SendBackDialog = ({ row, monthLabel, busyPeriodId, onClose, onConfirm }: TSendBackProps) => {
+  const { t } = useTranslation();
+  return (
+    <HrReasonModal
+      key={row?.id ?? "none"}
+      isOpen={row !== null}
+      title={t("hr.send_back.title", { month: monthLabel, person: row?.member_display_name ?? "" })}
+      body={t("hr.send_back.body", { person: row?.member_display_name ?? "" })}
+      label={t("hr.send_back.label")}
+      placeholder={t("hr.send_back.placeholder")}
+      confirmLabel={t("hr.send_back.confirm")}
+      cancelLabel={t("hr.send_back.cancel")}
       isBusy={busyPeriodId === row?.id}
       onClose={onClose}
       onConfirm={onConfirm}

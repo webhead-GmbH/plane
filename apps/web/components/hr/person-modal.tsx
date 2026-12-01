@@ -81,6 +81,7 @@ export const HrPersonModal = ({ isOpen, person, contract, schedule, isBusy, onCl
   const [hireDate, setHireDate] = useState(person?.hire_date ?? "");
   const [timezone, setTimezone] = useState(person?.timezone || "Europe/Vienna");
   const [isManager, setIsManager] = useState(person?.is_hr_manager ?? false);
+  const [canApproveOwn, setCanApproveOwn] = useState(person?.can_approve_own_month ?? false);
   const [crmStaffId, setCrmStaffId] = useState(person?.crm_staff_id ? String(person.crm_staff_id) : "");
   const [arrangement, setArrangement] = useState<EHrArrangement>(
     (contract?.arrangement as EHrArrangement) ?? EHrArrangement.ONSITE_FULL_TIME
@@ -133,6 +134,9 @@ export const HrPersonModal = ({ isOpen, person, contract, schedule, isBusy, onCl
         hire_date: hireDate,
         timezone,
         is_hr_manager: isManager,
+        // Only meaningful for somebody who looks after the team, so taking that away
+        // takes this with it.
+        can_approve_own_month: isManager && canApproveOwn,
         // Empty clears it, which puts them back on the email match. Anything
         // else has been checked above, so it is a number by the time it is sent.
         crm_staff_id: staffId === "" ? null : Number(staffId),
@@ -205,6 +209,18 @@ export const HrPersonModal = ({ isOpen, person, contract, schedule, isBusy, onCl
               <input type="checkbox" checked={isManager} onChange={(e) => setIsManager(e.target.checked)} />
               {t("hr.people.is_manager")}
             </label>
+            {/* Agreeing to your own month is not a second pair of eyes, so by default nobody
+                does. For a team of one it would leave the month with nobody to agree to it,
+                so it can be allowed — by somebody else, which the server enforces. */}
+            {isManager ? (
+              <div className="ml-6 flex flex-col gap-1">
+                <label className="flex items-center gap-2 text-13 text-secondary">
+                  <input type="checkbox" checked={canApproveOwn} onChange={(e) => setCanApproveOwn(e.target.checked)} />
+                  {t("hr.people.can_approve_own")}
+                </label>
+                <p className="text-13 text-tertiary">{t("hr.people.can_approve_own_hint")}</p>
+              </div>
+            ) : null}
           </section>
 
           <section className="flex flex-col gap-3">

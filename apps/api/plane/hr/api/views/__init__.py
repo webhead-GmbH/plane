@@ -38,6 +38,7 @@ from .period import (
     HrPeriodRecomputeEndpoint,
     HrWorklogDetailEndpoint,
     HrPeriodReopenEndpoint,
+    HrPeriodReturnEndpoint,
     HrPeriodSubmitEndpoint,
 )
 from .transfer import (
@@ -93,6 +94,7 @@ __all__ = [
     "HrPeriodRecomputeEndpoint",
     "HrWorklogDetailEndpoint",
     "HrPeriodReopenEndpoint",
+    "HrPeriodReturnEndpoint",
     "HrPeriodSubmitEndpoint",
     "HrRateCardEndpoint",
     "HrStatementEndpoint",

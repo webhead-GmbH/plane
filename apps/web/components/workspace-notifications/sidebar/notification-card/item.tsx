@@ -19,6 +19,7 @@ import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useWorkspace } from "@/hooks/store/use-workspace";
 // local imports
 import { NotificationContent } from "./content";
+import { HrNotificationItem } from "./hr-item";
 import { NotificationOption } from "./options";
 
 type TNotificationItem = {
@@ -66,7 +67,14 @@ function NotificationItemTimestamp(props: TNotificationItemTimestampProps) {
   );
 }
 
+/** A notification is about a work item, or about somebody's month: each has its own card. */
 export const NotificationItem = observer(function NotificationItem(props: TNotificationItem) {
+  const { asJson: notification } = useNotification(props.notificationId);
+  if (notification?.entity_name === "hr_period") return <HrNotificationItem {...props} />;
+  return <WorkItemNotificationItem {...props} />;
+});
+
+const WorkItemNotificationItem = observer(function WorkItemNotificationItem(props: TNotificationItem) {
   const { workspaceSlug, notificationId } = props;
   // hooks
   const { currentSelectedNotificationId, setCurrentSelectedNotificationId } = useWorkspaceNotifications();

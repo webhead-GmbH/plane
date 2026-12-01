@@ -31,7 +31,11 @@
       "show_first_month": "Afficher ce mois",
       "no_working_week": "Aucune semaine de travail n’est encore définie pour vous, donc aucune heure n’est attendue. Demandez à la personne qui gère l’équipe de la renseigner.",
       "no_working_week_manager": "Aucune semaine de travail n’est encore définie pour vous, donc aucune heure n’est attendue. Renseignez-la dans votre dossier, sous Personnes.",
-      "confirm_hand_in": "Une fois {month} soumis, vous ne pouvez plus modifier vous-même ses heures, ses absences ni ses présences. Adressez-vous à la personne qui gère l’équipe si une correction est nécessaire."
+      "confirm_hand_in": "Une fois {month} soumis, vous ne pouvez plus modifier vous-même ses heures, ses absences ni ses présences. Adressez-vous à la personne qui gère l’équipe si une correction est nécessaire.",
+      "sent_back_title": "{month} vous a été renvoyé",
+      "reopened_title": "{month} a été rouvert",
+      "sent_back_by": "Renvoyé par {name} le {date}.",
+      "sent_back_hint": "Corrigez ce qui est indiqué, puis remettez le mois à nouveau."
     },
     "team_time": {
       "title": "Temps de l’équipe",
@@ -48,7 +52,8 @@
         "try_again": "Veuillez réessayer.",
         "agreed": "Approuvé",
         "closed": "Clôturé",
-        "reopened": "Rouvert"
+        "reopened": "Rouvert",
+        "sent_back": "Le mois a été renvoyé"
       },
       "earlier": "Plus tôt",
       "later": "Plus tard",
@@ -117,7 +122,9 @@
       "needs_review": "Certains jours doivent être vérifiés avant que ce mois puisse être clôturé",
       "blocked_by_review": "Vérifier ces jours",
       "month_running": "Le mois n’est pas terminé",
-      "waiting_for": "En attente que {person} soumette le mois"
+      "waiting_for": "En attente que {person} soumette le mois",
+      "send_back": "Renvoyer",
+      "agree_elsewhere": "Quelqu’un d’autre doit l’approuver"
     },
     "reopen": {
       "title": "Rouvrir {month} ?",
@@ -229,7 +236,9 @@
       "pick_somebody_first": "Choisissez d’abord quelqu’un dans la liste",
       "pick_date_first": "Indiquez la date d’entrée",
       "nobody_matches_detail": "Seules les personnes ayant déjà un compte ici peuvent avoir un dossier RH. Les comptes se créent dans les paramètres de l’espace, sous Membres.",
-      "everybody_added_detail": "Toutes les personnes ayant un compte ici ont déjà un dossier RH."
+      "everybody_added_detail": "Toutes les personnes ayant un compte ici ont déjà un dossier RH.",
+      "can_approve_own": "Peut approuver son propre mois",
+      "can_approve_own_hint": "Approuver son propre mois n’est pas un second regard : cette option est désactivée, sauf si personne d’autre ne pourrait l’approuver. Quelqu’un d’autre doit l’activer, et cela est consigné."
     },
     "rates": {
       "title": "Ce que vaut le temps de {person}",
@@ -691,7 +700,10 @@
       "errors": {},
       "confirm_reopen_title": "La supprimer d’un mois déjà réglé ?",
       "confirm_reopen_body": "Mois déjà remis ou clôturés pour {person} : {months}. Supprimer cette absence les renvoie pour qu’ils soient recalculés sans elle ; ils devront ensuite être remis ou clôturés à nouveau.",
-      "delete_and_reopen": "Supprimer et rouvrir"
+      "delete_and_reopen": "Supprimer et rouvrir",
+      "confirm_record_reopen_title": "L’ajouter à un mois déjà réglé ?",
+      "confirm_record_reopen_body": "Mois déjà remis ou clôturés pour {person} : {months}. Ajouter cette absence les renvoie pour qu’ils soient recalculés avec elle. {person} en est informé(e) et devra les remettre à nouveau.",
+      "record_and_reopen": "Ajouter et renvoyer"
     },
     "statement": {
       "title": "Avant de facturer",
@@ -734,7 +746,8 @@
         "closed": "clôturé"
       },
       "last_manager": "C’est la seule personne qui s’occupe de l’équipe. Le lui retirer laisserait plus personne capable d’accéder à un mois, ni de le rendre. Désignez d’abord quelqu’un d’autre.",
-      "leave_year_agreed": "Cette année de congés est définitive, elle ne peut donc plus être modifiée ni supprimée. Appuyez sur Ajuster pour enregistrer une modification avec son motif."
+      "leave_year_agreed": "Cette année de congés est définitive, elle ne peut donc plus être modifiée ni supprimée. Appuyez sur Ajuster pour enregistrer une modification avec son motif.",
+      "own_approval": "Personne ne peut s’accorder le droit d’approuver son propre mois. Demandez à quelqu’un d’autre qui s’occupe de l’équipe."
     },
     "detail": {
       "title": "Heures en détail",
@@ -776,6 +789,14 @@
       "under_a_minute": "moins d’une minute",
       "auto_stopped": "· arrêté par le système, à corriger",
       "auto_stopped_hint": "Ce chronomètre est resté en cours, le système l’a donc arrêté à la durée maximale qu’il autorise. C’est un plafond, pas du temps travaillé. Corrigez-le sur l’élément de travail avant que le mois soit soumis."
+    },
+    "send_back": {
+      "title": "Renvoyer le mois {month} de {person} ?",
+      "body": "{person} est informé(e) du motif, qui s’affiche aussi sur son mois. La personne corrige ce qui est décrit, par exemple en saisissant un jour d’absence manquant, puis remet à nouveau le mois. D’ici là, il ne compte pas comme remis.",
+      "label": "Ce qu’il faut corriger",
+      "placeholder": "Le 5 était un jour de maladie. À saisir, puis remettre le mois à nouveau.",
+      "confirm": "Renvoyer",
+      "cancel": "Laisser tel quel"
     }
   }
 }

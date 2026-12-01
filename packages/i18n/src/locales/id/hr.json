@@ -31,7 +31,11 @@
       "show_first_month": "Tampilkan bulan itu",
       "no_working_week": "Minggu kerja Anda belum diatur, jadi tidak ada jam yang diharapkan pada hari mana pun. Minta penanggung jawab tim untuk mengisinya.",
       "no_working_week_manager": "Minggu kerja Anda belum diatur, jadi tidak ada jam yang diharapkan pada hari mana pun. Isi di catatan Anda pada bagian Orang.",
-      "confirm_hand_in": "Setelah {month} diserahkan, Anda tidak bisa lagi mengubah sendiri jam, ketidakhadiran, atau kehadiran bulan itu. Hubungi penanggung jawab tim jika ada yang perlu diperbaiki."
+      "confirm_hand_in": "Setelah {month} diserahkan, Anda tidak bisa lagi mengubah sendiri jam, ketidakhadiran, atau kehadiran bulan itu. Hubungi penanggung jawab tim jika ada yang perlu diperbaiki.",
+      "sent_back_title": "{month} dikembalikan kepada Anda",
+      "reopened_title": "{month} dibuka kembali",
+      "sent_back_by": "Dikembalikan oleh {name} pada {date}.",
+      "sent_back_hint": "Perbaiki yang dijelaskan, lalu serahkan bulan itu lagi."
     },
     "team_time": {
       "title": "Waktu tim",
@@ -48,7 +52,8 @@
         "try_again": "Silakan coba lagi.",
         "agreed": "Disetujui",
         "closed": "Ditutup",
-        "reopened": "Dibuka kembali"
+        "reopened": "Dibuka kembali",
+        "sent_back": "Bulan dikembalikan"
       },
       "earlier": "Sebelumnya",
       "later": "Berikutnya",
@@ -117,7 +122,9 @@
       "needs_review": "Ada hari yang perlu diperiksa sebelum bulan ini bisa ditutup",
       "blocked_by_review": "Periksa hari-hari itu",
       "month_running": "Bulan ini belum berakhir",
-      "waiting_for": "Menunggu {person} menyerahkan bulan ini"
+      "waiting_for": "Menunggu {person} menyerahkan bulan ini",
+      "send_back": "Kembalikan",
+      "agree_elsewhere": "Harus disetujui orang lain"
     },
     "reopen": {
       "title": "Buka kembali {month}?",
@@ -229,7 +236,9 @@
       "pick_somebody_first": "Pilih seseorang dari daftar dulu",
       "pick_date_first": "Isi tanggal mulai",
       "nobody_matches_detail": "Hanya orang yang sudah punya akun di sini yang bisa dibuatkan catatan kepegawaian. Akun dibuat di pengaturan ruang kerja, bagian Anggota.",
-      "everybody_added_detail": "Semua orang yang punya akun di sini sudah memiliki catatan kepegawaian."
+      "everybody_added_detail": "Semua orang yang punya akun di sini sudah memiliki catatan kepegawaian.",
+      "can_approve_own": "Boleh menyetujui bulannya sendiri",
+      "can_approve_own_hint": "Menyetujui bulan sendiri bukan pemeriksaan oleh orang kedua, jadi opsi ini mati kecuali tidak ada orang lain yang bisa menyetujui. Orang lain yang harus mengaktifkannya, dan itu dicatat."
     },
     "arrangement": {
       "onsite_full_time": "Di kantor, penuh waktu",
@@ -543,7 +552,10 @@
       "errors": {},
       "confirm_reopen_title": "Hapus dari bulan yang sudah diselesaikan?",
       "confirm_reopen_body": "Bulan yang sudah diserahkan atau ditutup untuk {person}: {months}. Menghapus ketidakhadiran ini mengembalikannya agar dihitung ulang tanpanya, lalu bulan tersebut harus diserahkan atau ditutup sekali lagi.",
-      "delete_and_reopen": "Hapus dan buka kembali"
+      "delete_and_reopen": "Hapus dan buka kembali",
+      "confirm_record_reopen_title": "Tambahkan ke bulan yang sudah ditutup?",
+      "confirm_record_reopen_body": "Bulan yang sudah diserahkan atau ditutup untuk {person}: {months}. Menambahkan ketidakhadiran ini mengembalikannya agar dihitung ulang bersamanya. {person} diberi tahu dan harus menyerahkannya lagi.",
+      "record_and_reopen": "Tambahkan dan kembalikan"
     },
     "rates": {
       "title": "Nilai waktu kerja {person}",
@@ -734,7 +746,8 @@
         "closed": "ditutup"
       },
       "last_manager": "Ini satu-satunya orang yang menangani tim. Mencabutnya membuat tidak ada yang bisa mengakses bulan mana pun, dan tidak ada yang bisa mengembalikannya. Jadikan orang lain pengelola dulu.",
-      "leave_year_agreed": "Tahun cuti ini sudah ditetapkan final, jadi tidak dapat diubah atau dihapus lagi. Tekan Sesuaikan untuk mencatat perubahan beserta alasannya."
+      "leave_year_agreed": "Tahun cuti ini sudah ditetapkan final, jadi tidak dapat diubah atau dihapus lagi. Tekan Sesuaikan untuk mencatat perubahan beserta alasannya.",
+      "own_approval": "Tidak ada yang bisa memberi dirinya sendiri hak untuk menyetujui bulannya sendiri. Minta orang lain yang menangani tim."
     },
     "detail": {
       "title": "Rincian jam",
@@ -776,6 +789,14 @@
       "under_a_minute": "kurang dari semenit",
       "auto_stopped": "· dihentikan sistem, perlu diperbaiki",
       "auto_stopped_hint": "Pengatur waktu ini dibiarkan berjalan, sehingga sistem menghentikannya pada durasi terpanjang yang diizinkan. Itu batas, bukan waktu yang benar-benar dikerjakan. Perbaiki di item pekerjaannya sebelum bulan ini diserahkan."
+    },
+    "send_back": {
+      "title": "Kembalikan {month} milik {person}?",
+      "body": "{person} diberi tahu alasannya dan melihatnya pada bulannya. Ia memperbaiki hal yang dijelaskan, misalnya dengan mencatat hari libur yang belum tercatat, lalu menyerahkan bulan itu lagi. Sampai saat itu, bulan tersebut tidak dihitung sebagai sudah diserahkan.",
+      "label": "Apa yang perlu diperbaiki",
+      "placeholder": "Tanggal 5 adalah hari sakit. Catat, lalu serahkan bulan itu lagi.",
+      "confirm": "Kembalikan",
+      "cancel": "Biarkan seperti ini"
     }
   }
 }

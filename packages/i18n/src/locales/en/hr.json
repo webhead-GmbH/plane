@@ -31,7 +31,11 @@
       "show_first_month": "Show that month",
       "no_working_week": "No working week has been set for you yet, so no hours are expected on any day. Ask whoever looks after the team to fill it in.",
       "no_working_week_manager": "No working week has been set for you yet, so no hours are expected on any day. Fill it in on your record under People.",
-      "confirm_hand_in": "Once {month} is handed in, you cannot change its hours, time off or attendance yourself. Ask whoever looks after the team if something needs correcting."
+      "confirm_hand_in": "Once {month} is handed in, you cannot change its hours, time off or attendance yourself. Ask whoever looks after the team if something needs correcting.",
+      "sent_back_title": "{month} was sent back to you",
+      "reopened_title": "{month} was reopened",
+      "sent_back_by": "Sent back by {name} on {date}.",
+      "sent_back_hint": "Put right what it says, then hand the month in again."
     },
     "team_time": {
       "title": "Team time",
@@ -48,7 +52,8 @@
         "try_again": "Please try again.",
         "agreed": "Agreed",
         "closed": "Closed",
-        "reopened": "Reopened"
+        "reopened": "Reopened",
+        "sent_back": "The month was sent back"
       },
       "earlier": "Earlier",
       "later": "Later",
@@ -117,7 +122,9 @@
       "needs_review": "Some days need looking at before this month can be closed",
       "blocked_by_review": "Look at those days",
       "month_running": "The month is not over yet",
-      "waiting_for": "Waiting for {person} to hand the month in"
+      "waiting_for": "Waiting for {person} to hand the month in",
+      "send_back": "Send back",
+      "agree_elsewhere": "Somebody else agrees to this"
     },
     "reopen": {
       "title": "Reopen {month}?",
@@ -229,7 +236,9 @@
       "pick_somebody_first": "Pick somebody from the list first",
       "pick_date_first": "Say when they started",
       "nobody_matches_detail": "Only people who already have an account here can be given an employment record. Accounts are created in Workspace settings, under Members.",
-      "everybody_added_detail": "Everyone with an account here already has an employment record."
+      "everybody_added_detail": "Everyone with an account here already has an employment record.",
+      "can_approve_own": "May agree to their own month",
+      "can_approve_own_hint": "Agreeing to your own month is not a second pair of eyes, so this is off unless nobody else could agree to it. Somebody else has to turn it on, and it is recorded."
     },
     "arrangement": {
       "onsite_full_time": "On site, full time",
@@ -543,7 +552,10 @@
       "errors": {},
       "confirm_reopen_title": "Delete it from a settled month?",
       "confirm_reopen_body": "Months already handed in or closed for {person}: {months}. Deleting this absence sends them back so they are counted again without it, and they then have to be handed in or closed once more.",
-      "delete_and_reopen": "Delete and reopen"
+      "delete_and_reopen": "Delete and reopen",
+      "confirm_record_reopen_title": "Add it to a settled month?",
+      "confirm_record_reopen_body": "Months already handed in or closed for {person}: {months}. Adding this absence sends them back so they are counted again with it. {person} is told, and has to hand them in again.",
+      "record_and_reopen": "Add and send back"
     },
     "rates": {
       "title": "What {person}'s time is worth",
@@ -734,7 +746,8 @@
         "closed": "closed"
       },
       "last_manager": "This is the only person who looks after the team. Taking it away would leave nobody able to reach anyone's month, and nobody able to give it back. Make somebody else a manager first.",
-      "leave_year_agreed": "This leave year is held as final, so it can no longer be edited or deleted. Press Adjust to record a change with its reason."
+      "leave_year_agreed": "This leave year is held as final, so it can no longer be edited or deleted. Press Adjust to record a change with its reason.",
+      "own_approval": "Nobody can give themselves the right to agree to their own month. Ask somebody else who looks after the team."
     },
     "detail": {
       "title": "Hours in detail",
@@ -776,6 +789,14 @@
       "under_a_minute": "under a minute",
       "auto_stopped": "· stopped by the system, needs correcting",
       "auto_stopped_hint": "This timer was left running, so the system stopped it at the longest time it allows. That is a limit, not time that was worked. Correct it on the work item before the month is handed in."
+    },
+    "send_back": {
+      "title": "Send {person}'s {month} back?",
+      "body": "{person} is told why and sees the reason on their month. They put right what you describe, for example by recording a missing day off, and then hand the month in again. Until then it does not count as handed in.",
+      "label": "What needs correcting",
+      "placeholder": "The 5th was a sick day. Record it, then hand the month in again.",
+      "confirm": "Send back",
+      "cancel": "Keep as it is"
     }
   }
 }

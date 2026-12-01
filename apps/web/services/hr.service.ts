@@ -90,6 +90,13 @@ export type THrPeriod = {
   submitted_at: string | null;
   approved_at: string | null;
   locked_at: string | null;
+  /** Set while a month that was closed is open again, with the reason it was reopened. */
+  reopened_at?: string | null;
+  reopen_reason?: string;
+  /** Set while a month that was handed in is back with its person, and why. */
+  returned_at?: string | null;
+  returned_by_name?: string;
+  return_reason?: string;
   days?: THrPeriodDay[];
   has_running_timer?: boolean;
   to_date?: THrPeriodToDate;
@@ -128,6 +135,8 @@ export type THrEmploymentProfile = {
   hire_date: string | null;
   exit_date: string | null;
   is_hr_manager: boolean;
+  /** May agree to their own month. Only meaningful for somebody who looks after the team. */
+  can_approve_own_month: boolean;
   is_active: boolean;
   /** The CRM staff account this person's hours are pushed to, where one is set. */
   crm_staff_id: number | null;
@@ -305,6 +314,8 @@ export type THrOverviewRow = THrPeriod & {
   member_display_name: string;
   needs_review: boolean;
   has_running_timer: boolean;
+  /** Whether the reader may agree to this month: not their own, unless they have been allowed to. */
+  can_agree: boolean;
 };
 
 export type THrOverview = {
@@ -704,6 +715,15 @@ export class HrService extends APIService {
 
   async lock(periodId: string): Promise<THrPeriod> {
     return this.post(`${this.base}/periods/${periodId}/lock/`)
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw withStatus(error);
+      });
+  }
+
+  /** Send a month that was handed in (or agreed) back to its person. The reason is shown to them. */
+  async sendBack(periodId: string, reason: string): Promise<THrPeriod> {
+    return this.post(`${this.base}/periods/${periodId}/return/`, { reason })
       .then((response) => response?.data)
       .catch((error) => {
         throw withStatus(error);
@@ -1140,8 +1160,13 @@ export class HrService extends APIService {
       });
   }
 
-  async createAbsence(payload: Record<string, unknown>) {
-    return this.post(`${this.base}/absences/`, payload)
+  /**
+   * `reopen` sends the months the absence falls in back first, when they have been handed
+   * in or closed. Only honoured for whoever looks after the team, and only once they have
+   * been told which months those are.
+   */
+  async createAbsence(payload: Record<string, unknown>, reopen = false) {
+    return this.post(`${this.base}/absences/${reopen ? "?reopen=1" : ""}`, payload)
       .then((response) => response?.data)
       .catch((error) => {
         throw withStatus(error);

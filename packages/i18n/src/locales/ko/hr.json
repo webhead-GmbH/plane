@@ -31,7 +31,11 @@
       "show_first_month": "그 달 보기",
       "no_working_week": "아직 근무 주가 설정되지 않아 어떤 날에도 근무시간이 예상되지 않습니다. 팀 담당자에게 설정을 요청하세요.",
       "no_working_week_manager": "아직 근무 주가 설정되지 않아 어떤 날에도 근무시간이 예상되지 않습니다. 구성원에서 본인 기록에 입력하세요.",
-      "confirm_hand_in": "{month}을(를) 제출하고 나면 그달의 근무시간·부재·근태를 직접 바꿀 수 없습니다. 수정이 필요하면 팀 담당자에게 문의하세요."
+      "confirm_hand_in": "{month}을(를) 제출하고 나면 그달의 근무시간·부재·근태를 직접 바꿀 수 없습니다. 수정이 필요하면 팀 담당자에게 문의하세요.",
+      "sent_back_title": "{month}이(가) 되돌려졌습니다",
+      "reopened_title": "{month}이(가) 다시 열렸습니다",
+      "sent_back_by": "{name}님이 {date}에 되돌렸습니다.",
+      "sent_back_hint": "안내된 내용을 고친 뒤 해당 월을 다시 제출해 주세요."
     },
     "team_time": {
       "title": "팀 근무 시간",
@@ -48,7 +52,8 @@
         "try_again": "다시 시도해 주세요.",
         "agreed": "승인되었습니다",
         "closed": "마감되었습니다",
-        "reopened": "다시 열렸습니다"
+        "reopened": "다시 열렸습니다",
+        "sent_back": "해당 월을 되돌렸습니다"
       },
       "earlier": "이전 달",
       "later": "다음 달",
@@ -117,7 +122,9 @@
       "needs_review": "이달을 마감하려면 확인이 필요한 날이 있습니다",
       "blocked_by_review": "해당 날짜 확인",
       "month_running": "이번 달은 아직 끝나지 않았습니다",
-      "waiting_for": "{person}님의 월 제출 대기 중"
+      "waiting_for": "{person}님의 월 제출 대기 중",
+      "send_back": "되돌리기",
+      "agree_elsewhere": "다른 사람이 승인해야 합니다"
     },
     "reopen": {
       "title": "{month}을(를) 다시 여시겠습니까?",
@@ -229,7 +236,9 @@
       "pick_somebody_first": "먼저 목록에서 선택하세요",
       "pick_date_first": "입사일을 입력하세요",
       "nobody_matches_detail": "이곳에 계정이 있는 사람만 고용 기록을 만들 수 있습니다. 계정은 워크스페이스 설정의 멤버에서 생성합니다.",
-      "everybody_added_detail": "계정이 있는 모든 사람에게 이미 고용 기록이 있습니다."
+      "everybody_added_detail": "계정이 있는 모든 사람에게 이미 고용 기록이 있습니다.",
+      "can_approve_own": "본인의 월을 승인할 수 있음",
+      "can_approve_own_hint": "본인의 월을 스스로 승인하는 것은 제3자의 확인이 아니므로, 다른 사람이 승인할 수 없는 경우가 아니면 꺼 둡니다. 다른 사람이 켜야 하며 기록이 남습니다."
     },
     "arrangement": {
       "onsite_full_time": "사무실 근무, 풀타임",
@@ -543,7 +552,10 @@
       "errors": {},
       "confirm_reopen_title": "이미 확정된 월에서 삭제할까요?",
       "confirm_reopen_body": "{person}님의 이미 제출되었거나 마감된 월: {months}. 이 부재를 삭제하면 해당 월이 되돌려져 부재 없이 다시 계산되며, 이후 다시 제출하거나 마감해야 합니다.",
-      "delete_and_reopen": "삭제하고 다시 열기"
+      "delete_and_reopen": "삭제하고 다시 열기",
+      "confirm_record_reopen_title": "이미 처리된 월에 추가할까요?",
+      "confirm_record_reopen_body": "{person}님의 이미 제출되었거나 마감된 월: {months}. 이 부재를 추가하면 해당 월이 되돌려져 부재를 포함해 다시 계산됩니다. {person}님에게 알림이 가며, 다시 제출해야 합니다.",
+      "record_and_reopen": "추가하고 되돌리기"
     },
     "rates": {
       "title": "{person}님의 시간 단가",
@@ -734,7 +746,8 @@
         "closed": "마감됨"
       },
       "last_manager": "팀을 담당하는 사람은 이 사람뿐입니다. 해제하면 아무도 어떤 월에도 접근할 수 없고, 되돌릴 사람도 없습니다. 먼저 다른 사람을 담당자로 지정하세요.",
-      "leave_year_agreed": "이 연차 연도는 확정되어 더 이상 편집하거나 삭제할 수 없습니다. 사유와 함께 변경 사항을 기록하려면 조정을 누르세요."
+      "leave_year_agreed": "이 연차 연도는 확정되어 더 이상 편집하거나 삭제할 수 없습니다. 사유와 함께 변경 사항을 기록하려면 조정을 누르세요.",
+      "own_approval": "스스로에게 본인의 월을 승인할 권한을 줄 수 없습니다. 팀을 담당하는 다른 사람에게 요청하세요."
     },
     "detail": {
       "title": "시간 상세",
@@ -776,6 +789,14 @@
       "under_a_minute": "1분 미만",
       "auto_stopped": "· 시스템이 중지, 수정 필요",
       "auto_stopped_hint": "이 타이머는 계속 켜져 있어서 시스템이 허용하는 최대 시간에서 중지되었습니다. 그것은 상한이지 실제로 일한 시간이 아닙니다. 월을 제출하기 전에 작업 항목에서 수정하세요."
+    },
+    "send_back": {
+      "title": "{person}님의 {month}을(를) 되돌릴까요?",
+      "body": "{person}님에게 사유가 알림으로 전달되고 해당 월에도 표시됩니다. 설명된 내용(예: 빠진 휴무 기록)을 고친 뒤 다시 제출하면 됩니다. 그때까지는 제출된 것으로 보지 않습니다.",
+      "label": "고쳐야 할 내용",
+      "placeholder": "5일은 병가였습니다. 기록한 뒤 해당 월을 다시 제출해 주세요.",
+      "confirm": "되돌리기",
+      "cancel": "그대로 두기"
     }
   }
 }
