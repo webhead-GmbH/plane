@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { observer } from "mobx-react";
 import { Link } from "react-router";
 import useSWR from "swr";
@@ -35,6 +35,10 @@ export const ProjectCreationLogRoot = observer(function ProjectCreationLogRoot({
 }) {
   const { t, currentLocale } = useTranslation();
   const [limit, setLimit] = useState(PAGE);
+  const when = useMemo(
+    () => new Intl.DateTimeFormat(currentLocale, { dateStyle: "medium", timeStyle: "short" }),
+    [currentLocale]
+  );
 
   const { data, error, isLoading } = useSWR(
     `PROJECT_CREATION_LOG_${workspaceSlug}_${limit}`,
@@ -59,8 +63,6 @@ export const ProjectCreationLogRoot = observer(function ProjectCreationLogRoot({
     return (
       <p className="py-6 text-body-sm-regular text-tertiary">{t("workspace_settings.settings.project_log.empty")}</p>
     );
-
-  const when = new Intl.DateTimeFormat(currentLocale, { dateStyle: "medium", timeStyle: "short" });
 
   return (
     <div className="flex flex-col gap-4">
