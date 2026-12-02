@@ -21,7 +21,6 @@ import { Tooltip } from "@makeplane/propel/components/tooltip";
 import { EFileAssetType } from "@plane/types";
 import type { IProject, IWorkspace } from "@plane/types";
 import { Select } from "@plane/blocks/select";
-import { renderFormattedDate } from "@plane/utils";
 import { CoverImage } from "@/components/common/cover-image";
 import { ImagePickerPopover } from "@/components/core/image-picker-popover";
 import { TimezoneSelect } from "@/components/global";
@@ -37,6 +36,7 @@ import { ProjectService } from "@/services/project";
 import { useProjectIdentifierChange } from "./identifier-change";
 import { identifierTakenMessage } from "./identifier-taken";
 import type { TReservedIdentifier } from "./identifier-taken";
+import { ProjectCreatedNote } from "./created-note";
 import { ProjectNetworkIcon } from "./project-network-icon";
 
 export interface IProjectDetailsForm {
@@ -471,9 +471,7 @@ export function ProjectDetailsForm(props: IProjectDetailsForm) {
               loading={isLoading}
               disabled={!isAdmin}
             />
-            <span className="text-body-xs-regular text-placeholder italic">
-              {t("common.created_on")} {renderFormattedDate(project?.created_at)}
-            </span>
+            <ProjectCreatedNote project={project} />
           </>
         </div>
       </div>

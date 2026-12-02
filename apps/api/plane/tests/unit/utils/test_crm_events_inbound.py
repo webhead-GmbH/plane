@@ -31,6 +31,7 @@ from plane.db.models import (
     IssueComment,
     IssueWorkLog,
     Project,
+    ProjectCreationLog,
     ProjectMember,
     State,
 )
@@ -135,6 +136,15 @@ class TestProjectSaved:
         assert project.created_by == setup["owner"]
         # Private, not open for every workspace member to join
         assert project.network == ProjectNetwork.SECRET.value
+
+    def test_a_project_the_crm_makes_says_so_in_the_log_and_on_the_project(self, setup):
+        result = apply_project_saved(setup["integration"], crm_project())
+
+        project = Project.objects.get(id=result["project"]["id"])
+        assert (project.external_source, project.external_id) == ("crm", str(CRM_PROJECT_ID))
+        row = ProjectCreationLog.objects.get(project=project)
+        # Made as the person Plane acts as for the CRM, who did not make it: the source says who did.
+        assert row.source == "crm" and row.created_by == setup["owner"]
 
     def test_a_rename_in_the_crm_renames_the_same_project(self, setup):
         first = apply_project_saved(setup["integration"], crm_project())

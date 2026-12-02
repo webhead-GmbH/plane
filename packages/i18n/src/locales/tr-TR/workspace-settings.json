@@ -667,6 +667,24 @@
         "heading": "Komut Dosyaları",
         "new_script": "Yeni Komut Dosyası",
         "description": "İş akışlarınızı özel komut dosyaları ve otomasyon kurallarıyla otomatikleştirin."
+      },
+      "project_log": {
+        "title": "Proje günlüğü",
+        "heading": "Proje günlüğü",
+        "description": "Hangi projeyi kimin ne zaman oluşturduğu.",
+        "column_project": "Proje",
+        "column_created_by": "Oluşturan",
+        "column_when": "Ne zaman",
+        "column_how": "Nasıl",
+        "source": {
+          "web": "Web uygulaması",
+          "api": "API",
+          "crm": "CRM",
+          "system": "Sistem",
+          "unknown": "Günlükten önce"
+        },
+        "deleted": "Silindi",
+        "empty": "Henüz hiçbir proje oluşturulmadı."
       }
     },
     "empty_state": {

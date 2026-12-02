@@ -10,11 +10,18 @@ from plane.app.views import (
     CrmIntegrationSyncEndpoint,
     CrmEventsWebhookEndpoint,
     CrmTimerWebhookEndpoint,
+    ProjectCreationLogEndpoint,
     ProjectIdentifierChangeImpactEndpoint,
 )
 
 
 urlpatterns = [
+    # Who made which project, newest first (workspace administrators)
+    path(
+        "workspaces/<str:slug>/project-creation-log/",
+        ProjectCreationLogEndpoint.as_view(),
+        name="project-creation-log",
+    ),
     path(
         "workspaces/<str:slug>/crm-integration/",
         CrmIntegrationEndpoint.as_view(),

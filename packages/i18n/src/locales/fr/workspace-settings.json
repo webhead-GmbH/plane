@@ -667,6 +667,24 @@
         "heading": "Scripts",
         "new_script": "Nouveau script",
         "description": "Automatisez vos flux de travail avec des scripts personnalisés et des règles d’automatisation."
+      },
+      "project_log": {
+        "title": "Journal des projets",
+        "heading": "Journal des projets",
+        "description": "Qui a créé quel projet, et quand.",
+        "column_project": "Projet",
+        "column_created_by": "Créé par",
+        "column_when": "Quand",
+        "column_how": "Comment",
+        "source": {
+          "web": "Application web",
+          "api": "API",
+          "crm": "CRM",
+          "system": "Système",
+          "unknown": "Avant le journal"
+        },
+        "deleted": "Supprimé",
+        "empty": "Aucun projet n’a encore été créé."
       }
     },
     "empty_state": {

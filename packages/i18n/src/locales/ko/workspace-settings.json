@@ -667,6 +667,24 @@
         "heading": "스크립트",
         "new_script": "새 스크립트",
         "description": "커스텀 스크립트와 자동화 규칙으로 워크플로우를 자동화하세요."
+      },
+      "project_log": {
+        "title": "프로젝트 기록",
+        "heading": "프로젝트 기록",
+        "description": "누가 어떤 프로젝트를 언제 만들었는지 보여 줍니다.",
+        "column_project": "프로젝트",
+        "column_created_by": "만든 사람",
+        "column_when": "일시",
+        "column_how": "방법",
+        "source": {
+          "web": "웹 앱",
+          "api": "API",
+          "crm": "CRM",
+          "system": "시스템",
+          "unknown": "기록 시작 전"
+        },
+        "deleted": "삭제됨",
+        "empty": "아직 만들어진 프로젝트가 없습니다."
       }
     },
     "empty_state": {

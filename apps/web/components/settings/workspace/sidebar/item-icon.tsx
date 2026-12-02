@@ -5,7 +5,7 @@
  */
 
 import type { LucideIcon } from "lucide-react";
-import { HardDrive, LayoutList, RefreshCw, SlidersHorizontal } from "lucide-react";
+import { HardDrive, LayoutList, RefreshCw, ScrollText, SlidersHorizontal } from "lucide-react";
 import type { IconGlyph } from "@makeplane/propel/components/icon";
 import {
   BillingsOutline,
@@ -28,5 +28,6 @@ export const WORKSPACE_SETTINGS_ICONS: Record<TWorkspaceSettingsTabs, IconGlyph 
   "custom-fields-projects": SlidersHorizontal,
   "custom-fields-work-items": LayoutList,
   "crm-sync": RefreshCw,
+  "project-log": ScrollText,
   "google-drive": HardDrive,
 };

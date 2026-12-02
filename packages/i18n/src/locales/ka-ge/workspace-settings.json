@@ -667,6 +667,24 @@
         "heading": "Scripts",
         "new_script": "New Script",
         "description": "Automate your workflows with custom scripts and automation rules."
+      },
+      "project_log": {
+        "title": "პროექტების ჟურნალი",
+        "heading": "პროექტების ჟურნალი",
+        "description": "ვინ რომელი პროექტი შექმნა და როდის.",
+        "column_project": "პროექტი",
+        "column_created_by": "შემქმნელი",
+        "column_when": "როდის",
+        "column_how": "როგორ",
+        "source": {
+          "web": "ვებ-აპლიკაცია",
+          "api": "API",
+          "crm": "CRM",
+          "system": "სისტემა",
+          "unknown": "ჟურნალამდე"
+        },
+        "deleted": "წაშლილი",
+        "empty": "პროექტი ჯერ არ შექმნილა."
       }
     },
     "empty_state": {

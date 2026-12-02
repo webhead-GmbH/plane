@@ -73,6 +73,7 @@ from .custom_field import (
     CustomFieldEntityType,
 )
 from .crm_integration import CrmIntegration, CrmTaskLink, CrmTimerLink
+from .project_creation_log import ProjectCreationLog
 from .workspace import (
     Workspace,
     WorkspaceBaseModel,

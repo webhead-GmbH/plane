@@ -667,6 +667,24 @@
         "heading": "Script-uri",
         "new_script": "Script nou",
         "description": "Automatizează fluxurile tale de lucru cu scripturi personalizate și reguli de automatizare."
+      },
+      "project_log": {
+        "title": "Jurnalul proiectelor",
+        "heading": "Jurnalul proiectelor",
+        "description": "Cine a creat ce proiect și când.",
+        "column_project": "Proiect",
+        "column_created_by": "Creat de",
+        "column_when": "Când",
+        "column_how": "Cum",
+        "source": {
+          "web": "Aplicația web",
+          "api": "API",
+          "crm": "CRM",
+          "system": "Sistemul",
+          "unknown": "Înainte de jurnal"
+        },
+        "deleted": "Șters",
+        "empty": "Încă nu a fost creat niciun proiect."
       }
     },
     "empty_state": {

@@ -667,6 +667,24 @@
         "heading": "スクリプト",
         "new_script": "新しいスクリプト",
         "description": "カスタムスクリプトと自動化ルールでワークフローを自動化します。"
+      },
+      "project_log": {
+        "title": "プロジェクトの記録",
+        "heading": "プロジェクトの記録",
+        "description": "誰がいつどのプロジェクトを作成したか。",
+        "column_project": "プロジェクト",
+        "column_created_by": "作成者",
+        "column_when": "日時",
+        "column_how": "方法",
+        "source": {
+          "web": "Webアプリ",
+          "api": "API",
+          "crm": "CRM",
+          "system": "システム",
+          "unknown": "記録開始前"
+        },
+        "deleted": "削除済み",
+        "empty": "まだプロジェクトは作成されていません。"
       }
     },
     "empty_state": {

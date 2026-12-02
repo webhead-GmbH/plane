@@ -667,6 +667,24 @@
         "heading": "Scripts",
         "new_script": "New Script",
         "description": "Automate your workflows with custom scripts and automation rules."
+      },
+      "project_log": {
+        "title": "Project log",
+        "heading": "Project log",
+        "description": "Who created which project, and when.",
+        "column_project": "Project",
+        "column_created_by": "Created by",
+        "column_when": "When",
+        "column_how": "How",
+        "source": {
+          "web": "Web app",
+          "api": "API",
+          "crm": "CRM",
+          "system": "System",
+          "unknown": "Before the log"
+        },
+        "deleted": "Deleted",
+        "empty": "No project has been created yet."
       }
     },
     "empty_state": {
