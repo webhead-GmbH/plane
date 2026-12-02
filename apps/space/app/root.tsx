@@ -24,7 +24,7 @@ import interVariableWoff2 from "@fontsource-variable/inter/files/inter-latin-wgh
 import "@fontsource/material-symbols-rounded";
 import "@fontsource/ibm-plex-mono";
 
-import { SPACE_SITE_DESCRIPTION, SPACE_SITE_KEYWORDS, SPACE_SITE_TITLE, SPACE_SITE_URL } from "@plane/constants";
+import { SPACE_SITE_DESCRIPTION, SPACE_SITE_KEYWORDS, SPACE_SITE_TITLE } from "@plane/constants";
 
 const APP_TITLE = SPACE_SITE_TITLE;
 const APP_DESCRIPTION = SPACE_SITE_DESCRIPTION;
@@ -76,7 +76,6 @@ export const meta: Route.MetaFunction = () => [
   { name: "description", content: APP_DESCRIPTION },
   { property: "og:title", content: APP_TITLE },
   { property: "og:description", content: APP_DESCRIPTION },
-  { property: "og:url", content: SPACE_SITE_URL },
   { name: "keywords", content: SPACE_SITE_KEYWORDS },
 ];
 

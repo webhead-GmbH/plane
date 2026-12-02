@@ -10,7 +10,7 @@ import { Links, Meta, Outlet, Scripts } from "react-router";
 import type { LinksFunction } from "react-router";
 import { ThemeProvider, useTheme } from "next-themes";
 // plane imports
-import { BRAND_NAME, BRAND_WEBSITE_URL, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME } from "@plane/constants";
+import { BRAND_NAME, SITE_DESCRIPTION, SITE_KEYWORDS, SITE_NAME } from "@plane/constants";
 // types
 // assets
 import favicon16 from "@/app/assets/favicon/favicon-16x16.png?url";
@@ -88,7 +88,6 @@ export const meta: Route.MetaFunction = () => [
   { name: "description", content: SITE_DESCRIPTION },
   { property: "og:title", content: APP_TITLE },
   { property: "og:description", content: SITE_DESCRIPTION },
-  { property: "og:url", content: BRAND_WEBSITE_URL },
   { property: "og:image", content: ogImage },
   { property: "og:image:width", content: "1200" },
   { property: "og:image:height", content: "630" },
