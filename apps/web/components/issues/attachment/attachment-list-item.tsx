@@ -15,7 +15,7 @@ import { EIssueServiceType } from "@plane/types";
 import { Icon } from "@makeplane/propel/components/icon";
 import { IconButton } from "@makeplane/propel/components/icon-button";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@makeplane/propel/components/menu";
-import { convertBytesToSize, getFileExtension, getFileName, getFileURL, renderFormattedDate } from "@plane/utils";
+import { convertBytesToSize, getFileExtension, getFileURL, renderFormattedDate } from "@plane/utils";
 // components
 //
 import { ButtonAvatars } from "@/components/dropdowns/member/avatar";
@@ -44,8 +44,8 @@ export const IssueAttachmentsListItem = observer(function IssueAttachmentsListIt
   } = useIssueDetail(issueServiceType);
   // derived values
   const attachment = attachmentId ? getAttachmentById(attachmentId) : undefined;
-  const fileName = getFileName(attachment?.attributes.name ?? "");
-  const fileExtension = getFileExtension(attachment?.attributes.name ?? "");
+  const fileName = attachment?.attributes.name ?? "";
+  const fileExtension = getFileExtension(fileName);
   const fileIcon = getFileIcon(fileExtension, 18);
   const fileURL = getFileURL(attachment?.asset_url ?? "");
   // hooks
@@ -68,8 +68,8 @@ export const IssueAttachmentsListItem = observer(function IssueAttachmentsListIt
         }}
       >
         <span className="flex items-center gap-3">{fileIcon}</span>
-        <Tooltip label={`${fileName}.${fileExtension}`} layout="stacked" disabled={isMobile}>
-          <span className="truncate font-medium text-secondary">{`${fileName}.${fileExtension}`}</span>
+        <Tooltip label={fileName} layout="stacked" disabled={isMobile}>
+          <span className="truncate font-medium text-secondary">{fileName}</span>
         </Tooltip>
         <span className="flex size-1.5 shrink-0 rounded-full bg-layer-1" />
         <span className="shrink-0 text-placeholder">{convertBytesToSize(attachment.attributes.size)}</span>

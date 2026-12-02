@@ -23,7 +23,7 @@ export const ListLoaderItemRow = forwardRef(function ListLoaderItemRow(
   return (
     <Row
       ref={ref}
-      className={cn("flex h-11 items-center justify-between py-3", {
+      className={cn("flex h-11 items-center justify-between overflow-hidden py-3", {
         "bg-surface-1": renderForPlaceHolder,
         "border-t border-subtle": !renderForPlaceHolder,
       })}
@@ -91,11 +91,18 @@ function ListSection({ itemCount }: { itemCount: number }) {
   );
 }
 
+// The placeholder sections are fixed, so each has its own key instead of a position.
+const LOADER_SECTIONS = [
+  { key: "first", itemCount: 6 },
+  { key: "second", itemCount: 5 },
+  { key: "third", itemCount: 2 },
+];
+
 export function ListLayoutLoader() {
   return (
     <div className="flex flex-shrink-0 flex-col">
-      {[6, 5, 2].map((itemCount, index) => (
-        <ListSection key={index} itemCount={itemCount} />
+      {LOADER_SECTIONS.map(({ key, itemCount }) => (
+        <ListSection key={key} itemCount={itemCount} />
       ))}
     </div>
   );
