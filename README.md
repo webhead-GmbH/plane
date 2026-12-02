@@ -1,167 +1,83 @@
-<br /><br />
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="apps/web/public/brand/webhead-logo-on-dark.png" />
+    <img src="apps/web/public/brand/webhead-logo-on-light.png" alt="webhead" width="320" />
+  </picture>
+</p>
+<p align="center"><b>Work, time and leave in one place: webhead's fork of Plane</b></p>
 
 <p align="center">
-<a href="https://plane.so">
-  <img src="https://media.docs.plane.so/logo/plane_github_readme.png" alt="Plane Logo" width="400">
-</a>
-</p>
-<p align="center"><b>Modern project management for all teams</b></p>
-
-<p align="center">
-    <a href="https://plane.so/"><b>Website</b></a> •
-    <a href="https://forum.plane.so"><b>Forum</b></a> •
-    <a href="https://x.com/planepowers"><b>X</b></a> •
-    <a href="https://docs.plane.so/"><b>Documentation</b></a>
+    <a href="https://webhead.at/"><b>webhead.at</b></a> •
+    <a href="./docs/hr/en/README.md"><b>Time handbook</b></a> •
+    <a href="./docs/agent-api/README.md"><b>Agent API</b></a> •
+    <a href="./docs/google-drive.md"><b>Google Drive</b></a> •
+    <a href="./docs/branding/README.md"><b>Branding</b></a>
 </p>
 
-<p>
-    <a href="https://app.plane.so/#gh-light-mode-only" target="_blank">
-      <img
-        src="https://media.docs.plane.so/GitHub-readme/github-top.webp"
-        alt="Plane Screens"
-        width="100%"
-      />
-    </a>
-</p>
+## What this is
 
-Meet [Plane](https://plane.so/), an open-source project management tool to track issues, run ~sprints~ cycles, and manage product roadmaps without the chaos of managing the tool itself. 🧘‍♀️
+This repository is [webhead](https://webhead.at/)'s fork of [Plane](https://github.com/makeplane/plane), the open-source project management tool. Plane's own features (work items, cycles, modules, views, pages, analytics) are all here, and Plane's `preview` branch is merged in regularly, each time as a pull request of its own.
 
-> Plane is evolving every day. Your suggestions, ideas, and reported bugs help us immensely. Do not hesitate to join in the conversation on [Forum](https://forum.plane.so) or raise a GitHub issue. We read everything and respond to most.
+On top of that, the fork adds what webhead needs to run its work, hours and leave in the same system, and it carries webhead's identity instead of Plane's. It is not the upstream project, and Plane's maintainers do not support it: problems with this fork belong in this repository.
 
-## 🚀 Installation
+## What the fork adds
 
-Getting started with Plane is simple. Choose the setup that works best for you:
+- **Time on work items.** Start a timer on a work item or add hours by hand. A person has one running timer at a time, and the hours add up per work item, per project and per person.
+- **Working time and leave.** _My time_ is each person's month: one row for every day, what they were meant to work, what they worked, and the difference. Around it are absences and leave (with leave years and adjustments), public holidays, a month that is handed in, agreed and closed, a team view for the people who look after a team, and each person's working week and employment arrangement. The handbook is in [English](./docs/hr/en/README.md), [Deutsch](./docs/hr/de/README.md) and [فارسی](./docs/hr/fa/README.md).
+- **Custom fields on projects.** A workspace defines the fields once, and every project holds its own values.
+- **Perfex CRM integration.** Hours and timers go from Plane to the CRM, timers started there come back, and the CRM's projects and their ticket tasks appear in Plane. It is set up in the workspace settings and needs the companion module for Perfex CRM, which lives in its own repository.
+- **Google Drive for files.** Connect the company's Drive once and every project gets a folder; the files put on its work items go there instead of the Plane server. See [docs/google-drive.md](./docs/google-drive.md).
+- **Agent API.** An application you run, such as a chat bot, acts on behalf of one person who has agreed to it: it can read their days, hours, timer, leave, projects and work items and, with further scopes they approve, create and change work items and start or stop their timer. Plane can also tell the application when something happens. See [docs/agent-api](./docs/agent-api/README.md).
+- **A log of who made each project.** Workspace administrators find it under _Workspace settings → Project log_, and a project shows who made it and when (_CRM_ when the CRM did).
+- **webhead's identity.** Logo, colour, icons, emails and links, with [what is where](./docs/branding/README.md) written down. The interface comes in 22 languages.
 
-- **Plane Cloud**
-  Sign up for a free account on [Plane Cloud](https://app.plane.so)—it's the fastest way to get up and running without worrying about infrastructure.
+## Run it
 
-- **Self-host Plane**
-  Prefer full control over your data and infrastructure? Install and run Plane on your own servers. Follow our detailed [deployment guides](https://developers.plane.so/self-hosting/overview) to get started.
+### Locally, for development
 
-| Installation methods | Docs link                                                                                                                                                                               |
-| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Docker               | [![Docker](https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white)](https://developers.plane.so/self-hosting/methods/docker-compose)         |
-| Kubernetes           | [![Kubernetes](https://img.shields.io/badge/kubernetes-%23326ce5.svg?style=for-the-badge&logo=kubernetes&logoColor=white)](https://developers.plane.so/self-hosting/methods/kubernetes) |
-| All-in-one Docker    | [deployments/aio/community](./deployments/aio/community/README.md) · [docs](https://developers.plane.so/self-hosting/methods/docker-aio)                                                |
+You need:
 
-`Instance admins` can configure instance settings with [God mode](https://developers.plane.so/self-hosting/govern/instance-admin).
+- Docker Engine, running. `docker-compose-local.yml` starts the API, its workers and the services behind them (Postgres, Valkey, RabbitMQ and S3-compatible storage).
+- Node.js 22.22.0 or newer (pinned in `.node-version`) and pnpm, activated through Corepack: `corepack enable pnpm`.
+- Python 3.12 and [uv](https://docs.astral.sh/uv/), only if you run the API outside Docker.
+- About 12 GB of RAM; with 8 GB the Docker build and the dependency install tend to fail.
 
-## 🌟 Features
+Then:
 
-- **Work Items**
-  Efficiently create and manage tasks with a robust rich text editor that supports file uploads. Enhance organization and tracking by adding sub-properties and referencing related issues.
+```bash
+./setup.sh                                   # creates the .env files, generates the secrets, runs pnpm install
+docker compose -f docker-compose-local.yml up
+pnpm dev                                     # in a second terminal
+```
 
-- **Cycles**
-  Maintain your team’s momentum with Cycles. Track progress effortlessly using burn-down charts and other insightful tools.
+The web app is at <http://localhost:3000>, the admin (God mode) at <http://localhost:3001/god-mode/>, the published boards at <http://localhost:3002>, the live (collaboration) server at <http://localhost:3100> and the API at <http://localhost:8000>. Register as instance admin in God mode first, then sign in to the web app with the same account. [CONTRIBUTING.md](./CONTRIBUTING.md) explains the setup in more detail, and [AGENTS.md](./AGENTS.md) lists the commands, the code style and how the tests run.
 
-- **Modules**
-  Simplify complex projects by dividing them into smaller, manageable modules.
+### On a server
 
-- **Views**
-  Customize your workflow by creating filters to display only the most relevant issues. Save and share these views with ease.
+`docker-compose.yml` in the repository root **builds every service from this source** (web, admin, published boards, live, API, background workers and the proxy) and starts Postgres, Valkey, RabbitMQ and MinIO beside them. Create the `.env` files from the examples (`.env.example` and `apps/*/.env.example`; `./setup.sh` does that and also generates the secret key and the storage credentials), set your address and secrets, then:
 
-- **Pages**
-  Capture and organize ideas using Plane Pages, complete with AI capabilities and a rich text editor. Format text, insert images, add hyperlinks, or convert your notes into actionable items.
+```bash
+docker compose up -d --build
+```
 
-- **Analytics**
-  Access real-time insights across all your Plane data. Visualize trends, remove blockers, and keep your projects moving forward.
+The `migrator` service applies the database migrations whenever it starts, so after an update rebuild and start the stack again. Instance administrators configure the instance in [God mode](https://developers.plane.so/self-hosting/govern/instance-admin).
 
-## 🛠️ Local development
+> **Do not use the `deployments/` folder for this fork.** Its installers (the CLI, all-in-one, Swarm and Kubernetes ones) come from Plane and pull Plane's own published images, which do not contain anything this fork adds.
 
-See [CONTRIBUTING](./CONTRIBUTING.md)
+## Contributing
 
-## ⚙️ Built with
+Issues and pull requests for this fork belong in this repository. Branch off `preview` and open the pull request against `preview`; before pushing, run `pnpm check`, and for backend changes also `uv run ruff check .` in `apps/api` and the backend tests (see [AGENTS.md](./AGENTS.md)). New source files need the copyright header from [COPYRIGHT.txt](./COPYRIGHT.txt). [CONTRIBUTING.md](./CONTRIBUTING.md) is Plane's guide: where it sends you to Plane's issue tracker, forum or documentation, that is about Plane itself, not about this fork.
+
+## Security
+
+Please report a vulnerability in this fork privately to [hello@webhead.at](mailto:hello@webhead.at) and do not open a public issue or pull request for it. [SECURITY.md](./SECURITY.md) is Plane's policy and its addresses are Plane's: use them for problems in Plane itself.
+
+## Licence
+
+The software is licensed under the [GNU Affero General Public License v3.0](./LICENSE.txt), with no additional terms. It is Plane, copyright Plane Software, Inc. and contributors, and the notices in the files stay as they are. People who use a modified version over a network are entitled to its source (section 13 of the licence): this repository is that source, and the signed-in app links to it from its help menu. The licence grants no rights to Plane's name or logo, which is why the instance runs under webhead's own.
+
+## Built with
 
 [![React Router](https://img.shields.io/badge/-React%20Router-CA4245?logo=react-router&style=for-the-badge&logoColor=white)](https://reactrouter.com/)
 [![Django](https://img.shields.io/badge/Django-092E20?style=for-the-badge&logo=django&logoColor=green)](https://www.djangoproject.com/)
 [![Node JS](https://img.shields.io/badge/node.js-339933?style=for-the-badge&logo=Node.js&logoColor=white)](https://nodejs.org/en)
-
-## 📸 Screenshots
-
-  <p>
-    <a href="https://plane.so" target="_blank">
-      <img
-        src="https://media.docs.plane.so/GitHub-readme/github-work-items.webp"
-        alt="Plane Views"
-        width="100%"
-      />
-    </a>
-  </p>
-  <p>
-    <a href="https://plane.so" target="_blank">
-      <img
-        src="https://media.docs.plane.so/GitHub-readme/github-cycles.webp"
-        width="100%"
-      />
-    </a>
-  </p>
-  <p>
-    <a href="https://plane.so" target="_blank">
-      <img
-        src="https://media.docs.plane.so/GitHub-readme/github-modules.webp"
-        alt="Plane Cycles and Modules"
-        width="100%"
-      />
-    </a>
-  </p>
-  <p>
-    <a href="https://plane.so" target="_blank">
-      <img
-        src="https://media.docs.plane.so/GitHub-readme/github-views.webp"
-        alt="Plane Analytics"
-        width="100%"
-      />
-    </a>
-  </p>
-   <p>
-    <a href="https://plane.so" target="_blank">
-      <img
-        src="https://media.docs.plane.so/GitHub-readme/github-analytics.webp"
-        alt="Plane Pages"
-        width="100%"
-      />
-    </a>
-  </p>
-</p>
-
-## 📝 Documentation
-
-Explore Plane's [product documentation](https://docs.plane.so/) and [developer documentation](https://developers.plane.so/) to learn about features, setup, and usage.
-
-## ❤️ Community
-
-Join the Plane community on our [Forum](https://forum.plane.so), and use [GitHub issues](https://github.com/makeplane/plane/issues) for bug reports and feature requests. We follow a [Code of conduct](./CODE_OF_CONDUCT.md) in all our community channels.
-
-Feel free to ask questions, report bugs, participate in discussions, share ideas, request features, or showcase your projects. We’d love to hear from you!
-
-## 🛡️ Security
-
-If you discover a security vulnerability in Plane, please report it responsibly instead of opening a public issue. We take all legitimate reports seriously and will investigate them promptly. See [Security policy](./SECURITY.md) for more info.
-
-To disclose any security issues, please [report them privately on GitHub](https://github.com/makeplane/plane/security/advisories/new) or email us at security@plane.so.
-
-## 🤝 Contributing
-
-There are many ways you can contribute to Plane:
-
-- Report [bugs](https://github.com/makeplane/plane/issues/new?template=--bug-report.yaml) or submit [feature requests](https://github.com/makeplane/plane/issues/new?template=--feature-request.yaml).
-- Review the [documentation](https://docs.plane.so/) and tell us on the [Forum](https://forum.plane.so) or in a GitHub issue where it is wrong or incomplete.
-- Add or update [translations](./CONTRIBUTING.md#contributing-to-language-support).
-- Talk or write about Plane or any other ecosystem integration and [let us know](https://forum.plane.so)!
-- Show your support by upvoting [popular feature requests](https://github.com/makeplane/plane/issues).
-
-Please read [CONTRIBUTING.md](./CONTRIBUTING.md) for details on the process for submitting pull requests to us.
-
-### Repo activity
-
-![Plane Repo Activity](https://repobeats.axiom.co/api/embed/2523c6ed2f77c082b7908c33e2ab208981d76c39.svg "Repobeats analytics image")
-
-### We couldn't have done this without you.
-
-<a href="https://github.com/makeplane/plane/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=makeplane/plane" />
-</a>
-
-## License
-
-This project is licensed under the [GNU Affero General Public License v3.0](./LICENSE.txt).
