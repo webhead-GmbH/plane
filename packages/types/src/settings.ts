@@ -25,6 +25,7 @@ export type TWorkspaceSettingsTabs =
   | "custom-fields-projects"
   | "custom-fields-work-items"
   | "crm-sync"
+  | "project-log"
   | "google-drive";
 export type TWorkspaceSettingsItem = {
   key: TWorkspaceSettingsTabs;

@@ -667,6 +667,24 @@
         "heading": "Skrip",
         "new_script": "Skrip Baru",
         "description": "Otomatisasi alur kerja Anda dengan skrip kustom dan aturan otomatisasi."
+      },
+      "project_log": {
+        "title": "Log proyek",
+        "heading": "Log proyek",
+        "description": "Siapa yang membuat proyek apa, dan kapan.",
+        "column_project": "Proyek",
+        "column_created_by": "Dibuat oleh",
+        "column_when": "Kapan",
+        "column_how": "Bagaimana",
+        "source": {
+          "web": "Aplikasi web",
+          "api": "API",
+          "crm": "CRM",
+          "system": "Sistem",
+          "unknown": "Sebelum log ini"
+        },
+        "deleted": "Dihapus",
+        "empty": "Belum ada proyek yang dibuat."
       }
     },
     "empty_state": {

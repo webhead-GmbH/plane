@@ -327,6 +327,10 @@ export const coreRoutes: RouteConfigEntry[] = [
             "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/crm-sync/page.tsx"
           ),
           route(
+            ":workspaceSlug/settings/project-log",
+            "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/project-log/page.tsx"
+          ),
+          route(
             ":workspaceSlug/settings/google-drive",
             "./(all)/[workspaceSlug]/(settings)/settings/(workspace)/google-drive/page.tsx"
           ),

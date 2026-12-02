@@ -89,6 +89,13 @@ export const WORKSPACE_SETTINGS: Record<TWorkspaceSettingsTabs, TWorkspaceSettin
     access: [EUserWorkspaceRoles.ADMIN],
     highlight: (pathname: string, baseUrl: string) => pathname === `${baseUrl}/settings/crm-sync/`,
   },
+  "project-log": {
+    key: "project-log",
+    i18n_label: "workspace_settings.settings.project_log.title",
+    href: `/settings/project-log`,
+    access: [EUserWorkspaceRoles.ADMIN],
+    highlight: (pathname: string, baseUrl: string) => pathname === `${baseUrl}/settings/project-log/`,
+  },
   "google-drive": {
     key: "google-drive",
     i18n_label: "workspace_settings.settings.google_drive.title",
@@ -112,6 +119,7 @@ export const GROUPED_WORKSPACE_SETTINGS: Record<WORKSPACE_SETTINGS_CATEGORY, TWo
     WORKSPACE_SETTINGS["members"],
     WORKSPACE_SETTINGS["billing-and-plans"],
     WORKSPACE_SETTINGS["export"],
+    WORKSPACE_SETTINGS["project-log"],
   ],
   [WORKSPACE_SETTINGS_CATEGORY.FEATURES]: [],
   [WORKSPACE_SETTINGS_CATEGORY.CUSTOM_FIELDS]: [

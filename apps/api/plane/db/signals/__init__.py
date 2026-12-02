@@ -3,3 +3,4 @@
 # See the LICENSE file for details.
 
 from . import crm_sync  # noqa: F401
+from . import project_log  # noqa: F401

@@ -667,6 +667,24 @@
         "heading": "Skrypty",
         "new_script": "Nowy skrypt",
         "description": "Automatyzuj swoje przepływy pracy za pomocą niestandardowych skryptów i reguł automatyzacji."
+      },
+      "project_log": {
+        "title": "Dziennik projektów",
+        "heading": "Dziennik projektów",
+        "description": "Kto utworzył który projekt i kiedy.",
+        "column_project": "Projekt",
+        "column_created_by": "Utworzył",
+        "column_when": "Kiedy",
+        "column_how": "Jak",
+        "source": {
+          "web": "Aplikacja webowa",
+          "api": "API",
+          "crm": "CRM",
+          "system": "System",
+          "unknown": "Przed dziennikiem"
+        },
+        "deleted": "Usunięty",
+        "empty": "Nie utworzono jeszcze żadnego projektu."
       }
     },
     "empty_state": {

@@ -667,6 +667,24 @@
         "heading": "Script",
         "new_script": "Script mới",
         "description": "Tự động hóa quy trình làm việc của bạn với các script và quy tắc tự động hóa tùy chỉnh."
+      },
+      "project_log": {
+        "title": "Nhật ký dự án",
+        "heading": "Nhật ký dự án",
+        "description": "Ai đã tạo dự án nào, và khi nào.",
+        "column_project": "Dự án",
+        "column_created_by": "Người tạo",
+        "column_when": "Khi nào",
+        "column_how": "Cách",
+        "source": {
+          "web": "Ứng dụng web",
+          "api": "API",
+          "crm": "CRM",
+          "system": "Hệ thống",
+          "unknown": "Trước nhật ký"
+        },
+        "deleted": "Đã xóa",
+        "empty": "Chưa có dự án nào được tạo."
       }
     },
     "empty_state": {

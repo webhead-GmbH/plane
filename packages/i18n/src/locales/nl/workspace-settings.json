@@ -667,6 +667,24 @@
         "heading": "Scripts",
         "new_script": "Nieuw script",
         "description": "Automatiseer je workflows met aangepaste scripts en automatiseringsregels."
+      },
+      "project_log": {
+        "title": "Projectlogboek",
+        "heading": "Projectlogboek",
+        "description": "Wie welk project heeft gemaakt, en wanneer.",
+        "column_project": "Project",
+        "column_created_by": "Gemaakt door",
+        "column_when": "Wanneer",
+        "column_how": "Hoe",
+        "source": {
+          "web": "Web-app",
+          "api": "API",
+          "crm": "CRM",
+          "system": "Systeem",
+          "unknown": "Voor het logboek"
+        },
+        "deleted": "Verwijderd",
+        "empty": "Er is nog geen project gemaakt."
       }
     },
     "empty_state": {

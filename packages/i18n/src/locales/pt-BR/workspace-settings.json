@@ -667,6 +667,24 @@
         "heading": "Scripts",
         "new_script": "Novo Script",
         "description": "Automatize seus fluxos de trabalho com scripts personalizados e regras de automação."
+      },
+      "project_log": {
+        "title": "Registro de projetos",
+        "heading": "Registro de projetos",
+        "description": "Quem criou qual projeto e quando.",
+        "column_project": "Projeto",
+        "column_created_by": "Criado por",
+        "column_when": "Quando",
+        "column_how": "Como",
+        "source": {
+          "web": "Aplicativo web",
+          "api": "API",
+          "crm": "CRM",
+          "system": "Sistema",
+          "unknown": "Antes do registro"
+        },
+        "deleted": "Excluído",
+        "empty": "Nenhum projeto foi criado ainda."
       }
     },
     "empty_state": {

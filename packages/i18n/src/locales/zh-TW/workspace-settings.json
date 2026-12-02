@@ -667,6 +667,24 @@
         "heading": "指令碼",
         "new_script": "新指令碼",
         "description": "使用自訂指令碼和自動化規則，自動化您的工作流程。"
+      },
+      "project_log": {
+        "title": "專案日誌",
+        "heading": "專案日誌",
+        "description": "誰在何時建立了哪個專案。",
+        "column_project": "專案",
+        "column_created_by": "建立者",
+        "column_when": "時間",
+        "column_how": "方式",
+        "source": {
+          "web": "網頁應用程式",
+          "api": "API",
+          "crm": "CRM",
+          "system": "系統",
+          "unknown": "日誌開始前"
+        },
+        "deleted": "已刪除",
+        "empty": "尚未建立任何專案。"
       }
     },
     "empty_state": {

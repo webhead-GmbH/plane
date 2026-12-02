@@ -59,6 +59,7 @@ from plane.db.models import (
 from plane.db.models.project import ProjectNetwork
 from plane.db.models.state import DEFAULT_STATES
 from plane.utils.content_validator import validate_html_content
+from plane.utils.project_origin import creating_project_from
 from plane.utils.crm_timer_inbound import (
     TIMER_STARTED,
     TIMER_STOPPED,
@@ -364,14 +365,18 @@ def _create_project(integration, crm_project_id, name, description, actor):
     else:
         identifier = _new_identifier(workspace_id, name, crm_project_id)
 
-    project = Project.objects.create(
-        workspace_id=workspace_id,
-        name=_free_project_name(workspace_id, name, crm_project_id),
-        identifier=identifier,
-        description=description,
-        # Private: only the people the CRM project names are added, nobody joins by themselves
-        network=ProjectNetwork.SECRET.value,
-    )
+    # Made as the person Plane acts as for the CRM, who did not make it: the log and the project say it was the CRM.
+    with creating_project_from("crm"):
+        project = Project.objects.create(
+            workspace_id=workspace_id,
+            name=_free_project_name(workspace_id, name, crm_project_id),
+            identifier=identifier,
+            description=description,
+            # Private: only the people the CRM project names are added, nobody joins by themselves
+            network=ProjectNetwork.SECRET.value,
+            external_source="crm",
+            external_id=str(crm_project_id),
+        )
     ProjectIdentifier.objects.create(name=project.identifier, project=project, workspace_id=workspace_id)
     ProjectMember.objects.create(project=project, member=actor, workspace_id=workspace_id, role=ROLE.ADMIN.value)
     State.objects.bulk_create(

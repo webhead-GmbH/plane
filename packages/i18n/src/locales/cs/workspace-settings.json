@@ -667,6 +667,24 @@
         "heading": "Skripty",
         "new_script": "Nový skript",
         "description": "Automatizujte své pracovní postupy pomocí vlastních skriptů a pravidel automatizace."
+      },
+      "project_log": {
+        "title": "Protokol projektů",
+        "heading": "Protokol projektů",
+        "description": "Kdo vytvořil který projekt a kdy.",
+        "column_project": "Projekt",
+        "column_created_by": "Vytvořil",
+        "column_when": "Kdy",
+        "column_how": "Jak",
+        "source": {
+          "web": "Webová aplikace",
+          "api": "API",
+          "crm": "CRM",
+          "system": "Systém",
+          "unknown": "Před vedením protokolu"
+        },
+        "deleted": "Smazán",
+        "empty": "Zatím nebyl vytvořen žádný projekt."
       }
     },
     "empty_state": {

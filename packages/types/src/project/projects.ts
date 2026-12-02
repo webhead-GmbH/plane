@@ -39,6 +39,8 @@ export interface IPartialProject {
   // actor
   created_by?: string;
   updated_by?: string;
+  // Where the project came from when something outside the app made it: "crm", for one the CRM made
+  external_source?: string | null;
   intake_count?: number;
 }
 

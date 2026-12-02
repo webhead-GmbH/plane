@@ -667,6 +667,24 @@
         "heading": "脚本",
         "new_script": "新建脚本",
         "description": "使用自定义脚本和自动化规则自动化您的工作流程。"
+      },
+      "project_log": {
+        "title": "项目日志",
+        "heading": "项目日志",
+        "description": "谁在何时创建了哪个项目。",
+        "column_project": "项目",
+        "column_created_by": "创建者",
+        "column_when": "时间",
+        "column_how": "方式",
+        "source": {
+          "web": "网页应用",
+          "api": "API",
+          "crm": "CRM",
+          "system": "系统",
+          "unknown": "日志开始前"
+        },
+        "deleted": "已删除",
+        "empty": "尚未创建任何项目。"
       }
     },
     "empty_state": {

@@ -254,6 +254,7 @@ from .crm_integration.base import (
     CrmIntegrationSyncEndpoint,
 )
 from .crm_integration.identifier_change import ProjectIdentifierChangeImpactEndpoint
+from .project.creation_log import ProjectCreationLogEndpoint
 from .crm_integration.webhook import CrmEventsWebhookEndpoint, CrmTimerWebhookEndpoint
 
 from .error_404 import custom_404_view

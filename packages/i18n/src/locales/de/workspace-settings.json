@@ -667,6 +667,24 @@
         "heading": "Skripte",
         "new_script": "Neues Skript",
         "description": "Automatisieren Sie Ihre Workflows mit benutzerdefinierten Skripten und Automatisierungsregeln."
+      },
+      "project_log": {
+        "title": "Projektprotokoll",
+        "heading": "Projektprotokoll",
+        "description": "Wer welches Projekt wann angelegt hat.",
+        "column_project": "Projekt",
+        "column_created_by": "Angelegt von",
+        "column_when": "Wann",
+        "column_how": "Wie",
+        "source": {
+          "web": "Web-App",
+          "api": "API",
+          "crm": "CRM",
+          "system": "System",
+          "unknown": "Vor dem Protokoll"
+        },
+        "deleted": "Gelöscht",
+        "empty": "Es wurde noch kein Projekt angelegt."
       }
     },
     "empty_state": {
