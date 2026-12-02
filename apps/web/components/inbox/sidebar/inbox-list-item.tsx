@@ -24,6 +24,7 @@ import { useProjectInbox } from "@/hooks/store/use-project-inbox";
 import { usePlatformOS } from "@/hooks/use-platform-os";
 // local imports
 import { InboxIssueStatus } from "../inbox-issue-status";
+import { BRAND_NAME } from "@plane/constants";
 
 type InboxIssueListItemProps = {
   workspaceSlug: string;
@@ -132,7 +133,7 @@ export const InboxIssueListItem = observer(function InboxIssueListItem(props: In
             </div>
             {/* created by */}
             {createdByDetails && createdByDetails.email?.includes("intake@plane.so") ? (
-              <Avatar alt="Plane" fallback="P" size="xs" />
+              <Avatar alt={BRAND_NAME} fallback={BRAND_NAME.charAt(0).toUpperCase()} size="xs" />
             ) : createdByDetails ? (
               <ButtonAvatars showTooltip={false} userIds={createdByDetails?.id} />
             ) : null}

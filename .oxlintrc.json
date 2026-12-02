@@ -34,6 +34,8 @@
     "storybook-static/**"
   ],
   "rules": {
+    // The fonts and stylesheets an app root pulls in are imported for what they do, not for a value.
+    "import/no-unassigned-import": ["warn", { "allow": ["**/*.css", "@fontsource/**", "@fontsource-variable/**"] }],
     "react/react-in-jsx-scope": "off",
     "react/prop-types": "off",
     "unicorn/filename-case": "off",

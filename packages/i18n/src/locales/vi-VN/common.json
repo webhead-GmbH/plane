@@ -1008,5 +1008,7 @@
     "properties": {
       "subscriber": "Người đăng ký"
     }
-  }
+  },
+  "source_code": "Mã nguồn",
+  "built_on_plane": "Xây dựng trên Plane (AGPL-3.0)"
 }

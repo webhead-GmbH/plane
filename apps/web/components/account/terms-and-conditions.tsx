@@ -6,7 +6,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { EAuthModes } from "@plane/constants";
+import { BRAND_PRIVACY_URL, BRAND_TERMS_URL, EAuthModes } from "@plane/constants";
 
 interface TermsAndConditionsProps {
   authType?: EAuthModes;
@@ -14,8 +14,8 @@ interface TermsAndConditionsProps {
 
 // Constants for better maintainability
 const LEGAL_LINKS = {
-  termsOfService: "https://plane.so/legals/terms-and-conditions",
-  privacyPolicy: "https://plane.so/legals/privacy-policy",
+  termsOfService: BRAND_TERMS_URL,
+  privacyPolicy: BRAND_PRIVACY_URL,
 } as const;
 
 const MESSAGES = {

@@ -7,6 +7,7 @@
 import { observer } from "mobx-react";
 import useSWR from "swr";
 import { WorkspaceAvatar } from "@makeplane/propel/components/workspace-avatar";
+import { BRAND_NAME } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 import type { IWorkspaceMemberInvitation } from "@plane/types";
 import { getFileURL } from "@plane/utils";
@@ -28,30 +29,30 @@ type TAuthHeader = {
 const Titles = {
   [EAuthModes.SIGN_IN]: {
     [EAuthSteps.EMAIL]: {
-      header: "Work in all dimensions.",
-      subHeader: "Welcome back to Plane.",
+      header: "Projects, work and time, in one place.",
+      subHeader: `Welcome back to ${BRAND_NAME}.`,
     },
     [EAuthSteps.PASSWORD]: {
-      header: "Work in all dimensions.",
-      subHeader: "Welcome back to Plane.",
+      header: "Projects, work and time, in one place.",
+      subHeader: `Welcome back to ${BRAND_NAME}.`,
     },
     [EAuthSteps.UNIQUE_CODE]: {
-      header: "Work in all dimensions.",
-      subHeader: "Welcome back to Plane.",
+      header: "Projects, work and time, in one place.",
+      subHeader: `Welcome back to ${BRAND_NAME}.`,
     },
   },
   [EAuthModes.SIGN_UP]: {
     [EAuthSteps.EMAIL]: {
-      header: "Work in all dimensions.",
-      subHeader: "Create your Plane account.",
+      header: "Projects, work and time, in one place.",
+      subHeader: `Create your ${BRAND_NAME} account.`,
     },
     [EAuthSteps.PASSWORD]: {
-      header: "Work in all dimensions.",
-      subHeader: "Create your Plane account.",
+      header: "Projects, work and time, in one place.",
+      subHeader: `Create your ${BRAND_NAME} account.`,
     },
     [EAuthSteps.UNIQUE_CODE]: {
-      header: "Work in all dimensions.",
-      subHeader: "Create your Plane account.",
+      header: "Projects, work and time, in one place.",
+      subHeader: `Create your ${BRAND_NAME} account.`,
     },
   },
 };
@@ -75,11 +76,11 @@ export const AuthHeader = observer(function AuthHeader(props: TAuthHeader) {
   const getHeaderSubHeader = (
     step: EAuthSteps,
     mode: EAuthModes,
-    invitation: IWorkspaceMemberInvitation | undefined,
+    pendingInvitation: IWorkspaceMemberInvitation | undefined,
     email: string | undefined
   ) => {
-    if (invitation && email && invitation.email === email && invitation.workspace) {
-      const workspace = invitation.workspace;
+    if (pendingInvitation && email && pendingInvitation.email === email && pendingInvitation.workspace) {
+      const workspace = pendingInvitation.workspace;
       return {
         header: (
           <div className="relative inline-flex items-center gap-2">

@@ -1008,5 +1008,7 @@
     "properties": {
       "subscriber": "購読者"
     }
-  }
+  },
+  "source_code": "ソースコード",
+  "built_on_plane": "Plane (AGPL-3.0) をベースにしています"
 }

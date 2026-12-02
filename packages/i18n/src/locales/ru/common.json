@@ -1008,5 +1008,7 @@
     "properties": {
       "subscriber": "Подписчик"
     }
-  }
+  },
+  "source_code": "Исходный код",
+  "built_on_plane": "Основано на Plane (AGPL-3.0)"
 }

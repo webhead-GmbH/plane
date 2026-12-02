@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Your Plane login code</title>
+    <title>Your webhead login code</title>
 
     <style>
       /* Basic resets for email clients */
@@ -77,7 +77,7 @@
         visibility: hidden;
       "
     >
-      Your Plane login code {{code}} is valid for 10 minutes.
+      Your webhead login code {{code}} is valid for 10 minutes.
     </span>
 
     <!-- Outer Wrapper -->
@@ -92,9 +92,9 @@
               <tr>
                 <td style="padding: 24px 40px; text-align: center">
                   <img
-                    src="https://media.docs.plane.so/logo/new-logo-dark.png"
+                    src="{% brand_logo 'on_dark' %}"
                     width="120"
-                    alt="Plane"
+                    alt="webhead"
                     style="height: auto; display: block; margin: 0 auto"
                   />
                 </td>
@@ -126,7 +126,7 @@
 
                   <!-- Heading -->
                   <h1 style="margin: 0 0 12px; font-size: 22px; line-height: 1.35; font-weight: 600; color: #111111">
-                    Your login code for Plane
+                    Your login code for webhead
                   </h1>
 
                   <!-- Code chip -->
@@ -202,7 +202,7 @@
                     text-align: left;
                   "
                 >
-                  <p style="margin: 0">Plane Software, Inc.</p>
+                  <p style="margin: 0">{% brand_legal_line %}</p>
                 </td>
               </tr>
             </table>

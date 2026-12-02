@@ -7,6 +7,7 @@
 import Link from "next/link";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
+import { BRAND_NAME } from "@plane/constants";
 
 type TIssueUser = {
   activityId: string;
@@ -27,7 +28,7 @@ export function IssueCreatorDisplay(props: TIssueUser) {
   return (
     <>
       {customUserName ? (
-        <span className="text-primary">{customUserName || "Plane"}</span>
+        <span className="text-primary">{customUserName || BRAND_NAME}</span>
       ) : (
         <Link
           href={`/${activity?.workspace_detail?.slug}/profile/${activity?.actor_detail?.id}`}

@@ -18,7 +18,7 @@
       @media (max-width: 600px) { .gmx-killpill { content: " \03D1"; } }
     </style>
   </head>
-  <body bgcolor="#ffffff" text="#3b3f44" link="#006399" yahoo="fix" style="background-color: #f7f9ff; margin: 20px">
+  <body bgcolor="#ffffff" text="#3b3f44" link="#18846b" yahoo="fix" style="background-color: #f7f9ff; margin: 20px">
     <div style=" width: 600px; table-layout: fixed; height: 100%; margin-left: auto; margin-right: auto; ">
       <!-- Header -->
       <div>
@@ -26,7 +26,7 @@
           <tr>
             <td>
               <div style="margin-left: 30px; margin-bottom: 20px; margin-top: 20px">
-                <img src="https://media.docs.plane.so/logo/new-logo-white.png" width="150" border="0" />
+                <img src="{% brand_logo 'on_light' %}" width="150" border="0" />
               </div>
             </td>
           </tr>
@@ -175,7 +175,7 @@
                   <td style="padding-left: 5px;overflow-wrap: break-word;">
                     {% for duplicate in update.changes.duplicate.new_value|slice:":2" %}
                     <span
-                      style=" font-size: 0.8rem; font-weight: 500; color: #3a5bc7; margin-right: 3px; padding-top: 0px; "
+                      style=" font-size: 0.8rem; font-weight: 500; color: #18846b; margin-right: 3px; padding-top: 0px; "
                     >
                       {{ duplicate }}
                     </span>
@@ -184,7 +184,7 @@
                   {% endif %} {% if update.changes.duplicate.new_value.2 %}
                   <td>
                     <span
-                      style=" font-size: 0.8rem; font-weight: 500; color: #3a5bc7; margin-right: 3px; padding-top: 0px; "
+                      style=" font-size: 0.8rem; font-weight: 500; color: #18846b; margin-right: 3px; padding-top: 0px; "
                     >
                       +{{ update.changes.duplicate.new_value|length|add:"-2" }} more
                     </span>
@@ -318,9 +318,7 @@
                   <td>
                     <p style=" font-size: 0.8rem; font-weight: 500; color: #525252; ">State:</p>
                   </td>
-                  {% if update.changes.state.old_value.0 == 'Backlog' or update.changes.state.old_value.0 == 'In
-                  Progress' or update.changes.state.old_value.0 == 'Done' or update.changes.state.old_value.0 ==
-                  'Cancelled' %}
+                  {% if update.changes.state.old_value.0 == 'Backlog' or update.changes.state.old_value.0 == 'In Progress' or update.changes.state.old_value.0 == 'Done' or update.changes.state.old_value.0 == 'Cancelled' %}
                   <td>
                     <img
                       src="{% if update.changes.state.old_value.0 == 'Backlog' %}https://plane-marketing.s3.ap-south-1.amazonaws.com/plane-assets/emails/backlog.png{% endif %}{% if update.changes.state.old_value.0 == 'In Progress' %}https://plane-marketing.s3.ap-south-1.amazonaws.com/plane-assets/emails/in-progress.png{% endif %}{% if update.changes.state.old_value.0 == 'Done' %}https://plane-marketing.s3.ap-south-1.amazonaws.com/plane-assets/emails/done.png{% endif %}{% if update.changes.state.old_value.0 == 'Cancelled' %}https://plane-marketing.s3.ap-south-1.amazonaws.com/plane-assets/emails/cancelled.png{% endif %}"
@@ -345,9 +343,7 @@
                       style="display: block;"
                     />
                   </td>
-                  {% if update.changes.state.new_value|last == 'Backlog' or update.changes.state.new_value|last == 'In
-                  Progress' or update.changes.state.new_value|last == 'Done' or update.changes.state.new_value|last ==
-                  'Cancelled' %}
+                  {% if update.changes.state.new_value|last == 'Backlog' or update.changes.state.new_value|last == 'In Progress' or update.changes.state.new_value|last == 'Done' or update.changes.state.new_value|last == 'Cancelled' %}
                   <td>
                     <img
                       src="{% if update.changes.state.new_value|last == 'Backlog' %}https://plane-marketing.s3.ap-south-1.amazonaws.com/plane-assets/emails/backlog.png{% elif update.changes.state.new_value|last == 'In Progress' %}https://plane-marketing.s3.ap-south-1.amazonaws.com/plane-assets/emails/in-progress.png{% elif update.changes.state.new_value|last == 'Todo' %}https://plane-marketing.s3.ap-south-1.amazonaws.com/plane-assets/emails/todo.png{% elif update.changes.state.new_value|last == 'Done' %}https://plane-marketing.s3.ap-south-1.amazonaws.com/plane-assets/emails/done.png{% elif update.changes.state.new_value|last == 'Cancelled' %}https://plane-marketing.s3.ap-south-1.amazonaws.com/plane-assets/emails/cancelled.png{% endif %}"
@@ -385,12 +381,11 @@
                     {% for link in update.changes.link.new_value %}
                     <a
                       href="{{link}}"
-                      style=" font-size: 0.8rem; font-weight: 600; color: #3a5bc7; display: block; padding-bottom: 5px; "
+                      style=" font-size: 0.8rem; font-weight: 600; color: #18846b; display: block; padding-bottom: 5px; "
                     >
                       {{ link }}
                     </a>
-                    {% endfor %} {% if update.changes.link.old_value|length > 0 %} {% if update.changes.link.old_value.0
-                    != "None" %}
+                    {% endfor %} {% if update.changes.link.old_value|length > 0 %} {% if update.changes.link.old_value.0 != "None" %}
                     <p href="" style=" font-size: 0.8rem; font-weight: 500; color: #60646c; ">2 Links were removed</p>
                     {% endif %} {% endif %}
                   </td>
@@ -457,7 +452,7 @@
                   <td style="padding-left: 5px;overflow-wrap: break-word;">
                     {% for blocking in update.changes.blocking.new_value|slice:":2" %}
                     <span
-                      style=" font-size: 0.8rem; font-weight: 500; color: #3a5bc7; margin-right: 3px; padding-top: 0px; "
+                      style=" font-size: 0.8rem; font-weight: 500; color: #18846b; margin-right: 3px; padding-top: 0px; "
                     >
                       {{ blocking }}
                     </span>
@@ -466,7 +461,7 @@
                   {% endif %} {% if update.changes.blocking.new_value.2 %}
                   <td>
                     <span
-                      style=" font-size: 0.8rem; font-weight: 500; color: #3a5bc7; margin-right: 3px; padding-top: 0px; "
+                      style=" font-size: 0.8rem; font-weight: 500; color: #18846b; margin-right: 3px; padding-top: 0px; "
                     >
                       +{{ update.changes.blocking.new_value|length|add:"-2" }} more
                     </span>
@@ -568,51 +563,18 @@
           <td>
             <div style="font-size: 0.8rem; color: #1c2024">
               This email was sent to
-              <a href="mailto:{{receiver.email}}" style="color: #3a5bc7; font-weight: 500; text-decoration: none"
+              <a href="mailto:{{receiver.email}}" style="color: #18846b; font-weight: 500; text-decoration: none"
                 >{{ receiver.email }}.</a
               >
               If you'd rather not receive this kind of email,
-              <a href="{{ issue_url }}" style="color: #3a5bc7; text-decoration: none"
+              <a href="{{ issue_url }}" style="color: #18846b; text-decoration: none"
                 >you can unsubscribe to the {{entity_type}}</a
               >
               or
-              <a href="{{ user_preference }}" style="color: #3a5bc7; text-decoration: none"
+              <a href="{{ user_preference }}" style="color: #18846b; text-decoration: none"
                 >manage your email preferences</a
               >.
-              <!-- Github | LinkedIn | Twitter -->
-              <div style="margin-top: 60px; float: right">
-                <a href="https://github.com/makeplane" target="_blank" style="margin-left: 10px; text-decoration: none">
-                  <img
-                    src="https://creative-assets.mailinblue.com/editor/social-icons/rounded_colored/github_32px.png"
-                    width="25"
-                    height="25"
-                    border="0"
-                    style="display: inline-block"
-                  />
-                </a>
-                <a
-                  href="https://www.linkedin.com/company/planepowers/"
-                  target="_blank"
-                  style="margin-left: 10px; text-decoration: none"
-                >
-                  <img
-                    src="https://creative-assets.mailinblue.com/editor/social-icons/rounded_colored/linkedin_32px.png"
-                    width="25"
-                    height="25"
-                    border="0"
-                    style="display: inline-block"
-                  />
-                </a>
-                <a href="https://x.com/planepowers" target="_blank" style="margin-left: 10px; text-decoration: none">
-                  <img
-                    src="https://creative-assets.mailinblue.com/editor/social-icons/rounded_colored/twitter_32px.png"
-                    width="25"
-                    height="25"
-                    border="0"
-                    style="display: inline-block"
-                  />
-                </a>
-              </div>
+              <div style="margin-top: 24px; color: #979797">{% brand_legal_line %}</div>
             </div>
           </td>
         </tr>

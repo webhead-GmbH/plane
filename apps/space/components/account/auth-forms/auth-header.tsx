@@ -6,6 +6,7 @@
 
 // helpers
 import { EAuthModes } from "@/types/auth";
+import { BRAND_NAME } from "@plane/constants";
 
 type TAuthHeader = {
   authMode: EAuthModes;
@@ -27,7 +28,7 @@ const Titles: TAuthHeaderDetails = {
   },
   [EAuthModes.SIGN_UP]: {
     header: "View, comment, and do more",
-    subHeader: "Sign up or log in to work with Plane work items and Pages.",
+    subHeader: `Sign up or log in to work with ${BRAND_NAME} work items and Pages.`,
   },
 };
 

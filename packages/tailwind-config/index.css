@@ -16,6 +16,52 @@
 @import "@makeplane/propel/styles";
 @source "../**/*.{ts,tsx}";
 
+/*
+ * webhead's brand colour in place of propel's blue.
+ *
+ * Every accent in the product (buttons, links, focus rings, selected states) is a step of the --brand-*
+ * scale, so replacing the scale recolours all of it at once and no component needs to know. The steps keep
+ * propel's own lightness, so each state is exactly as readable as before: in the light theme the default
+ * is a deeper green than the logo's, because white text on #319B80 only reaches 3.4:1 and a button needs
+ * 4.5:1 (this one has 4.6:1); the dark theme uses #319B80 itself.
+ *
+ * Unlayered on purpose, so it wins over propel's layered rules whatever the order, and guarded with
+ * :not([data-custom-theme]) so somebody's own custom theme (which sets these same variables) still wins.
+ */
+:root:not([data-custom-theme="true"]) {
+  --brand-50: oklch(0.9923 0.0033 172.3);
+  --brand-100: oklch(0.9847 0.0065 172.3);
+  --brand-200: oklch(0.9715 0.013 172.3);
+  --brand-300: oklch(0.9428 0.0266 172.3);
+  --brand-400: oklch(0.9008 0.0458 172.3);
+  --brand-500: oklch(0.8414 0.0739 172.3);
+  --brand-600: oklch(0.7649 0.1086 172.3);
+  --brand-700: oklch(0.6766 0.1299 172.3);
+  --brand-800: oklch(0.5557 0.1055 172.3);
+  --brand-900: oklch(0.4347 0.0812 172.3);
+  --brand-1000: oklch(0.3399 0.0611 172.3);
+  --brand-1100: oklch(0.2626 0.0451 172.3);
+  --brand-1200: oklch(0.2093 0.0342 172.3);
+  --brand-default: oklch(0.55 0.1 172.3);
+}
+
+:root:not([data-custom-theme="true"])[data-theme*="dark"] {
+  --brand-50: oklch(0.1742 0.02 172.3);
+  --brand-100: oklch(0.2029 0.0234 172.3);
+  --brand-200: oklch(0.2513 0.0326 172.3);
+  --brand-300: oklch(0.3208 0.0453 172.3);
+  --brand-400: oklch(0.4088 0.0606 172.3);
+  --brand-500: oklch(0.4511 0.0679 172.3);
+  --brand-600: oklch(0.596 0.0731 172.3);
+  --brand-700: oklch(0.7008 0.0893 172.3);
+  --brand-800: oklch(0.7545 0.0743 172.3);
+  --brand-900: oklch(0.8969 0.0313 172.3);
+  --brand-1000: oklch(0.9409 0.0179 172.3);
+  --brand-1100: oklch(0.9704 0.0089 172.3);
+  --brand-1200: oklch(0.9856 0.0039 172.3);
+  --brand-default: oklch(0.6223 0.1042 172.3);
+}
+
 * {
   -webkit-text-size-adjust: 100%;
   -ms-text-size-adjust: 100%;

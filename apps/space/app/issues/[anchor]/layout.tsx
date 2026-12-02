@@ -19,8 +19,10 @@ import { usePublish, usePublishList } from "@/hooks/store/publish";
 import { useIssueFilter } from "@/hooks/store/use-issue-filter";
 import type { Route } from "./+types/layout";
 
-const DEFAULT_TITLE = "Plane";
-const DEFAULT_DESCRIPTION = "Made with Plane, an AI-powered work management platform with publishing capabilities.";
+import { BRAND_NAME, SPACE_SITE_DESCRIPTION } from "@plane/constants";
+
+const DEFAULT_TITLE = BRAND_NAME;
+const DEFAULT_DESCRIPTION = SPACE_SITE_DESCRIPTION;
 
 interface IssueMetadata {
   name?: string;

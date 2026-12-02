@@ -5,43 +5,20 @@
  */
 
 import React from "react";
-import { AccentureLogo, DolbyLogo, SonyLogo, ZerodhaLogo } from "@plane/blocks/icons";
+import { BRAND_IMPRINT_URL, BRAND_NAME, BRAND_WEBSITE_URL } from "@plane/constants";
 
-const BRAND_LOGOS: {
-  id: string;
-  icon: React.ReactNode;
-}[] = [
-  {
-    id: "zerodha",
-    icon: <ZerodhaLogo className="h-7 w-24 text-[#387ED1]" />,
-  },
-  {
-    id: "sony",
-    icon: <SonyLogo className="h-7 w-16 dark:text-on-color" />,
-  },
-  {
-    id: "dolby",
-    icon: <DolbyLogo className="h-7 w-16 dark:text-on-color" />,
-  },
-  {
-    id: "accenture",
-    icon: <AccentureLogo className="h-7 w-24 dark:text-on-color" />,
-  },
-];
+const LINK_CLASS = "underline-offset-2 outline-none hover:text-primary hover:underline focus-visible:text-primary";
 
+/** Who runs this instance and where its legal notice is, for somebody who has not signed in. */
 export function AuthFooter() {
   return (
-    <div className="flex flex-col items-center gap-6">
-      <span className="text-body-xs-regular whitespace-nowrap text-tertiary">
-        Join 10,000+ teams building with Plane
-      </span>
-      <div className="flex w-full flex-wrap items-center justify-center gap-x-10 gap-y-4">
-        {BRAND_LOGOS.map((brand) => (
-          <div className="flex h-7 flex-1 items-center justify-center" key={brand.id}>
-            {brand.icon}
-          </div>
-        ))}
-      </div>
+    <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-body-xs-regular text-tertiary">
+      <a href={BRAND_WEBSITE_URL} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
+        {BRAND_NAME}
+      </a>
+      <a href={BRAND_IMPRINT_URL} target="_blank" rel="noopener noreferrer" className={LINK_CLASS}>
+        Imprint
+      </a>
     </div>
   );
 }

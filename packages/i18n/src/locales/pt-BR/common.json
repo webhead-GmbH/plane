@@ -1008,5 +1008,7 @@
     "properties": {
       "subscriber": "Inscrito"
     }
-  }
+  },
+  "source_code": "Código-fonte",
+  "built_on_plane": "Baseado no Plane (AGPL-3.0)"
 }

@@ -8,6 +8,7 @@
 import { AnchorButton } from "@makeplane/propel/components/anchor-button";
 import { Button } from "@makeplane/propel/components/button";
 import { EmptyStateDetailed } from "@plane/blocks/empty-state";
+import { BRAND_SUPPORT_EMAIL, BRAND_WEBSITE_URL } from "@plane/constants";
 // layouts
 import DefaultLayout from "@/layouts/default-layout";
 
@@ -15,17 +16,12 @@ const linkMap = [
   {
     key: "mail_to",
     label: "Contact Support",
-    value: "mailto:support@plane.so",
+    value: `mailto:${BRAND_SUPPORT_EMAIL}`,
   },
   {
-    key: "status",
-    label: "Status Page",
-    value: "https://status.plane.so/",
-  },
-  {
-    key: "twitter_handle",
-    label: "@planepowers",
-    value: "https://x.com/planepowers",
+    key: "website",
+    label: "webhead.at",
+    value: BRAND_WEBSITE_URL,
   },
 ];
 

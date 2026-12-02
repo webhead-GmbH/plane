@@ -1008,5 +1008,7 @@
     "properties": {
       "subscriber": "Odběratel"
     }
-  }
+  },
+  "source_code": "Zdrojový kód",
+  "built_on_plane": "Postaveno na Plane (AGPL-3.0)"
 }

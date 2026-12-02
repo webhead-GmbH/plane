@@ -18,6 +18,7 @@ import { setToast } from "@plane/blocks/toast";
 import { useInstance } from "@/hooks/store";
 // local components
 import { SendTestEmailModal } from "./test-email-modal";
+import { BRAND_NAME } from "@plane/constants";
 
 type IInstanceEmailForm = {
   config: IFormattedInstanceConfiguration;
@@ -84,7 +85,7 @@ export function InstanceEmailForm(props: IInstanceEmailForm) {
       label: "Sender name",
       description:
         "The name your users see as the sender, in place of the bare email address. Leave it empty to show the address itself.",
-      placeholder: "Plane",
+      placeholder: BRAND_NAME,
       error: Boolean(errors.EMAIL_FROM_NAME),
       required: false,
     },
