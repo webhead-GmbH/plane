@@ -30,7 +30,7 @@ The icons and logos are generated: `make-assets.mjs` in this folder draws every 
 ## What stays Plane's, on purpose
 
 - **The licence and the copyright headers.** The software is Plane, licensed under the GNU AGPL v3 (`LICENSE.txt`). The notices in the files stay as they are.
-- **The source offer.** A modified version that people use over a network has to offer them its source (AGPL section 13), so the sign-in page, the help menu and the admin help menu link to this repository (`SOURCE_CODE_URL`) and say what it is built on.
+- **The source offer.** A modified version that people use over a network has to offer them its source (AGPL section 13), so the help menu of the signed-in app and the admin help menu link to this repository (`SOURCE_CODE_URL`) and say what it is built on. Pages that need no sign-in (the sign-in page, the published boards, the setup page) show no Plane name or logo and link no GitHub repository.
 - **Documentation links** go to the upstream documentation: it documents the software.
 - **Names of the upstream's own features** in the interface text (Plane AI, Plane Pro, Pages and so on) are left as the upstream writes them. That text is about 125 strings in 22 languages and the upstream edits those files constantly, so renaming it would turn every sync into a hand merge. Where the sentence names the product itself, in places the instance's own operator is speaking (page titles, sign-in, emails, errors, the activity feed's automatic actor), it says webhead.
 
