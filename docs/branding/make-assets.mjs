@@ -30,14 +30,33 @@ const webbie = (withShadow) => `
 // the wordmark as drawn on webhead.at (viewBox 0 0 1000 170)
 const WORDMARK = readFileSync(resolve(HERE, "wordmark-paths.txt"), "utf8");
 
-// a tile: the robot about two thirds of the way up the tile (scale 0.1037 of a 100 box), or a little smaller for app icons that get masked
-const tile = (size, { rounded, fill = 0.66 }) => {
-  const s = (fill * 100) / 636.41,
-    w = 558 * s,
-    tx = (100 - w) / 2 - 17.4 * s,
-    ty = (100 - fill * 100) / 2;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 100 100"><rect width="100" height="100" rx="${rounded ? 22 : 0}" fill="${TILE}"/><g transform="translate(${tx} ${ty}) scale(${s})">${webbie(false)}</g></svg>`;
+// The favicon and the app icons: Webbie as a stopwatch, drawn like the team avatars on webhead.at (Webbie and one
+// green thing). The antenna becomes the crown, a green ring is a timer that is running. webhead.at's own tab shows
+// Webbie on a black disc, and the two could not be told apart; this one also says what the instance is for.
+// Drawn in a 100 box with no background; the eyes are larger than the artwork's so they survive 16 px.
+const RING = "#40b191",
+  EYE_BRIGHT = "#4fd1a8";
+const stopwatch = () => {
+  const cx = 50,
+    cy = 58,
+    R = 29;
+  return `
+  <rect x="45" y="5" width="10" height="9" fill="${LIMB}"/>
+  <rect x="37" y="0.5" width="26" height="8" rx="4" fill="${LIMB}"/>
+  <rect x="79" y="18.5" width="10" height="7" rx="2.5" transform="rotate(45 84 22)" fill="${LIMB}"/>
+  <circle cx="50" cy="56" r="40" fill="none" stroke="${LIMB}" stroke-width="7" opacity="0.55"/>
+  <path d="M50 16 A40 40 0 1 1 10 56" fill="none" stroke="${RING}" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="${cx}" cy="${cy}" r="${R}" fill="${BODY}"/>
+  <ellipse cx="${cx}" cy="${cy - 0.362 * R}" rx="${0.76 * R}" ry="${0.491 * R}" fill="${TILE}"/>
+  <circle cx="${cx - 0.21 * R}" cy="${cy - 0.39 * R}" r="${0.11 * R}" fill="${EYE_BRIGHT}"/>
+  <circle cx="${cx + 0.21 * R}" cy="${cy - 0.39 * R}" r="${0.11 * R}" fill="${EYE_BRIGHT}"/>`;
 };
+// in a browser tab: the stopwatch alone, on whatever the tab bar is
+const favicon = (size) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 100 100">${stopwatch()}</svg>`;
+// on a home screen: on webhead's dark, small enough for the platforms that cut app icons to a circle
+const appIcon = (size) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 100 100"><rect width="100" height="100" fill="${TILE}"/><g transform="translate(19 18.85) scale(0.62)">${stopwatch()}</g></svg>`;
 const lockup = (ink, height) => {
   const width = Math.round((1216 / 280) * height);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 1216 280"><rect width="280" height="280" rx="62" fill="${TILE}"/><g transform="translate(53.9 47.6) scale(0.2904)">${webbie(false)}</g><g fill="${ink}" transform="translate(316 63.5) scale(0.9)">${WORDMARK}</g></svg>`;
@@ -77,18 +96,18 @@ function ico(images) {
   return Buffer.concat([head, ...dir, ...data]);
 }
 
-const rounded = async (n) => png(tile(n, { rounded: true, fill: 0.7 }));
-const square = async (n) => png(tile(n, { rounded: false, fill: 0.6 }));
-const fav = { 16: await rounded(16), 32: await rounded(32), 48: await rounded(48) };
+const tabPng = (n) => png(favicon(n));
+const homePng = (n) => png(appIcon(n));
+const fav = { 16: await tabPng(16), 32: await tabPng(32), 48: await tabPng(48) };
 const icoBuf = ico([
   { size: 16, buf: fav[16] },
   { size: 32, buf: fav[32] },
   { size: 48, buf: fav[48] },
 ]);
-const apple = await square(180),
-  a192 = await square(192),
-  a348 = await square(348),
-  a512 = await square(512);
+const apple = await homePng(180),
+  a192 = await homePng(192),
+  a348 = await homePng(348),
+  a512 = await homePng(512);
 
 for (const app of ["web", "admin", "space"]) {
   out(`apps/${app}/app/assets/favicon/favicon-16x16.png`, fav[16]);
