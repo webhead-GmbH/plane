@@ -141,14 +141,61 @@ export function formatMonthLabel(isoDate: string, locale?: string): string {
   return date.toLocaleDateString(locale, { month: "long", year: "numeric" });
 }
 
+/**
+ * A stretch of days, both ends included: `Sun, 6 Dec 2026` for one day, and
+ * `30 Nov – 6 Dec 2026` for more, in the reader's own way of writing a range.
+ */
+export function formatDayRange(start: string, end: string, locale?: string): string {
+  const from = new Date(`${start}T00:00:00`);
+  const to = new Date(`${end}T00:00:00`);
+  if (Number.isNaN(from.getTime()) || Number.isNaN(to.getTime())) return `${start} – ${end}`;
+  if (start === end)
+    return from.toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  return new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" }).formatRange(from, to);
+}
+
+/** A month or a run of months: `Nov 2026`, `Oct – Dec 2026`. */
+export function formatMonthRange(
+  first: { year: number; month: number },
+  last: { year: number; month: number },
+  locale?: string
+): string {
+  const from = new Date(first.year, first.month - 1, 1);
+  if (first.year === last.year && first.month === last.month)
+    return from.toLocaleDateString(locale, { month: "short", year: "numeric" });
+  return new Intl.DateTimeFormat(locale, { month: "short", year: "numeric" }).formatRange(
+    from,
+    new Date(last.year, last.month - 1, 1)
+  );
+}
+
+/** A day as `YYYY-MM-DD`, in the reader's own calendar rather than in UTC. */
+export function isoDay(date: Date): string {
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+
 /** Whether a date string is today, so the current day can be marked in a list. */
 export function isToday(isoDate: string): boolean {
-  const now = new Date();
-  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(
-    2,
-    "0"
-  )}`;
-  return isoDate === today;
+  return isoDate === isoDay(new Date());
+}
+
+/** `2026-03-30` moved by a number of days, across month and year ends. */
+export function addDays(isoDate: string, days: number): string {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  return isoDay(new Date(year, month - 1, day + days));
+}
+
+/**
+ * How many days from one date to another: zero for the same day.
+ *
+ * Rounded, because two local midnights either side of a clock change are 23 or
+ * 25 hours apart, and a plain division would come out a fraction short.
+ */
+export function daysBetween(start: string, end: string): number {
+  const [fromYear, fromMonth, fromDay] = start.split("-").map(Number);
+  const [toYear, toMonth, toDay] = end.split("-").map(Number);
+  const span = new Date(toYear, toMonth - 1, toDay).getTime() - new Date(fromYear, fromMonth - 1, fromDay).getTime();
+  return Math.round(span / 86_400_000);
 }
 
 /** The previous month, for stepping backwards through a year. */

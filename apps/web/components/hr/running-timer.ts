@@ -11,16 +11,23 @@ import type { THrPeriod, THrRunningTimer } from "@/services/hr.service";
 /** How often the minutes of a running timer are counted again: often enough for a clock that shows minutes. */
 const TICK_MS = 15_000;
 
-/** Whole minutes a timer has been running, counted again as it goes; 0 when none is. */
-export const useRunningMinutes = (timer: THrRunningTimer | null | undefined) => {
-  const startedAt = timer?.started_at;
+/** The time now, in milliseconds, read again every so often while something is running. */
+export const useTickingNow = (isRunning: boolean) => {
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
-    if (!startedAt) return;
+    if (!isRunning) return;
     const id = window.setInterval(() => setNow(Date.now()), TICK_MS);
     return () => window.clearInterval(id);
-  }, [startedAt]);
+  }, [isRunning]);
+
+  return now;
+};
+
+/** Whole minutes a timer has been running, counted again as it goes; 0 when none is. */
+export const useRunningMinutes = (timer: THrRunningTimer | null | undefined) => {
+  const startedAt = timer?.started_at;
+  const now = useTickingNow(Boolean(startedAt));
 
   if (!startedAt) return 0;
   return Math.max(0, Math.floor((now - Date.parse(startedAt)) / 60_000));

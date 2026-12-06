@@ -9,7 +9,7 @@ import { WebheadSpinner } from "@plane/blocks/icons";
 export function LogoSpinner() {
   return (
     <div className="flex items-center justify-center">
-      <WebheadSpinner className="h-6 w-6 sm:h-11 sm:w-11" />
+      <WebheadSpinner className="h-14 w-14 sm:h-20 sm:w-20" />
     </div>
   );
 }

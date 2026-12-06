@@ -12,6 +12,7 @@ import useSWR from "swr";
 import { Tooltip } from "@makeplane/propel/components/tooltip";
 import { useTranslation } from "@plane/i18n";
 import { cn, generateWorkItemLink } from "@plane/utils";
+import { Card } from "@plane/blocks/card";
 import { EmptyStateCompact } from "@plane/blocks/empty-state";
 import { Loader } from "@plane/blocks/skeleton";
 // services
@@ -20,6 +21,7 @@ import {
   HrService,
   type THrEmploymentProfile,
   type THrWorklogDetail,
+  type THrWorklogDetailMonth,
   type THrWorkItemTotals,
   type THrWorklogGroup,
   type THrWorklogGrouping,
@@ -28,18 +30,12 @@ import {
 } from "@/services/hr.service";
 // local imports
 import { HrFigure } from "./figure";
-import { HrPeriodStepper } from "./period-stepper";
+import { useTickingNow } from "./running-timer";
+import { DetailPeriodPicker } from "./worklog-detail-period";
+import { rangeAround, type TDetailRange } from "./worklog-detail-range";
 import { DetailFilters, ExportButton, FilteredNote, GroupingTabs } from "./worklog-detail-tools";
 import { CATEGORY_KEY } from "./worklog-detail-export";
-import {
-  formatDayLabel,
-  formatDayWithYear,
-  formatMinutes,
-  formatMonthLabel,
-  nextMonth,
-  periodStateKey,
-  previousMonth,
-} from "./utils";
+import { formatDayLabel, formatDayWithYear, formatMinutes, formatMonthRange, isoDay, periodStateKey } from "./utils";
 
 const hrService = new HrService();
 
@@ -67,6 +63,20 @@ const useRowDuration = () => {
 };
 
 /**
+ * How long a timer still running has run so far, in seconds; 0 for anything else.
+ *
+ * The server sends a running timer with no length, because until it stops it has
+ * none and the month does not count it. Counting it here, as it goes, is what My
+ * time does too: nobody should have to stop the clock to see where the day stands.
+ */
+const liveSeconds = (row: THrWorklogRow, now: number) =>
+  row.is_running && row.started_at ? Math.max(0, Math.floor((now - Date.parse(row.started_at)) / 1000)) : 0;
+
+/** The whole minutes the running timers among these rows have added so far, rounded down as My time does. */
+const liveMinutes = (rows: THrWorklogRow[], now: number) =>
+  rows.reduce((total, row) => total + Math.floor(liveSeconds(row, now) / 60), 0);
+
+/**
  * Who is reading, and whose months they are allowed to open.
  *
  * A manager can look at anybody, so the list of people is worth fetching only
@@ -82,6 +92,8 @@ const useHrViewer = (personId: string) => {
     people: people ?? [],
     // Whoever is being looked at: the person picked, or the reader themselves.
     subjectId: personId || me?.profile?.id || "",
+    // Reading their own hours, where "this person" is the reader and is better called "you".
+    isSelf: !personId || personId === me?.profile?.id,
     isLoading,
     error,
   };
@@ -97,8 +109,8 @@ const useHrViewer = (personId: string) => {
  */
 const useWorklogDetail = (
   personId: string,
-  year: number,
-  month: number,
+  start: string,
+  end: string,
   grouping: THrWorklogGrouping,
   project: string,
   query: string
@@ -106,21 +118,24 @@ const useWorklogDetail = (
   const viewer = useHrViewer(personId);
   const { subjectId } = viewer;
 
-  const question = subjectId ? `HR_WORKLOG_DETAIL_${subjectId}_${year}_${month}_${grouping}_${project}_${query}` : null;
+  const question = subjectId ? `HR_WORKLOG_DETAIL_${subjectId}_${start}_${end}_${grouping}_${project}_${query}` : null;
 
   const { data, isLoading, error, mutate } = useSWR(
     question,
-    // Each month is kept alongside the question it answers, because the answer
+    // Each answer is kept alongside the question it answers, because the answer
     // itself cannot say whose hours it is.
     async () => ({
       question,
-      detail: await hrService.worklogDetail(subjectId, year, month, grouping, project, query),
+      detail: await hrService.worklogDetail(subjectId, start, end, grouping, project, query),
     }),
-    // The month, the person and the grouping are all in the key, so changing any
+    // The days, the person and the grouping are all in the key, so changing any
     // of them would otherwise empty the table and unmount the very control that
     // was just used — taking the keyboard focus, or the button under the cursor,
     // with it.
-    { keepPreviousData: true }
+    //
+    // Asked again every minute while a timer runs, as My time is, so a timer
+    // stopped somewhere else stops counting here too.
+    { keepPreviousData: true, refreshInterval: (latest) => (latest?.detail.running ? 60_000 : 0) }
   );
 
   const refusal = (error ?? viewer.error) as { status?: number } | undefined;
@@ -131,6 +146,7 @@ const useWorklogDetail = (
     isManager: viewer.isManager,
     people: viewer.people,
     subjectId,
+    isSelf: viewer.isSelf,
     detail: data?.detail ?? null,
     notAllowed,
     isLoading: (isLoading || viewer.isLoading) && !data,
@@ -162,24 +178,28 @@ const useWorklogDetail = (
  */
 export const HrWorklogDetailRoot = observer(function HrWorklogDetailRoot() {
   const { currentLocale } = useTranslation();
-  const now = new Date();
-  const [[year, month], setMonth] = useState<[number, number]>([now.getFullYear(), now.getMonth() + 1]);
+  // This month, as the screen has always opened on.
+  const [range, setRange] = useState<TDetailRange>(() => rangeAround("month", isoDay(new Date())));
   const [grouping, setGrouping] = useState<THrWorklogGrouping>("day");
   const [personId, setPersonId] = useState("");
   const [project, setProject] = useState("");
   const [query, setQuery] = useState("");
   const [opened, setOpened] = useState<Record<string, boolean>>({});
 
-  const { isManager, people, subjectId, detail, notAllowed, isLoading, hasFailed, retry } = useWorklogDetail(
+  const { isManager, people, subjectId, isSelf, detail, notAllowed, isLoading, hasFailed, retry } = useWorklogDetail(
     personId,
-    year,
-    month,
+    range.start,
+    range.end,
     grouping,
     project,
     query
   );
+  const now = useTickingNow(Boolean(detail && detail.running > 0));
 
-  const monthLabel = formatMonthLabel(`${year}-${String(month).padStart(2, "0")}-01`, currentLocale);
+  // A month keeps the name its file always had; any other stretch is named by its days.
+  let fileName = `hours-${range.start}_${range.end}.csv`;
+  if (range.span === "month") fileName = `hours-${range.start.slice(0, 7)}.csv`;
+  else if (range.start === range.end) fileName = `hours-${range.start}.csv`;
 
   if (isLoading)
     return (
@@ -199,9 +219,8 @@ export const HrWorklogDetailRoot = observer(function HrWorklogDetailRoot() {
   return (
     <div className="flex w-full flex-col gap-7">
       <DetailControls
-        monthLabel={monthLabel}
-        onPreviousMonth={() => setMonth(previousMonth(year, month))}
-        onNextMonth={() => setMonth(nextMonth(year, month))}
+        range={range}
+        onRangeChange={setRange}
         isManager={isManager}
         people={people}
         personId={personId}
@@ -217,12 +236,12 @@ export const HrWorklogDetailRoot = observer(function HrWorklogDetailRoot() {
         onProject={setProject}
         query={query}
         onQuery={setQuery}
-        fileName={`hours-${year}-${String(month).padStart(2, "0")}.csv`}
+        fileName={fileName}
       />
 
       {subjectId ? (
         <>
-          <DetailSummary detail={detail} />
+          <DetailSummary detail={detail} now={now} />
 
           <FilteredNote
             detail={detail}
@@ -235,10 +254,12 @@ export const HrWorklogDetailRoot = observer(function HrWorklogDetailRoot() {
           <DetailTable
             detail={detail}
             grouping={grouping}
-            scope={`${subjectId}_${year}_${month}_${grouping}`}
+            scope={`${subjectId}_${range.start}_${range.end}_${grouping}`}
             opened={opened}
             onToggle={(seat, nextOpen) => setOpened((current) => ({ ...current, [seat]: nextOpen }))}
             locale={currentLocale}
+            now={now}
+            isSelf={isSelf}
           />
 
           <OtherHours detail={detail} locale={currentLocale} />
@@ -252,11 +273,10 @@ export const HrWorklogDetailRoot = observer(function HrWorklogDetailRoot() {
   );
 });
 
-/** Whose hours, which month, and how they are gathered. */
+/** Whose hours, which days, and how they are gathered. */
 const DetailControls = ({
-  monthLabel,
-  onPreviousMonth,
-  onNextMonth,
+  range,
+  onRangeChange,
   isManager,
   people,
   personId,
@@ -270,9 +290,8 @@ const DetailControls = ({
   onQuery,
   fileName,
 }: {
-  monthLabel: string;
-  onPreviousMonth: () => void;
-  onNextMonth: () => void;
+  range: TDetailRange;
+  onRangeChange: (range: TDetailRange) => void;
   isManager: boolean;
   people: THrEmploymentProfile[];
   personId: string;
@@ -290,8 +309,8 @@ const DetailControls = ({
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <HrPeriodStepper label={monthLabel} onPrevious={onPreviousMonth} onNext={onNextMonth} />
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <DetailPeriodPicker range={range} onChange={onRangeChange} />
 
         <div className="flex flex-wrap items-center gap-3">
           {isManager ? (
@@ -329,17 +348,22 @@ const DetailControls = ({
 };
 
 /**
- * What the month comes to, and the two things those figures cannot say alone:
- * a timer still running counts nothing yet, and an entry the month counted may
- * no longer be there to show.
+ * What the days come to, and the two things those figures cannot say alone:
+ * a timer still running is counted only so far, and an entry the month counted
+ * may no longer be there to show.
  */
-const DetailSummary = ({ detail }: { detail: THrWorklogDetail | null }) => {
+const DetailSummary = ({ detail, now }: { detail: THrWorklogDetail | null; now: number }) => {
   const { t } = useTranslation();
+  // What a running timer has added so far, counted in as it goes.
+  const running = (detail?.groups ?? []).reduce((total, group) => total + liveMinutes(group.rows, now), 0);
 
   return (
     <>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <HrFigure label={t("hr.detail.on_work_items")} value={formatMinutes(detail?.work_item_minutes ?? 0)} />
+        <HrFigure
+          label={t("hr.detail.on_work_items")}
+          value={formatMinutes((detail?.work_item_minutes ?? 0) + running)}
+        />
         <HrFigure label={t("hr.detail.other_hours")} value={formatMinutes(detail?.other_minutes ?? 0)} />
         <HrFigure
           label={t("hr.detail.entries")}
@@ -352,18 +376,24 @@ const DetailSummary = ({ detail }: { detail: THrWorklogDetail | null }) => {
          * know which of the two they are looking at. A month nobody has ever
          * opened has not been handed in, so that is what it says. The hint
          * still answers the other question — whether these hours can change.
+         *
+         * Days that run across several months give every month's own word.
          */}
-        <HrFigure
-          label={t("hr.detail.month_state")}
-          value={t(periodStateKey(detail?.period_state ?? EHrPeriodState.OPEN))}
-          hint={detail?.is_settled ? t("hr.detail.frozen_hint") : t("hr.detail.live_hint")}
-        />
+        {detail && detail.months.length > 1 ? (
+          <MonthsStateFigure months={detail.months} />
+        ) : (
+          <HrFigure
+            label={t("hr.detail.month_state")}
+            value={t(periodStateKey(detail?.period_state ?? EHrPeriodState.OPEN))}
+            hint={detail?.is_settled ? t("hr.detail.frozen_hint") : t("hr.detail.live_hint")}
+          />
+        )}
       </div>
 
       {detail && detail.running > 0 ? (
         <p className="inline-flex items-center gap-1.5 text-13 text-tertiary">
           <Timer className="size-3.5" />
-          {t("hr.detail.running_note", { count: detail.running })}
+          {t("hr.detail.running_note")}
         </p>
       ) : null}
 
@@ -374,6 +404,59 @@ const DetailSummary = ({ detail }: { detail: THrWorklogDetail | null }) => {
         </p>
       ) : null}
     </>
+  );
+};
+
+/** Months next to each other that stand the same way, oldest first: "Jan – Oct 2026, closed". */
+const monthRuns = (months: THrWorklogDetailMonth[]) => {
+  const runs: { first: THrWorklogDetailMonth; last: THrWorklogDetailMonth; state: EHrPeriodState }[] = [];
+  for (const month of months) {
+    // A month nobody has opened yet has not been handed in, as the single-month card says too.
+    const state = month.period_state ?? EHrPeriodState.OPEN;
+    const previous = runs.at(-1);
+    if (previous && previous.state === state) previous.last = month;
+    else runs.push({ first: month, last: month, state });
+  }
+  return runs;
+};
+
+/**
+ * Where each month the days touch stands: handed in, agreed, closed, or not yet.
+ *
+ * Each month is handed in and closed on its own, so a stretch across several of
+ * them has no single state — but each of its months has one, and that is what
+ * somebody checking the hours needs. Months in a row that stand the same way
+ * are said once, so a year reads as two or three lines rather than twelve; when
+ * every month stands the same way it is one word, like the single-month card.
+ */
+const MonthsStateFigure = ({ months }: { months: THrWorklogDetailMonth[] }) => {
+  const { t, currentLocale } = useTranslation();
+  const runs = monthRuns(months);
+
+  if (runs.length === 1)
+    return (
+      <HrFigure
+        label={t("hr.detail.months_state")}
+        value={t(periodStateKey(runs[0].state))}
+        hint={formatMonthRange(runs[0].first, runs[0].last, currentLocale)}
+      />
+    );
+
+  return (
+    <Card direction="column" spacing="sm" className="gap-1 space-y-0">
+      <span className="text-13 text-placeholder">{t("hr.detail.months_state")}</span>
+      <ul className="flex flex-col gap-0.5">
+        {runs.map((run) => (
+          <li
+            key={`${run.first.year}-${run.first.month}`}
+            className="flex items-baseline justify-between gap-3 text-13"
+          >
+            <span className="text-tertiary">{formatMonthRange(run.first, run.last, currentLocale)}</span>
+            <span className="font-medium text-primary">{t(periodStateKey(run.state))}</span>
+          </li>
+        ))}
+      </ul>
+    </Card>
   );
 };
 
@@ -406,11 +489,13 @@ const DetailTable = ({
   opened,
   onToggle,
   locale,
+  now,
+  isSelf,
 }: {
   detail: THrWorklogDetail | null;
   grouping: THrWorklogGrouping;
   /**
-   * Which person, month and grouping these rows belong to. A day's key is only
+   * Which person, days and grouping these rows belong to. A day's key is only
    * its date — the same string for every person and every month — so without
    * this, collapsing one person's Monday collapsed everybody's.
    */
@@ -418,9 +503,14 @@ const DetailTable = ({
   opened: Record<string, boolean>;
   onToggle: (seat: string, nextOpen: boolean) => void;
   locale?: string;
+  /** The time now, for counting a running timer as it goes. */
+  now: number;
+  /** Whether the reader is looking at their own hours. */
+  isSelf: boolean;
 }) => {
   const { t } = useTranslation();
   const groups = detail?.groups ?? [];
+  const total = (detail?.work_item_minutes ?? 0) + groups.reduce((sum, group) => sum + liveMinutes(group.rows, now), 0);
 
   const groupLabel = (row: THrWorklogGroup) => {
     if (grouping === "day") return formatDayLabel(row.first_day, locale);
@@ -456,8 +546,10 @@ const DetailTable = ({
                 showDay={grouping !== "day"}
                 // A day is a sliver of a month and the share says nothing there; for the rest it says which
                 // work item, project or week took the month.
-                shareOf={grouping === "day" ? 0 : (detail?.work_item_minutes ?? 0)}
+                shareOf={grouping === "day" ? 0 : total}
                 itemTotals={grouping === "work_item" ? detail?.work_item_totals?.[row.key] : undefined}
+                now={now}
+                isSelf={isSelf}
               />
             );
           })}
@@ -518,6 +610,8 @@ const GroupRows = ({
   showDay,
   shareOf,
   itemTotals,
+  now,
+  isSelf,
 }: {
   group: THrWorklogGroup;
   label: string;
@@ -530,8 +624,25 @@ const GroupRows = ({
   shareOf: number;
   /** What the work item has taken in all, whatever month and whoever logged it. */
   itemTotals?: THrWorkItemTotals;
+  now: number;
+  isSelf: boolean;
 }) => {
   const { t } = useTranslation();
+  const isRunning = group.rows.some((row) => row.is_running);
+  const minutes = group.minutes + liveMinutes(group.rows, now);
+  // The running timer belongs to this person, so its time so far is theirs and everybody's.
+  const runningSeconds = group.rows.reduce((total, row) => total + liveSeconds(row, now), 0);
+
+  const allTimeText = () => {
+    if (!itemTotals) return "";
+    const person = allTime(itemTotals.person_seconds + runningSeconds);
+    if (itemTotals.everyone_seconds === null)
+      return isSelf ? t("hr.detail.item_all_time_yours", { person }) : t("hr.detail.item_all_time_person", { person });
+    const everyone = allTime(itemTotals.everyone_seconds + runningSeconds);
+    return isSelf
+      ? t("hr.detail.item_all_time_you", { person, everyone })
+      : t("hr.detail.item_all_time", { person, everyone });
+  };
 
   return (
     <>
@@ -553,25 +664,25 @@ const GroupRows = ({
               {t("hr.detail.entry_count", { count: group.entries })}
             </span>
           </button>
-          {shareOf > 0 ? (
-            <span className="ml-2 text-13 text-tertiary">
-              {t("hr.detail.share", { percent: Math.round((group.minutes / shareOf) * 100) })}
+          {/* Said on the group, not only on its row: by work item or project the group starts closed. */}
+          {isRunning ? (
+            <span className="ml-2 inline-flex items-center gap-1 text-13 text-success-primary">
+              <Timer className="size-3.5" aria-hidden />
+              {t("hr.detail.timer_on")}
             </span>
           ) : null}
-          {itemTotals ? (
-            <div className="font-normal mt-0.5 pl-5 text-13 text-tertiary">
-              {itemTotals.everyone_seconds === null
-                ? t("hr.detail.item_all_time_person", { person: allTime(itemTotals.person_seconds) })
-                : t("hr.detail.item_all_time", {
-                    person: allTime(itemTotals.person_seconds),
-                    everyone: allTime(itemTotals.everyone_seconds),
-                  })}
-            </div>
+          {shareOf > 0 ? (
+            <span className="ml-2 text-13 text-tertiary">
+              {t("hr.detail.share", { percent: Math.round((minutes / shareOf) * 100) })}
+            </span>
           ) : null}
+          {itemTotals ? <div className="font-normal mt-0.5 pl-5 text-13 text-tertiary">{allTimeText()}</div> : null}
         </td>
-        <td className="px-4 py-2 text-right font-medium text-primary tabular-nums">{formatMinutes(group.minutes)}</td>
+        <td className="px-4 py-2 text-right font-medium text-primary tabular-nums">{formatMinutes(minutes)}</td>
       </tr>
-      {isOpen ? group.rows.map((row) => <EntryRow key={row.id} row={row} locale={locale} showDay={showDay} />) : null}
+      {isOpen
+        ? group.rows.map((row) => <EntryRow key={row.id} row={row} locale={locale} showDay={showDay} now={now} />)
+        : null}
     </>
   );
 };
@@ -595,7 +706,17 @@ const workItemLink = (row: THrWorklogRow) =>
     : null;
 
 /** One logged entry. */
-const EntryRow = ({ row, locale, showDay }: { row: THrWorklogRow; locale?: string; showDay: boolean }) => {
+const EntryRow = ({
+  row,
+  locale,
+  showDay,
+  now,
+}: {
+  row: THrWorklogRow;
+  locale?: string;
+  showDay: boolean;
+  now: number;
+}) => {
   const { t } = useTranslation();
   const duration = useRowDuration();
   const key =
@@ -613,7 +734,7 @@ const EntryRow = ({ row, locale, showDay }: { row: THrWorklogRow; locale?: strin
       <td className="px-4 py-2">
         <div className="flex items-center gap-2">
           {/*
-           * A new tab, like the rows of every work item list: this table's month, person and grouping
+           * A new tab, like the rows of every work item list: this table's days, person and grouping
            * are held on the screen, not in the address, so leaving it in place would lose them.
            */}
           {href ? (
@@ -630,7 +751,7 @@ const EntryRow = ({ row, locale, showDay }: { row: THrWorklogRow; locale?: strin
           )}
           {row.is_running ? (
             <Tooltip label={t("hr.detail.still_running")} side="top">
-              <Timer className="size-3.5 text-warning-primary" aria-label={t("hr.detail.still_running")} />
+              <Timer className="size-3.5 text-success-primary" aria-label={t("hr.detail.still_running")} />
             </Tooltip>
           ) : null}
           {row.gone ? (
@@ -651,7 +772,14 @@ const EntryRow = ({ row, locale, showDay }: { row: THrWorklogRow; locale?: strin
         ) : null}
       </td>
       <td className="px-4 py-2 text-tertiary">{row.note}</td>
-      <td className="px-4 py-2 text-right text-primary tabular-nums">{duration(row.seconds)}</td>
+      <td className="px-4 py-2 text-right text-primary tabular-nums">
+        {/* A running timer has no length yet; what it shows is how long it has run so far, and it keeps going. */}
+        {row.is_running ? (
+          <span className="text-success-primary">{formatMinutes(Math.floor(liveSeconds(row, now) / 60))}</span>
+        ) : (
+          duration(row.seconds)
+        )}
+      </td>
     </tr>
   );
 };

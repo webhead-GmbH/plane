@@ -84,7 +84,7 @@ Nothing, while it is running.
 
 - It adds nothing to **Work items**, nothing to **Worked**, and nothing to your **Balance**.
 - It becomes hours only when you stop it. That is the moment its length exists.
-- On "Hours in detail" a running timer is listed with the note "Still running — it has no length yet and counts nothing".
+- On "Hours in detail" a running timer is listed with a green clock and its time so far, which keeps going up until you stop it.
 - A month cannot be handed in while one of your timers is still running in it. **My time** says so: "A timer is still running on one of your work items, in this or another workspace. Stop it, then you can hand the month in."
 
 You can only have one timer running at a time. If you start a second one, the first is stopped for you at that moment and its time is recorded. Nothing warns you first, so if you were meant to keep the first one going, check it afterwards.

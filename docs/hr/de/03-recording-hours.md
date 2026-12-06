@@ -84,7 +84,7 @@ Nichts, solange er läuft.
 
 - Er trägt nichts zu **Arbeitselemente** bei, nichts zum **Ist** und nichts zu Ihrem **Saldo**.
 - Erst wenn Sie ihn stoppen, werden daraus Stunden. In diesem Moment entsteht seine Dauer.
-- Auf „Stunden im Detail“ steht ein laufender Timer mit dem Hinweis „Läuft noch — hat noch keine Dauer und zählt nicht“.
+- Auf „Stunden im Detail“ steht ein laufender Timer mit einer grünen Uhr und seiner bisherigen Zeit, die weiter steigt, bis Sie ihn stoppen.
 - Ein Monat lässt sich nicht einreichen, solange darin noch einer Ihrer Timer läuft. **Meine Zeit** sagt es so: „Auf einem Ihrer Arbeitselemente läuft noch ein Timer — in diesem oder einem anderen Workspace. Stoppen Sie ihn, dann können Sie den Monat einreichen.“
 
 Es kann immer nur ein Timer laufen. Wenn Sie einen zweiten starten, wird der erste in diesem Moment für Sie gestoppt und seine Zeit erfasst. Vorher warnt Sie nichts; wenn der erste eigentlich weiterlaufen sollte, prüfen Sie ihn hinterher.

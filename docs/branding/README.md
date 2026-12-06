@@ -4,15 +4,16 @@ This instance is run by webhead (<https://webhead.at/>) and carries its identity
 
 ## The identity
 
-| What              | Value                                                                                                                                                                  |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Name              | webhead (lower case)                                                                                                                                                   |
-| Mark              | Webbie, the robot: light grey body, black visor, green eyes (artwork from webhead.at), drawn on a `#101010` tile                                                       |
-| Wordmark          | "webhead" (the logo from webhead.at)                                                                                                                                   |
-| Green             | `#319B80`, from Webbie's eyes and webhead.at's buttons                                                                                                                 |
-| Dark              | `#101010`, webhead.at's background and theme colour                                                                                                                    |
-| Font              | Not used here. webhead.at sets "Just Sans" from a font file bought for that site; its licence does not cover shipping it in an open repository, so the app keeps Inter |
-| Operator, contact | webhead GmbH, Kärntner Ring 10/13, 1010 Wien, hello@webhead.at                                                                                                         |
+| What               | Value                                                                                                                                                                                                                                                                                   |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Name               | webhead (lower case)                                                                                                                                                                                                                                                                    |
+| Mark               | Webbie, the robot: light grey body, black visor, green eyes (artwork from webhead.at), drawn on a `#101010` tile                                                                                                                                                                        |
+| Favicon, app icons | Webbie as a stopwatch, drawn like the team avatars on webhead.at: the antenna is the crown, a green ring is a running timer. No background in a browser tab, `#101010` behind it on a home screen. webhead.at's own tab shows Webbie on a black disc, so the two need to look different |
+| Wordmark           | "webhead" (the logo from webhead.at)                                                                                                                                                                                                                                                    |
+| Green              | `#319B80`, from Webbie's eyes and webhead.at's buttons                                                                                                                                                                                                                                  |
+| Dark               | `#101010`, webhead.at's background and theme colour                                                                                                                                                                                                                                     |
+| Font               | Not used here. webhead.at sets "Just Sans" from a font file bought for that site; its licence does not cover shipping it in an open repository, so the app keeps Inter                                                                                                                  |
+| Operator, contact  | webhead GmbH, Kärntner Ring 10/13, 1010 Wien, hello@webhead.at                                                                                                                                                                                                                          |
 
 ## Where it lives
 

@@ -93,7 +93,7 @@ This is a small label that appears when you rest the pointer on a greyed-out **H
 
 **Why it happened.** A timer somewhere has been started and never stopped. A running timer has no length, so any total including it would be out of date the moment anybody read it.
 
-**What to do.** Find the timer and stop it. **Hours in detail** lists your month's hours and marks the ones that are still running with **Still running — it has no length yet and counts nothing**. Open that work item and stop the timer there. Then come back to **My time** and press **Hand in**.
+**What to do.** Find the timer and stop it. **Hours in detail** lists your month's hours and marks a timer that is still running with **Timer running**, in green. Open that work item and stop the timer there. Then come back to **My time** and press **Hand in**.
 
 The same sentence appears as a note beside your figures on **My time**, worded as **"A timer is still running on one of your work items, in this or another workspace. Stop it, then you can hand the month in."**
 
@@ -541,7 +541,7 @@ Some messages look like failures and are not.
 | **"This day has not happened yet."**                                                                                 | A day later in the month. It will fill in when it arrives.                                                                                                                        |
 | **"No absences recorded for this month."**                                                                           | Nobody in view was away. Step to another month, or clear the person filter.                                                                                                       |
 | **"No days for this year yet. Until they are added, every public holiday in it counts as an ordinary working day."** | The calendar has no days for that year. This one does matter — see the note below.                                                                                                |
-| **"No hours were recorded on a work item in this month. Check the month shown at the top."**                         | On **Hours in detail**. Nothing was logged against a work item, or you are looking at the wrong month.                                                                            |
+| **"No hours were recorded on a work item on these days. Check the dates shown at the top."**                         | On **Hours in detail**. Nothing was logged against a work item on those days, or you are looking at the wrong days.                                                               |
 | **"No starting balance has been recorded yet, so counting begins from zero."**                                       | Normal for anybody who started after the system did.                                                                                                                              |
 | **"No rate on record. A statement for this person will show hours and no amount."**                                  | No rate has been recorded. Only matters for the people who invoice their own hours.                                                                                               |
 | **"No rate on record for you yet, so this shows the hours only. Ask whoever looks after the team."**                 | The same, seen from your own **Before you invoice** panel.                                                                                                                        |
