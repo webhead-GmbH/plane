@@ -19,8 +19,14 @@ const BODY = "#e5e5e4";
 const LIMB = "#cececd";
 const EYE = "#319b80";
 
+/**
+ * The shoulder of the arm on the viewer's right, in the drawing's own units: a point inside the arm's upper
+ * end, which the arm turns around when it waves.
+ */
+const SHOULDER = { x: 558, y: 418 };
+
 /** Webbie without the shadow. The drawing is about 558 wide and 636 tall, from x=17 and y=0. */
-function Webbie({ eyeClassName }: { eyeClassName?: string }) {
+function Webbie({ eyeClassName, armClassName }: { eyeClassName?: string; armClassName?: string }) {
   return (
     <>
       <path
@@ -49,10 +55,16 @@ function Webbie({ eyeClassName }: { eyeClassName?: string }) {
         fill={LIMB}
         d="M134.61,465.08c32.36,56.05,34.17,115.59,4.04,132.98s-80.78-13.94-113.14-69.99-34.17-115.59-4.04-132.98c30.13-17.39,80.78,13.94,113.14,69.99"
       />
-      <path
-        fill={LIMB}
-        d="M457.91,465.42c-32.36,56.05-34.17,115.59-4.04,132.98s80.78-13.94,113.14-69.99,34.17-115.59,4.04-132.98c-30.13-17.39-80.78,13.94-113.14,69.99"
-      />
+      {/* Moved to the shoulder and back, so a rotation of the middle group turns the arm around the shoulder. */}
+      <g transform={`translate(${SHOULDER.x} ${SHOULDER.y})`}>
+        <g className={armClassName}>
+          <path
+            transform={`translate(${-SHOULDER.x} ${-SHOULDER.y})`}
+            fill={LIMB}
+            d="M457.91,465.42c-32.36,56.05-34.17,115.59-4.04,132.98s80.78-13.94,113.14-69.99,34.17-115.59,4.04-132.98c-30.13-17.39-80.78,13.94-113.14,69.99"
+          />
+        </g>
+      </g>
     </>
   );
 }
@@ -132,9 +144,13 @@ export function WebheadLockup({ width = "174", height = "40", className, ...prop
 }
 
 /**
- * The mark as a loading indicator: Webbie bobs a little and blinks. Plain SVG and CSS, so it needs no image
- * file, stays sharp at any size and looks the same in both themes. Nothing moves for people who ask their
- * system to reduce motion.
+ * The mark as a loading indicator: Webbie bobs a little and blinks, and half a second after it appears it
+ * raises its arm and waves once, as the robot on webhead.at does when the menu comes back. Plain SVG and CSS, so it
+ * needs no image file, stays sharp at any size and looks the same in both themes. Nothing moves for people
+ * who ask their system to reduce motion.
+ *
+ * The arm hangs down and to the left of its shoulder; turned back by 175° it points up and out, and the wave
+ * swings it between there and 150°, all inside the tile.
  */
 export function WebheadSpinner({ className }: { className?: string }) {
   return (
@@ -142,14 +158,20 @@ export function WebheadSpinner({ className }: { className?: string }) {
       <style>{`
         @keyframes whs-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
         @keyframes whs-blink { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.1); } }
+        @keyframes whs-wave {
+          0%, 100% { transform: rotate(0deg); }
+          18%, 42%, 66% { transform: rotate(-175deg); }
+          30%, 54% { transform: rotate(-150deg); }
+        }
         .whs-bob { animation: whs-bob 1.4s ease-in-out infinite; }
         .whs-eye { transform-box: fill-box; transform-origin: center; animation: whs-blink 2.8s ease-in-out infinite; }
-        @media (prefers-reduced-motion: reduce) { .whs-bob, .whs-eye { animation: none; } }
+        .whs-arm { animation: whs-wave 2s cubic-bezier(0.4, 0, 0.2, 1) 0.5s 1 both; }
+        @media (prefers-reduced-motion: reduce) { .whs-bob, .whs-eye, .whs-arm { animation: none; } }
       `}</style>
       <rect width="100" height="100" rx="22" fill={TILE} />
       <g className="whs-bob">
         <g transform={WEBBIE_IN_TILE}>
-          <Webbie eyeClassName="whs-eye" />
+          <Webbie eyeClassName="whs-eye" armClassName="whs-arm" />
         </g>
       </g>
     </svg>
