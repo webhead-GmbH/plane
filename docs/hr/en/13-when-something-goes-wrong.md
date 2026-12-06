@@ -291,10 +291,6 @@ Another reason already uses that **Code**, in capitals or in small letters: `URL
 
 **What to do.** Look down the **Code** column first. If the reason is already there but retired, press **Bring back** rather than adding it again. If it is there but wrong, press the pencil on it and correct it.
 
-### **"A reason needs a code."**
-
-The **Code** box was left empty while correcting a reason. Type one, or press **Cancel** to leave the reason as it was.
-
 ### A reason's switch was wrong, and absences are already filed under it
 
 Press the pencil on the reason in the **Reasons** dialog and correct the switch. The correction reaches every absence filed under the reason: the leave balances change at once, and open months are worked out again. Months already handed in, agreed or closed keep their figures until they are reopened. Do not retire the reason and add a new one: the absences under the old one would all have to be entered again.

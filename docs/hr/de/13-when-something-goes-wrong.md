@@ -291,10 +291,6 @@ Diesen **Code** hat schon ein anderer Grund, in Groß- oder Kleinbuchstaben: `UR
 
 **Was zu tun ist.** Schauen Sie zuerst die Spalte **Code** durch. Wenn der Grund schon da, aber deaktiviert ist, klicken Sie auf **Reaktivieren**, statt ihn noch einmal anzulegen. Ist er da, aber falsch, klicken Sie bei ihm auf den Stift und berichtigen Sie ihn.
 
-### **"A reason needs a code."**
-
-Beim Berichtigen eines Grundes wurde das Feld **Code** leer gelassen. Tragen Sie einen ein, oder klicken Sie auf **Abbrechen**, damit der Grund bleibt, wie er war.
-
 ### Ein Schalter eines Grundes war falsch, und es sind schon Abwesenheiten darunter erfasst
 
 Klicken Sie im Dialog **Gründe** beim Grund auf den Stift und berichtigen Sie den Schalter. Die Berichtigung erreicht jede Abwesenheit unter diesem Grund: Die Urlaubskonten ändern sich sofort, und offene Monate werden neu berechnet. Bereits abgegebene, genehmigte oder abgeschlossene Monate behalten ihre Zahlen, bis sie wieder geöffnet werden. Deaktivieren Sie den Grund nicht, um einen neuen anzulegen: Die Abwesenheiten unter dem alten müssten sonst alle neu erfasst werden.
