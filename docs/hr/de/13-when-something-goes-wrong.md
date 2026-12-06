@@ -93,7 +93,7 @@ Das ist ein kleiner Hinweis, der erscheint, wenn Sie mit dem Mauszeiger auf eine
 
 **Warum das passiert ist.** Irgendwo wurde ein Timer gestartet und nie gestoppt. Ein laufender Timer hat keine Dauer, deshalb wäre jede Summe, die ihn enthält, in dem Moment veraltet, in dem sie jemand liest.
 
-**Was zu tun ist.** Finden Sie den Timer und stoppen Sie ihn. **Stunden im Detail** listet die Stunden Ihres Monats auf und kennzeichnet die noch laufenden mit **Läuft noch — hat noch keine Dauer und zählt nicht**. Öffnen Sie dieses Arbeitselement und stoppen Sie den Timer dort. Kommen Sie dann zurück auf **Meine Zeit** und klicken Sie auf **Einreichen**.
+**Was zu tun ist.** Finden Sie den Timer und stoppen Sie ihn. **Stunden im Detail** listet die Stunden Ihres Monats auf und kennzeichnet einen noch laufenden Timer mit **Timer läuft**, in Grün. Öffnen Sie dieses Arbeitselement und stoppen Sie den Timer dort. Kommen Sie dann zurück auf **Meine Zeit** und klicken Sie auf **Einreichen**.
 
 Derselbe Satz erscheint, wortgleich, als Hinweis neben Ihren Zahlen auf **Meine Zeit**.
 

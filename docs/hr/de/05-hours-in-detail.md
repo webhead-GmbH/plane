@@ -1,6 +1,6 @@
 # Stunden im Detail
 
-Diese Seite ist für alle, die eine Monatszahl gesehen haben und wissen wollen, was dahintersteckt. **Stunden im Detail** ist die eine Ansicht, die die Stunden eines Monats Eintrag für Eintrag auflistet. Sie beantwortet Fragen wie „Der Monat sagt 132 Stunden — wofür?“, „Warum geht diese Spalte nicht auf?“, „Wo ist die Stunde hin, die ich am Dienstag erfasst habe?“ und „Was bedeutet diese durchgestrichene Zeile?“.
+Diese Seite ist für alle, die eine Monatszahl gesehen haben und wissen wollen, was dahintersteckt. **Stunden im Detail** ist die eine Ansicht, die Stunden Eintrag für Eintrag auflistet — für einen Monat, eine Woche, einen einzelnen Tag oder zwei beliebige Daten, die Sie wählen. Sie beantwortet Fragen wie „Der Monat sagt 132 Stunden — wofür?“, „Warum geht diese Spalte nicht auf?“, „Wo ist die Stunde hin, die ich am Dienstag erfasst habe?“ und „Was bedeutet diese durchgestrichene Zeile?“.
 
 Die Ansicht zeigt nur an. Sie ändert nichts, und nichts darin lässt sich bearbeiten, löschen oder irgendwohin senden.
 
@@ -25,7 +25,7 @@ Die Ansicht zeigt nur an. Sie ändert nichts, und nichts darin lässt sich bearb
 
 Ihr Monat besteht normalerweise aus einer Zahl pro Tag. Die sagt, wie viel — und sonst nichts.
 
-**Stunden im Detail** nimmt denselben Monat und listet jede Stunde auf, die hineingeflossen ist, eine Zeile je Eintrag. Diese Zeilen können Sie auf fünf Arten zusammenfassen: nach Tag, nach Arbeitspaket, nach Projekt, nach Woche oder nach Workspace. Unter der Haupttabelle stehen die Stunden, die zu gar keinem Arbeitspaket gehören: Besprechungen, Verwaltung, Schulungen, Reisezeit, Korrekturen.
+**Stunden im Detail** nimmt dieselben Stunden — den ganzen Monat oder nur heute, eine Woche oder beliebige Tage, die Sie wählen — und listet jede Stunde auf, die hineingeflossen ist, eine Zeile je Eintrag. Diese Zeilen können Sie auf fünf Arten zusammenfassen: nach Tag, nach Arbeitspaket, nach Projekt, nach Woche oder nach Workspace. Unter der Haupttabelle stehen die Stunden, die zu gar keinem Arbeitspaket gehören: Besprechungen, Verwaltung, Schulungen, Reisezeit, Korrekturen.
 
 Sie liest die Aufzeichnungen. Sie berechnet nichts neu und korrigiert nichts. Wenn Sie sie öffnen, kann sich dadurch nie eine Zahl ändern, die jemand anderer bereits gelesen hat.
 
@@ -47,47 +47,71 @@ Sie landen im laufenden Monat, bei Ihren eigenen Stunden, gruppiert nach **Tag**
 1. Öffnen Sie **Teamzeit** in der Seitenleiste.
 2. Oben in der Ansicht, rechts neben den Monatspfeilen, steht eine Reihe von fünf Links. **Stunden im Detail** ist der erste davon. Klicken Sie darauf.
 
-Sie landen im laufenden Monat, bei **Ihren eigenen** Stunden, gruppiert nach **Tag** — nicht bei der Person, die Sie sich gerade in **Teamzeit** angesehen haben, und auch nicht in dem Monat, den Sie dort offen hatten. Nichts wird mitgenommen. **Teamzeit** öffnet den Vormonat; diese Ansicht beginnt deshalb meist einen Monat später als die, aus der Sie gerade gekommen sind. Gehen Sie mit dem linken Pfeil zurück. Die Person wechseln Sie im ersten der beiden Felder rechts oben, das weiter unten beschrieben ist.
+Sie landen im laufenden Monat, bei **Ihren eigenen** Stunden, gruppiert nach **Tag** — nicht bei der Person, die Sie sich gerade in **Teamzeit** angesehen haben, und auch nicht in dem Monat, den Sie dort offen hatten. Nichts wird mitgenommen. **Teamzeit** öffnet den Vormonat; diese Ansicht beginnt deshalb meist einen Monat später als die, aus der Sie gerade gekommen sind. Gehen Sie mit dem linken Pfeil zurück. Die Person wechseln Sie im Feld rechts oben, in dem **Meine Stunden** steht; es ist weiter unten beschrieben.
 
 Ganz oben auf der Seite steht ein Pfad: **Teamzeit**, dann **Stunden im Detail**. Das Wort **Teamzeit** ist ein Link, und es wird allen angezeigt. Wenn Sie das Team nicht betreuen, klicken Sie nicht darauf: **Teamzeit** kann nur lesen, wer das Team betreut, und der Link führt zu einer Ansicht mit der Meldung **Sie haben keine Berechtigung für diese Ansicht**. Kommen Sie mit der Zurück-Schaltfläche Ihres Browsers wieder her, oder öffnen Sie **Meine Zeit** in der Seitenleiste.
 
 ## Die Bedienelemente oben
 
-Oben steht ein Monatsname mit je einem Pfeil links und rechts davon, und rechts stehen ein oder zwei schlichte Felder.
+Über den Zahlen stehen zwei Reihen von Bedienelementen.
 
-### Der Monat
+| Wo                   | Was dort steht                                                                                                                                                                         |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Erste Reihe, links   | Welche Tage: ein Feld, in dem beim Ankommen **Monat** steht, die Tage selbst zwischen zwei Pfeilen und eine Schaltfläche **Heute**                                                     |
+| Erste Reihe, rechts  | Nur wenn Sie das Team betreuen: ein Feld, in dem **Meine Stunden** steht und das festlegt, wessen Stunden angezeigt werden. Danach, für alle, die Schaltfläche **Als CSV exportieren** |
+| Zweite Reihe, links  | **Gruppieren nach**, gefolgt von fünf Schaltflächen                                                                                                                                    |
+| Zweite Reihe, rechts | Ein Suchfeld, in dem **Arbeitspakete und Notizen durchsuchen** steht, und, wenn die Stunden auf mehr als einem Projekt liegen, ein Feld, in dem **Alle Projekte** steht                |
 
-Der Monatsname steht zwischen den beiden Pfeilen und ist keine Schaltfläche — hineinschreiben können Sie nicht.
+### Welche Tage
 
-- Der linke Pfeil geht einen Monat zurück.
-- Der rechte Pfeil geht einen Monat vor.
+Das erste Feld legt fest, wie viel vom Kalender Sie ansehen.
 
-Keiner der beiden Pfeile hört je auf zu funktionieren. Sie können bis in einen Monat zurückgehen, in dem die Person noch gar nicht beschäftigt war, und in Monate vorgehen, die noch nicht stattgefunden haben. Beides sieht genau so aus wie ein Monat, in dem nichts erfasst wurde. Bevor Sie also melden, dass jemand im Jänner nichts erfasst hat, sehen Sie unter **Personen und ihre Bedingungen** nach, wann diese Person eingetreten ist.
+| Möglichkeit          | Was es zeigt                                               | Was die Pfeile tun          |
+| -------------------- | ---------------------------------------------------------- | --------------------------- |
+| **Tag**              | Einen Tag                                                  | Einen Tag vor oder zurück   |
+| **Woche**            | Montag bis Sonntag                                         | Eine Woche vor oder zurück  |
+| **Monat**            | Einen Kalendermonat. Damit kommen Sie an                   | Einen Monat vor oder zurück |
+| **Eigener Zeitraum** | Zwei beliebige Daten, die Sie wählen, beide eingeschlossen | Es gibt keine Pfeile        |
 
-Nachdem Sie auf einen Pfeil geklickt haben, ändert sich der Monatsname und die Tabelle wird neu geladen. Die alte Tabelle bleibt noch einen Moment stehen, bis die neue da ist. Das ist normal.
+Zwischen den Pfeilen stehen die Tage, auf denen Sie gerade sind, etwa **Fr., 4. Dez. 2026** bei einem Tag oder **30. Nov. – 6. Dez. 2026** bei einer Woche. Sie sind keine Schaltfläche — hineinschreiben können Sie nicht.
 
-### Die Felder rechts
+Wenn Sie das erste Feld umstellen, während der heutige Tag zu sehen ist, kommen Sie zum heutigen Tag, zur laufenden Woche oder zum laufenden Monat. Sonst kommen Sie zu dem Tag, der Woche oder dem Monat rund um den ersten Tag, den Sie angesehen haben; Sie bleiben also an derselben Stelle im Kalender.
 
-Neben diesen Feldern steht keine Beschriftung. Sie müssen wissen, was sie sind.
+**Heute** bringt Sie zurück zu dem Tag, der Woche oder dem Monat, in dem der heutige Tag liegt. Solange der heutige Tag schon zu sehen ist, ist die Schaltfläche ausgegraut.
 
-| Wer es sieht             | Welches Feld                                                                | Was es tut                                       |
-| ------------------------ | --------------------------------------------------------------------------- | ------------------------------------------------ |
-| Alle                     | Das Feld **Gruppieren nach** ganz rechts; beim Ankommen steht **Tag** darin | Legt fest, wie die Zeilen zusammengefasst werden |
-| Nur wer das Team betreut | Ein zweites Feld links daneben; beim Ankommen steht **Meine Stunden** darin | Legt fest, wessen Stunden angezeigt werden       |
+**Eigener Zeitraum** setzt anstelle der Pfeile zwei Datumsfelder, **Von** und **Bis**. Die beiden halten einander in der richtigen Reihenfolge: Wählen Sie bei **Von** ein Datum nach dem **Bis**, wandert **Bis** mit, und umgekehrt genauso; der Zeitraum kann also nie rückwärts laufen. Ein Datum zählt erst, wenn es vollständig ist — solange Sie noch an einer Jahreszahl tippen, wartet die Ansicht. Es kann höchstens ein Jahr auf einmal angezeigt werden. Wählen Sie einen längeren Zeitraum, sagt eine Zeile in einer Warnfarbe, welches Jahr angezeigt wird, zum Beispiel „Es kann höchstens ein Jahr auf einmal angezeigt werden, daher sehen Sie 1. Jan. 2025 bis 1. Jan. 2026.“
 
-Wenn Sie nur ein Feld sehen, sehen Sie Ihre eigenen Stunden, und es gibt keine Möglichkeit, die von jemand anderem anzusehen. Das ist richtig so und kein Fehler.
+Weder die Pfeile noch die Daten halten Sie je auf. Sie können zu Tagen zurückgehen, an denen die Person noch gar nicht beschäftigt war, und zu Tagen vorgehen, die noch nicht stattgefunden haben. Beides sieht genau so aus wie Tage, an denen nichts erfasst wurde. Bevor Sie also melden, dass jemand im Jänner nichts erfasst hat, sehen Sie unter **Personen und ihre Bedingungen** nach, wann diese Person eingetreten ist.
 
-Wenn Sie das Team betreuen, führt das erste Feld **Meine Stunden** auf und danach jede Person, für die ein Dienstverhältnis hinterlegt ist. Drei Dinge über diese Liste sollten Sie wissen:
+Nachdem Sie die Tage geändert haben, wird die Tabelle neu geladen. Die alte Tabelle bleibt noch einen Moment stehen, bis die neue da ist. Das ist normal.
+
+### Wessen Stunden
+
+Dieses Feld hat nur, wer das Team betreut. Daneben steht keine Beschriftung; beim Ankommen steht **Meine Stunden** darin. Wenn Sie es nicht sehen, sehen Sie Ihre eigenen Stunden, und es gibt keine Möglichkeit, die von jemand anderem anzusehen. Das ist richtig so und kein Fehler.
+
+Das Feld führt **Meine Stunden** auf und danach jede Person, für die ein Dienstverhältnis hinterlegt ist. Drei Dinge über diese Liste sollten Sie wissen:
 
 - Sie steht in der Reihenfolge, in der die Dienstverhältnisse angelegt wurden, das neueste zuerst. Sie ist **nicht** alphabetisch, und es gibt keine Suche. Bei acht oder zehn Personen lesen Sie die ganze Liste durch.
 - Ausgetretene Personen stehen weiterhin darin. Ihre abgeschlossenen Monate müssen ja lesbar bleiben.
 - Wenn die Liste nur **Meine Stunden** zeigt und sonst nichts, obwohl Sie wissen, dass es weitere Personen gibt, konnte die Liste nicht geladen werden. Laden Sie die Seite neu.
 
-Wenn Sie eine andere Person auswählen, wird die ganze Ansicht für diese Person neu geladen. Der Monat, in dem Sie waren, und die gewählte Gruppierung bleiben erhalten.
+Wenn Sie eine andere Person auswählen, wird die ganze Ansicht für diese Person neu geladen. Die Tage, die Gruppierung und die Suche bleiben erhalten. Das Projektfeld springt zurück auf **Alle Projekte**, weil die Stunden der nächsten Person auf anderen Projekten liegen.
+
+### Suche und Projekt
+
+Das Suchfeld durchsucht die Arbeitspakete und die Notizen. Tippen Sie und drücken Sie dann die Eingabetaste — während Sie tippen, sucht es nicht. Das Kreuz am Ende des Feldes leert es.
+
+Das Feld **Alle Projekte** schränkt die Ansicht auf ein Projekt ein. Es erscheint nur, wenn die Stunden auf mehr als einem Projekt liegen.
+
+Beide schränken alles auf einmal ein: Die vier Zahlen und die Gruppensummen gelten dann nur für die passenden Einträge, und unter den Zahlen steht die Zeile „Es wird nur angezeigt, was passt. Die Zahlen oben gelten für diese Einträge.“ mit einer Schaltfläche **Filter zurücksetzen** daneben, die alles zurückbringt.
+
+### Als CSV exportieren
+
+**Als CSV exportieren** speichert, was in der Ansicht steht — dieselbe Person und dieselben Tage, genauso eingeschränkt — als Datei, die sich in einer Tabellenkalkulation öffnen lässt. Die Datei ist nach den Tagen benannt: `hours-2026-12.csv` bei einem Monat, `hours-2026-12-04.csv` bei einem Tag, `hours-2026-11-30_2026-12-06.csv` bei allem anderen. Wenn es nichts zu speichern gibt, ist die Schaltfläche ausgegraut. Ein Timer, der noch läuft, steht ohne Dauer in der Datei.
 
 ## Die fünf Arten zu gruppieren
 
-Das Feld **Gruppieren nach** hat fünf Möglichkeiten, immer in dieser Reihenfolge.
+Auf **Gruppieren nach** folgen fünf Schaltflächen, immer in dieser Reihenfolge. Die gerade verwendete ist hervorgehoben.
 
 | Möglichkeit      | Die Zeilen werden zusammengefasst nach                        | Reihenfolge der Gruppen                | Anfangs offen oder zu |
 | ---------------- | ------------------------------------------------------------- | -------------------------------------- | --------------------- |
@@ -109,7 +133,7 @@ Welche Sie brauchen, hängt von der Frage ab:
 - „War die vorige Woche schwerer als die davor?“ — **Woche**
 - „Wie viel davon kam aus dem anderen Workspace?“ — **Workspace**
 
-Welche Gruppen offen und welche zu sind, merkt sich die Ansicht, solange Sie darauf bleiben, und zwar getrennt für jede Person, jeden Monat und jede Gruppierung. Beim Neuladen der Seite oder beim Wechsel auf eine andere Seite ist es vergessen.
+Welche Gruppen offen und welche zu sind, merkt sich die Ansicht, solange Sie darauf bleiben, und zwar getrennt für jede Person, jeden Zeitraum und jede Gruppierung. Beim Neuladen der Seite oder beim Wechsel auf eine andere Seite ist es vergessen.
 
 ## Die vier Zahlen
 
@@ -117,12 +141,12 @@ Welche Gruppen offen und welche zu sind, merkt sich die Ansicht, solange Sie dar
 
 ### 1. **Auf Arbeitspakete**
 
-Die Summe aller Stunden, die in diesem Monat auf ein Arbeitspaket erfasst wurden, in Stunden und Minuten. `132:06` bedeutet 132 Stunden und 6 Minuten.
+Die Summe aller Stunden, die an den angezeigten Tagen auf ein Arbeitspaket erfasst wurden, in Stunden und Minuten. `132:06` bedeutet 132 Stunden und 6 Minuten.
 
 - Sie zählt Stunden aus **jedem** Workspace und jedem Projekt mit, auch aus Projekten, in denen Sie kein Mitglied sind.
 - Sie zählt Stunden ohne Arbeitspaket **nicht** mit — die stehen in der nächsten Kachel.
 - Sie zählt bezahlte Abwesenheiten und Feiertage **nicht** mit.
-- Ein Timer, der noch läuft, zählt hier gar nichts. Er hat noch keine Dauer.
+- Ein Timer, der noch läuft, zählt mit seiner bisherigen Zeit, und die Zahl steigt weiter, solange er läuft.
 
 Sie wird nach genau derselben Regel berechnet wie der Monat selbst und lässt sich deshalb ohne Umrechnung mit **Meine Zeit** vergleichen. Es gibt eine Ausnahme, weiter unten unter [Ein Eintrag wurde gelöscht](#ein-eintrag-wurde-gelöscht) beschrieben.
 
@@ -138,13 +162,13 @@ Eine schlichte Anzahl, keine Dauer. Es ist die Zahl der Zeilen in der Haupttabel
 
 Sie wird leicht falsch gelesen, deshalb ganz genau:
 
-- Sie zählt jede Zeile der Haupttabelle, auch einen noch laufenden Timer (der keine Minuten zählt) und auch eine durchgestrichene Zeile für etwas, das inzwischen gelöscht wurde.
+- Sie zählt jede Zeile der Haupttabelle, auch einen noch laufenden Timer und auch eine durchgestrichene Zeile für etwas, das inzwischen gelöscht wurde.
 - Sie zählt **nichts** aus **Stunden ohne Arbeitspaket**.
 - Sie zählt Einträge, die der Monat gezählt hat und die nicht mehr auffindbar sind, **nicht** mit — siehe den zweiten Hinweis weiter unten.
 
 Sie ist also nicht „die Anzahl der Dinge auf dieser Seite“. Sie ist die Anzahl der Zeilen mit Arbeitspaketen.
 
-### 4. **Dieser Monat**
+### 4. **Dieser Monat** oder **Monate in diesem Zeitraum**
 
 Diese Kachel zeigt keine Dauer. Sie zeigt den Zustand des Monats als eines von fünf Wörtern, mit einer kurzen Zeile darunter, die sagt, ob sich die Stunden noch ändern können.
 
@@ -156,10 +180,23 @@ Diese Kachel zeigt keine Dauer. Sie zeigt den Zustand des Monats als eines von f
 | **Abgeschlossen**   | Der Monat ist fertig, und seine Zahlen sind in die Lohnverrechnung gegangen.                           | **Diese Stunden ändern sich nicht mehr**  |
 | **Wieder geöffnet** | Ein Monat, der abgeschlossen war und wieder geöffnet wurde, damit etwas korrigiert werden kann.        | **Diese Stunden können sich noch ändern** |
 
-Der Zustand entscheidet auch, woher die Zeilen kommen, und das ist wichtiger, als es aussieht:
+Wenn die angezeigten Tage über mehr als einen Monat reichen — eine Woche über ein Monatsende oder ein eigener Zeitraum —, heißt die Kachel stattdessen **Monate in diesem Zeitraum**, und sie nennt für jeden Monat ein eigenes Wort, weil jeder Monat für sich eingereicht und abgeschlossen wird. Aufeinanderfolgende Monate mit demselben Zustand werden nur einmal genannt, zum Beispiel:
+
+```
+Monate in diesem Zeitraum
+Okt. 2026         Nicht abgegeben
+Nov. 2026         Abgeschlossen
+Dez. 2026         Nicht abgegeben
+```
+
+Haben alle Monate denselben Zustand, zeigt die Kachel dieses eine Wort, mit den Monaten darunter, etwa **Abgeschlossen** und **Jan.–Okt. 2026**.
+
+Der Zustand entscheidet auch, woher die Zeilen kommen, und zwar Monat für Monat, und das ist wichtiger, als es aussieht:
 
 - **Nicht abgegeben** und **Wieder geöffnet**: Die Tabelle zeigt die Stunden so, wie sie **heute** stehen.
 - **Abgegeben**, **Genehmigt** und **Abgeschlossen**: Die Tabelle zeigt, was der Monat **gezählt** hat, als er zuletzt berechnet wurde. Was danach erfasst wurde, steht nicht darin.
+
+Tage über mehrere Monate folgen der Regel des jeweiligen Monats: Ein Zeitraum über einen abgeschlossenen November und einen offenen Dezember zeigt den November so, wie er gezählt wurde, und den Dezember so, wie er heute steht.
 
 Deshalb taucht eine Stunde, die Sie heute hinzufügen, nie in einem bereits eingereichten Monat auf, und deshalb kann ein eingereichter Monat Zeilen für Einträge zeigen, die später gelöscht wurden.
 
@@ -169,13 +206,15 @@ Was jeder Zustand für den ganzen Monat bedeutet und wie ein Monat von einem in 
 
 Unter den vier Kacheln können zwei kurze Zeilen erscheinen. Sie sind die beiden Dinge, die die Zahlen von sich aus nicht sagen können.
 
-### Ein Timer läuft noch
+### Ein Timer läuft
 
-> 1 Timer läuft noch und zählt deshalb noch nicht mit. Stoppen Sie ihn auf dem Arbeitspaket. Solange er läuft, lässt sich der Monat nicht einreichen.
+> Ein Timer läuft. Seine bisherige Zeit ist in den Zahlen hier enthalten und zählt weiter; stoppen Sie ihn auf dem Arbeitspaket, bevor der Monat eingereicht wird.
 
-Die Zeile erscheint, sobald mindestens ein Eintrag in diesem Monat noch keine Dauer hat; bei mehreren ändert sich der Wortlaut.
+Die Zeile erscheint, sobald mindestens ein Eintrag an den angezeigten Tagen ein Timer ist, der nicht gestoppt wurde.
 
-In der Tabelle steht bei diesem Timer eine kleine Uhr neben dem Namen, und **Dauer** zeigt in dieser Zeile `—`. Stoppen Sie ihn auf dem Arbeitspaket, zu dem er gehört, und kommen Sie dann zurück. Wie das geht, sagt „Stunden erfassen“.
+Seine bisherige Zeit steckt in jeder Zahl der Ansicht — in der Zeile, ihrer Gruppe, dem Anteil, den Kacheln — und steigt, solange er läuft. In der Tabelle steht bei seiner Gruppe **Timer läuft** in Grün, sodass Sie ihn auch bei zugeklappter Gruppe sehen, und die Zeile selbst hat eine kleine grüne Uhr neben dem Namen. Die Ansicht fragt jede Minute neu nach, solange ein Timer läuft; ein Timer, der anderswo gestoppt wurde, hört deshalb auch hier auf zu zählen.
+
+Solange ein Timer läuft, lässt sich der Monat nicht einreichen. Stoppen Sie ihn auf dem Arbeitspaket, zu dem er gehört. Wie das geht, sagt „Stunden erfassen“.
 
 ### Ein Eintrag wurde gelöscht
 
@@ -201,11 +240,14 @@ Jede Gruppe hat eine eigene Zeile. Darin stehen:
 - ein kleiner Pfeil, der nach unten zeigt, wenn die Gruppe offen ist, und nach rechts, wenn sie zu ist,
 - der Name der Gruppe,
 - dann die Anzahl der Zeilen darin, geschrieben als **· 12 Einträge** (oder **· 1 Eintrag**),
+- **Timer läuft**, in Grün, wenn eine ihrer Zeilen ein Timer ist, der noch läuft,
+- außer bei der Gruppierung nach **Tag** der Anteil der Gruppe an der Summe, geschrieben als **38 % der Summe**,
+- nur bei der Gruppierung nach **Arbeitspaket** eine zweite Zeile mit den Stunden dieses Arbeitspakets über die ganze Zeit, etwa „Auf diesem Arbeitspaket insgesamt: 12:40 von dieser Person, 31:05 von allen“. Bei Ihren eigenen Stunden steht dort **von Ihnen** statt **von dieser Person**, und wer das Team nicht betreut, sieht nur die eigene Zahl: „Ihre Zeit auf diesem Arbeitspaket insgesamt: 12:40“,
 - und ganz rechts die Summe der Gruppe.
 
-Klicken Sie irgendwo auf diese Zeile, um die Gruppe zu öffnen oder zu schließen.
+Klicken Sie auf den Namen der Gruppe, um sie zu öffnen oder zu schließen.
 
-Eine Tagesgruppe heißt zum Beispiel **Mo 2. März**. Beachten Sie: Sie trägt kein Jahr — welcher März gemeint ist, sagt Ihnen nur der Monatsname oben in der Ansicht. Eine Wochengruppe trägt ihr Jahr: **Woche ab 2. März 2026**.
+Eine Tagesgruppe heißt zum Beispiel **Mo 2. März**. Beachten Sie: Sie trägt kein Jahr — welcher März gemeint ist, sagen Ihnen nur die Tage oben in der Ansicht. Eine Wochengruppe trägt ihr Jahr: **Woche ab 2. März 2026**.
 
 Wenn ein Arbeitspaket, ein Projekt oder ein Workspace keinen Namen hat, heißt die Gruppe **Ohne Namen**.
 
@@ -226,7 +268,7 @@ Innerhalb einer Gruppe steht der neueste Eintrag oben.
 | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **· von Hand erfasst** in der Spalte **Wann**                                               | Der Eintrag wurde nachträglich eingetippt und nicht mit einem Timer gemessen.                                                                                                                                                                                                                                                                                                                                                            |
 | **· vom System beendet, muss korrigiert werden** in der Spalte **Wann**, in einer Warnfarbe | Der Timer wurde laufen gelassen, und das System hat ihn bei der längsten zulässigen Dauer beendet. Fahren Sie mit der Maus darüber, dann steht dort: „Dieser Timer lief weiter, deshalb hat das System ihn bei der längsten zulässigen Dauer beendet. Das ist eine Obergrenze, keine gearbeitete Zeit. Korrigieren Sie ihn auf dem Arbeitspaket, bevor der Monat eingereicht wird.“ Die Zahl daneben ist eine Obergrenze, keine Messung. |
-| Eine kleine Uhr neben dem Namen und `—` unter **Dauer**                                     | Der Timer läuft noch. Er hat noch keine Dauer und zählt nichts.                                                                                                                                                                                                                                                                                                                                                                          |
+| Eine kleine grüne Uhr neben dem Namen und unter **Dauer** eine Zeit, die weiter steigt      | Der Timer läuft noch. Fahren Sie mit der Maus über die Uhr, dann steht dort „Timer läuft — die bisherige Zeit ist mitgezählt und zählt weiter“. Seine bisherige Zeit steckt in jeder Zahl der Ansicht.                                                                                                                                                                                                                                   |
 | Die ganze Zeile ausgegraut und durchgestrichen, mit einem Warndreieck                       | Der Eintrag wurde gelöscht, nachdem der Monat ihn gezählt hat. Fahren Sie mit der Maus über das Dreieck, dann steht dort: „Dieser Eintrag wurde gelöscht, nachdem der Monat ihn gezählt hat. Seine Stunden stecken weiterhin in den Zahlen oben.“ Die Summe stimmt; die Zeile wird gezeigt, damit Sie sehen, warum.                                                                                                                      |
 | **Ohne Namen**, wo ein Name stehen sollte                                                   | Das Arbeitspaket hat keinen Namen.                                                                                                                                                                                                                                                                                                                                                                                                       |
 | **unter einer Minute** unter **Dauer**                                                      | Der Eintrag ist kürzer als eine halbe Minute. Er wird in Worten geschrieben statt als `0:00`, damit er nicht wie ein Fehler aussieht. Diese Sekunden zählen trotzdem für den Tag.                                                                                                                                                                                                                                                        |
@@ -239,7 +281,7 @@ Unter der Haupttabelle kommt, wenn es welche gibt, ein zweiter Abschnitt mit der
 
 > Besprechungen, Verwaltung, Schulungen, Reisen, Korrekturen — und Stunden, die von anderswo übernommen wurden. Auch sie zählen im Monat mit, stehen aber nicht in der Tabelle oben. Eine Korrektur mit Minus nimmt Stunden vom Monat weg.
 
-Gibt es in diesem Monat keine, fehlt der ganze Abschnitt. Eine Meldung dazu gibt es nicht. Bei den meisten Menschen ist das normal.
+Gibt es an den angezeigten Tagen keine, fehlt der ganze Abschnitt. Eine Meldung dazu gibt es nicht. Bei den meisten Menschen ist das normal.
 
 Die Spalten heißen hier **Wann**, **Was**, **Notiz**, **Dauer** — beachten Sie, dass **Wann** und **Was** umgekehrt stehen als in der Haupttabelle.
 
@@ -306,20 +348,20 @@ Bei Stunden ohne Arbeitspaket ist es anders: Sie tragen ein schlichtes Datum, da
 
 ## Was diese Ansicht nicht kann
 
-Einmal gesagt, spart es einen Nachmittag: **In dieser Ansicht lässt sich nichts aus dieser Ansicht heraus ändern.** Es gibt kein Bearbeiten, kein Löschen, keinen Export und keinen Druck. Der Schlüssel des Arbeitspakets, etwa `WEB-142`, ist einfacher Text und kein Link — Sie können von einer Zeile nicht zu dem Arbeitspaket springen, zu dem sie gehört.
+Einmal gesagt, spart es einen Nachmittag: **In dieser Ansicht lässt sich nichts aus dieser Ansicht heraus ändern.** Es gibt kein Bearbeiten, kein Löschen und keinen Druck; **Als CSV exportieren** speichert nur eine Kopie.
 
-Um eine Stunde zu korrigieren, die auf einem Arbeitspaket liegt, gehen Sie zu diesem Arbeitspaket und korrigieren sie dort in der Liste der erfassten Zeiten. Beginn, Ende und Notiz lassen sich dort an Ort und Stelle ändern. Wie das geht, erklärt „Stunden erfassen“.
+Um eine Stunde zu korrigieren, die auf einem Arbeitspaket liegt, gehen Sie zu diesem Arbeitspaket und korrigieren sie dort in der Liste der erfassten Zeiten. Schlüssel und Name des Arbeitspakets in einer Zeile, etwa `WEB-142`, öffnen es in einem neuen Tab, sodass diese Ansicht bleibt, wie sie war. Ein Arbeitspaket, das inzwischen gelöscht wurde, lässt sich nicht öffnen. Beginn, Ende und Notiz lassen sich dort an Ort und Stelle ändern. Wie das geht, erklärt „Stunden erfassen“.
 
 Eine Stunde in **Stunden ohne Arbeitspaket** verhält sich anders. Sie lässt sich überhaupt nicht ändern. Der einzige Weg, sie zu korrigieren, ist, sie zu entfernen und neu einzugeben.
 
 **Das Entfernen eines Eintrags lässt sich nicht rückgängig machen.** Es gibt kein Wiederherstellen und keinen Papierkorb, aus dem man ihn zurückholen könnte. Bevor Sie etwas entfernen, schreiben Sie den Tag, die Dauer, die Art und die Notiz auf, damit Sie sie richtig wieder eintippen können.
 
-**Wenn der Monat eingereicht, genehmigt oder abgeschlossen ist, lässt sich darin überhaupt nichts mehr ändern.** Sehen Sie auf die Kachel **Dieser Monat**. Steht dort **Diese Stunden ändern sich nicht mehr**, wird jeder Versuch, in diesem Monat etwas zu korrigieren, abgelehnt; die Meldung sagt Ihnen, dass Sie die Teamleitung bitten sollen, den Monat wieder zu öffnen. Das Wiederöffnen geschieht in **Teamzeit** und ist in „Der Monat, von offen bis abgeschlossen“ beschrieben. Versuchen Sie nicht, die Differenz auszugleichen, indem Sie die Stunden in einem späteren Monat eingeben — damit liegen sie für die Lohnverrechnung im falschen Monat.
+**Wenn der Monat eingereicht, genehmigt oder abgeschlossen ist, lässt sich darin überhaupt nichts mehr ändern.** Sehen Sie auf die Kachel **Dieser Monat** (**Monate in diesem Zeitraum**, wenn die Tage über mehrere Monate reichen). Steht dort **Diese Stunden ändern sich nicht mehr**, wird jeder Versuch, in diesem Monat etwas zu korrigieren, abgelehnt; die Meldung sagt Ihnen, dass Sie die Teamleitung bitten sollen, den Monat wieder zu öffnen. Das Wiederöffnen geschieht in **Teamzeit** und ist in „Der Monat, von offen bis abgeschlossen“ beschrieben. Versuchen Sie nicht, die Differenz auszugleichen, indem Sie die Stunden in einem späteren Monat eingeben — damit liegen sie für die Lohnverrechnung im falschen Monat.
 
 Zwei weitere Dinge hat diese Ansicht nicht:
 
-- Der Monat, die Person und die Gruppierung stehen **nicht** in der Adresszeile. Wenn Sie jemandem den Link schicken, schicken Sie ihm nicht das, was Sie gerade ansehen — er bekommt den laufenden Monat, seine eigenen Stunden, gruppiert nach **Tag**. Sagen Sie ihm in Worten, welchen Monat und welche Gruppierung er wählen soll.
-- Es gibt keine Suche, keinen Filter und kein Sortieren nach Spalten.
+- Die Tage, die Person, die Gruppierung, die Suche und das Projekt stehen **nicht** in der Adresszeile. Wenn Sie jemandem den Link schicken, schicken Sie ihm nicht das, was Sie gerade ansehen — er bekommt den laufenden Monat, seine eigenen Stunden, gruppiert nach **Tag**. Sagen Sie ihm in Worten, welche Tage und welche Gruppierung er wählen soll.
+- Es gibt kein Sortieren nach Spalten.
 
 ## Ein ganzer Monat durchgerechnet
 
@@ -376,15 +418,16 @@ Di  3. März  Korrektur            Doppelt erfasst am 2. März     -0:30
 
 ## Meldungen statt einer Tabelle
 
-| Was Sie sehen                                                                                                                                                                                   | Was es bedeutet                                                                                                                                                                    | Was zu tun ist                                                                                                                                                                                                                |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Zwei graue Blöcke und kein Text                                                                                                                                                                 | Die Ansicht lädt noch, nur beim ersten Mal.                                                                                                                                        | Einen Moment warten.                                                                                                                                                                                                          |
-| **In diesem Monat wurden keine Stunden auf ein Arbeitspaket erfasst. Prüfen Sie den Monat, der oben angezeigt wird.**                                                                           | Im Monat, in dem Sie sind, wurde nichts auf ein Arbeitspaket erfasst. Es kann ein Monat sein, der vor dem Eintritt der Person liegt, oder einer, der noch nicht stattgefunden hat. | Prüfen Sie den Monatsnamen oben. Bei den Stunden einer anderen Person prüfen Sie deren Eintrittsdatum unter **Personen und ihre Bedingungen**. Die vier Kacheln und **Stunden ohne Arbeitspaket** werden weiterhin angezeigt. |
-| **Hier ist kein Dienstverhältnis hinterlegt** und „Ihre Stunden werden noch nicht erfasst. Wenn sie erfasst werden sollen, bitten Sie die Teamleitung, ein Dienstverhältnis für Sie anzulegen.“ | Für die angemeldete Person ist kein Dienstverhältnis in Verwendung. Das sieht auch, wer das Unternehmen verlassen hat.                                                             | Wenden Sie sich an die Teamleitung.                                                                                                                                                                                           |
-| **Sie haben keine Berechtigung für diese Ansicht**                                                                                                                                              | Meist kommt man dorthin, indem man ganz oben dem Link **Teamzeit** folgt, ohne das Team zu betreuen.                                                                               | Gehen Sie mit der Zurück-Schaltfläche des Browsers zurück. Ihren eigenen Monat finden Sie unter **Meine Zeit**. Diese Meldung hat keine Schaltfläche **Erneut versuchen**, weil ein neuer Versuch ebenfalls abgelehnt würde.  |
-| **Das konnte nicht geladen werden**, mit einer Schaltfläche **Erneut versuchen**                                                                                                                | Unterwegs ist etwas schiefgegangen — das Netz oder der Server.                                                                                                                     | Klicken Sie auf **Erneut versuchen**. Wenn es bleibt, sagen Sie der Teamleitung Bescheid.                                                                                                                                     |
-| **Wählen Sie zuerst jemanden aus der Liste**                                                                                                                                                    | Sie betreuen das Team, haben aber keine eigenen Stunden — meist trifft das auf die Person zu, die die Installation verwaltet.                                                      | Wählen Sie im ersten Feld rechts oben eine Person.                                                                                                                                                                            |
-| Der Abschnitt **Stunden ohne Arbeitspaket** fehlt ganz                                                                                                                                          | In diesem Monat gab es keine.                                                                                                                                                      | Nichts. Das ist normal.                                                                                                                                                                                                       |
+| Was Sie sehen                                                                                                                                                                                   | Was es bedeutet                                                                                                                                                                    | Was zu tun ist                                                                                                                                                                                                               |
+| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Zwei graue Blöcke und kein Text                                                                                                                                                                 | Die Ansicht lädt noch, nur beim ersten Mal.                                                                                                                                        | Einen Moment warten.                                                                                                                                                                                                         |
+| **An diesen Tagen wurden keine Stunden auf ein Arbeitspaket erfasst. Prüfen Sie die Daten, die oben angezeigt werden.**                                                                         | An den Tagen, auf denen Sie sind, wurde nichts auf ein Arbeitspaket erfasst. Sie können vor dem Eintritt der Person liegen, oder es sind Tage, die noch nicht stattgefunden haben. | Prüfen Sie die Tage oben. Bei den Stunden einer anderen Person prüfen Sie deren Eintrittsdatum unter **Personen und ihre Bedingungen**. Die vier Kacheln und **Stunden ohne Arbeitspaket** werden weiterhin angezeigt.       |
+| **Dazu passt kein Eintrag.**                                                                                                                                                                    | Die Suche oder das Projektfeld lässt nichts zum Anzeigen übrig.                                                                                                                    | Klicken Sie unter den Zahlen auf **Filter zurücksetzen**, oder suchen Sie nach etwas anderem.                                                                                                                                |
+| **Hier ist kein Dienstverhältnis hinterlegt** und „Ihre Stunden werden noch nicht erfasst. Wenn sie erfasst werden sollen, bitten Sie die Teamleitung, ein Dienstverhältnis für Sie anzulegen.“ | Für die angemeldete Person ist kein Dienstverhältnis in Verwendung. Das sieht auch, wer das Unternehmen verlassen hat.                                                             | Wenden Sie sich an die Teamleitung.                                                                                                                                                                                          |
+| **Sie haben keine Berechtigung für diese Ansicht**                                                                                                                                              | Meist kommt man dorthin, indem man ganz oben dem Link **Teamzeit** folgt, ohne das Team zu betreuen.                                                                               | Gehen Sie mit der Zurück-Schaltfläche des Browsers zurück. Ihren eigenen Monat finden Sie unter **Meine Zeit**. Diese Meldung hat keine Schaltfläche **Erneut versuchen**, weil ein neuer Versuch ebenfalls abgelehnt würde. |
+| **Das konnte nicht geladen werden**, mit einer Schaltfläche **Erneut versuchen**                                                                                                                | Unterwegs ist etwas schiefgegangen — das Netz oder der Server.                                                                                                                     | Klicken Sie auf **Erneut versuchen**. Wenn es bleibt, sagen Sie der Teamleitung Bescheid.                                                                                                                                    |
+| **Wählen Sie zuerst jemanden aus der Liste**                                                                                                                                                    | Sie betreuen das Team, haben aber keine eigenen Stunden — meist trifft das auf die Person zu, die die Installation verwaltet.                                                      | Wählen Sie im ersten Feld rechts oben eine Person.                                                                                                                                                                           |
+| Der Abschnitt **Stunden ohne Arbeitspaket** fehlt ganz                                                                                                                                          | An diesen Tagen gab es keine.                                                                                                                                                      | Nichts. Das ist normal.                                                                                                                                                                                                      |
 
 Wenn die Tabelle stehen bleibt, aber veraltet wirkt, wechseln Sie aus dem Browser-Tab hinaus und wieder hinein; die Ansicht lädt beim Zurückkommen still neu.
 

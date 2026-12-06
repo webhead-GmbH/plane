@@ -93,7 +93,7 @@ This is a small label that appears when you rest the pointer on a greyed-out **H
 
 **Why it happened.** A timer somewhere has been started and never stopped. A running timer has no length, so any total including it would be out of date the moment anybody read it.
 
-**What to do.** Find the timer and stop it. **Hours in detail** lists your month's hours and marks the ones that are still running with **Still running — it has no length yet and counts nothing**. Open that work item and stop the timer there. Then come back to **My time** and press **Hand in**.
+**What to do.** Find the timer and stop it. **Hours in detail** lists your month's hours and marks a timer that is still running with **Timer running**, in green. Open that work item and stop the timer there. Then come back to **My time** and press **Hand in**.
 
 The same sentence appears as a note beside your figures on **My time**, worded as **"A timer is still running on one of your work items, in this or another workspace. Stop it, then you can hand the month in."**
 

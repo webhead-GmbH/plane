@@ -1,6 +1,6 @@
 # Hours in detail
 
-This page is for anybody who has looked at a monthly figure and wanted to know what is behind it. **Hours in detail** is the one screen that lists a month's hours entry by entry. It answers questions like "the month says 132 hours, on what?", "why does this column not add up?", "where did the hour I logged on Tuesday go?" and "what does that struck-through line mean?".
+This page is for anybody who has looked at a monthly figure and wanted to know what is behind it. **Hours in detail** is the one screen that lists hours entry by entry — for a month, a week, a single day or any two dates you pick. It answers questions like "the month says 132 hours, on what?", "why does this column not add up?", "where did the hour I logged on Tuesday go?" and "what does that struck-through line mean?".
 
 The screen only shows. It changes nothing, and nothing on it can be edited, deleted or sent anywhere.
 
@@ -25,7 +25,7 @@ The screen only shows. It changes nothing, and nothing on it can be edited, dele
 
 Your month is normally one number a day. That says how much, and nothing else.
 
-**Hours in detail** takes the same month and lists every hour that went into it, one line per entry, and lets you gather those lines five different ways: by day, by work item, by project, by week or by workspace. Underneath the main table it lists the hours that belong to no work item at all — meetings, admin, training, travel, corrections.
+**Hours in detail** takes the same hours — the whole month, or only today, one week or any dates you choose — and lists every hour that went into them, one line per entry, and lets you gather those lines five different ways: by day, by work item, by project, by week or by workspace. Underneath the main table it lists the hours that belong to no work item at all — meetings, admin, training, travel, corrections.
 
 It reads the records. It does not rebuild anything and it does not correct anything. Opening it can never change a figure somebody else has already read.
 
@@ -47,47 +47,71 @@ You land on the current month, your own hours, grouped by **Day**.
 1. Open **Team time** from the sidebar.
 2. At the top of the screen, to the right of the month arrows, there is a row of five links. **Hours in detail** is the first of them. Press it.
 
-You land on the current month, **your own** hours, grouped by **Day** — not on whoever you were looking at on **Team time**, and not on the month you were looking at either. Nothing is carried across. **Team time** opens on last month, so this screen usually starts a month later than the one you just left; step back with the left arrow. Change the person with the first of the two boxes at the top right, described below.
+You land on the current month, **your own** hours, grouped by **Day** — not on whoever you were looking at on **Team time**, and not on the month you were looking at either. Nothing is carried across. **Team time** opens on last month, so this screen usually starts a month later than the one you just left; step back with the left arrow. Change the person with the box reading **My hours** at the top right, described below.
 
 At the very top of the page there is a trail reading **Team time** then **Hours in detail**. The words **Team time** are a link, and they are shown to everybody. If you do not look after the team, do not press them: **Team time** is only readable by whoever does, and following the link gets you a screen saying **This is not yours to see**. Use your browser's back button to return, or open **My time** from the sidebar.
 
 ## The controls at the top
 
-Across the top there is a month name with an arrow either side of it, and one or two plain boxes on the right.
+There are two rows of controls above the figures.
 
-### The month
+| Where             | What is there                                                                                                                                             |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| First row, left   | Which days: a box reading **Month** when you arrive, the days themselves between two arrows, and a **Today** button                                       |
+| First row, right  | Only for somebody who looks after the team, a box reading **My hours** that chooses whose hours are shown. Then, for everybody, the **Export CSV** button |
+| Second row, left  | **Group by**, followed by five buttons                                                                                                                    |
+| Second row, right | A search box reading **Search work items and notes**, and, when the hours are on more than one project, a box reading **All projects**                    |
 
-The month name sits between the two arrows and is not a button — you cannot type in it.
+### Which days
 
-- The left arrow steps back one month.
-- The right arrow steps forward one month.
+The first box chooses how much of the calendar you look at.
 
-Neither arrow ever stops working. You can step back to a month before the person was even employed, and forward into months that have not happened yet. Both look exactly like a month in which nothing was recorded. So before you report that somebody logged nothing in January, check on **People and their terms** when they started.
+| Option           | What it shows                                  | What the arrows do  |
+| ---------------- | ---------------------------------------------- | ------------------- |
+| **Day**          | One day                                        | Step one day        |
+| **Week**         | Monday to Sunday                               | Step one week       |
+| **Month**        | One calendar month. This is what you arrive on | Step one month      |
+| **Custom range** | Any two dates you pick, both included          | There are no arrows |
 
-After you press an arrow, the month name changes and the table refreshes. The old table stays on screen for a moment until the new one arrives. That is normal.
+Between the arrows are the days you are on, such as **Fri 4 Dec 2026** for a day or **30 Nov – 6 Dec 2026** for a week. They are not a button — you cannot type in them.
 
-### The boxes on the right
+Changing the first box while today is on screen takes you to today's day, week or month. Otherwise it takes you to the day, week or month around the first day you were looking at, so you stay where you were in the calendar.
 
-There is no writing next to these boxes. You have to know what they are.
+**Today** takes you back to the day, week or month that holds today. It is greyed out while today is already on screen.
 
-| Who sees it                            | Which box                                                               | What it does                       |
-| -------------------------------------- | ----------------------------------------------------------------------- | ---------------------------------- |
-| Everybody                              | The **Group by** box, on the far right, reading **Day** when you arrive | Chooses how the lines are gathered |
-| Only somebody who looks after the team | A second box to the left of it, reading **My hours** when you arrive    | Chooses whose hours are shown      |
+**Custom range** puts two date boxes in place of the arrows, **From** and **To**. The two hold each other in order: pick a **From** after the **To** and the **To** moves with it, and the other way round, so the range can never run backwards. A date counts only once it is whole — while you are still typing a year, the screen waits. Up to a year can be shown at once. Pick a longer range and a line in a warning colour says which year is shown, for example "Up to a year can be shown at once, so this shows 1 Jan 2025 to 1 Jan 2026."
 
-If you see only one box, you are looking at your own hours and there is no way to look at anybody else's. That is correct, not a fault.
+Neither the arrows nor the dates ever stop you. You can go back to days before the person was even employed, and forward into days that have not happened yet. Both look exactly like days on which nothing was recorded. So before you report that somebody logged nothing in January, check on **People and their terms** when they started.
 
-If you look after the team, the first box lists **My hours** and then every person with an employment record. Three things about that list are worth knowing:
+After you change the days, the table refreshes. The old table stays on screen for a moment until the new one arrives. That is normal.
+
+### Whose hours
+
+Only somebody who looks after the team has this box. There is no writing next to it; it reads **My hours** when you arrive. If you do not see it, you are looking at your own hours and there is no way to look at anybody else's. That is correct, not a fault.
+
+The box lists **My hours** and then every person with an employment record. Three things about that list are worth knowing:
 
 - It is in the order the records were created, newest first. It is **not** alphabetical, and there is no search. With eight or ten people, read the whole list.
 - People who have left are still in it. Their closed months still have to be readable.
 - If the list shows **My hours** and nothing else, and you know there are other people, the list failed to load. Reload the page.
 
-Picking a different person reloads the whole screen for that person. The month you were on and the grouping you chose are kept.
+Picking a different person reloads the whole screen for that person. The days, the grouping and the search are kept. The project box goes back to **All projects**, because the next person's hours are on other projects.
+
+### Search and project
+
+The search box looks through the work items and the notes. Type, then press Enter — it does not search while you type. The cross at the end of the box empties it.
+
+The **All projects** box narrows the screen to one project. It appears only when the hours are on more than one project.
+
+Either one narrows everything at once: the four figures and the group totals are then for the matching entries only, and a line under the figures says "Showing only what matches. The figures above are for those entries." with a **Clear filters** button beside it that brings everything back.
+
+### Export CSV
+
+**Export CSV** saves what is on screen — the same person and days, narrowed the same way — as a file that opens in a spreadsheet. The file is named after the days: `hours-2026-12.csv` for a month, `hours-2026-12-04.csv` for one day, `hours-2026-11-30_2026-12-06.csv` for anything else. The button is greyed out when there is nothing to save. A timer that is still running is in the file without a length.
 
 ## The five ways of grouping
 
-The **Group by** box has five options, always in this order.
+**Group by** is followed by five buttons, always in this order. The one in use is highlighted.
 
 | Option        | The lines are gathered by                     | Order of the groups            | Open or closed to start with |
 | ------------- | --------------------------------------------- | ------------------------------ | ---------------------------- |
@@ -109,7 +133,7 @@ Which one you want depends on the question:
 - "Was last week heavier than the one before?" — **Week**
 - "How much of this came from the other workspace?" — **Workspace**
 
-Opening and closing groups is remembered while you stay on the screen, separately for each person, each month and each grouping. It is forgotten when you reload the page or go somewhere else.
+Opening and closing groups is remembered while you stay on the screen, separately for each person, each stretch of days and each grouping. It is forgotten when you reload the page or go somewhere else.
 
 ## The four figures
 
@@ -117,12 +141,12 @@ Four cards sit above the table.
 
 ### 1. **On work items**
 
-The total of every hour logged against a work item in this month, as hours and minutes. `132:06` means 132 hours and 6 minutes.
+The total of every hour logged against a work item on the days shown, as hours and minutes. `132:06` means 132 hours and 6 minutes.
 
 - It counts hours logged in **every** workspace and every project, including projects you are not a member of.
 - It does **not** count hours with no work item — those are the next card.
 - It does **not** count paid time off or public holidays.
-- A timer that is still running counts nothing at all here. It has no length yet.
+- A timer that is still running counts with its time so far, and the figure goes on rising while it runs.
 
 It is worked out by exactly the same rule the month itself uses, so it can be compared with **My time** without allowing for any difference. There is one exception, described under [An entry has been deleted](#an-entry-has-been-deleted) below.
 
@@ -138,13 +162,13 @@ A plain count, not a length. It is the number of lines the main table holds.
 
 It is easy to misread, so precisely:
 
-- It counts every line in the main table, including a timer still running (which counts no minutes) and including a struck-through line for something that has since been deleted.
+- It counts every line in the main table, including a timer still running and including a struck-through line for something that has since been deleted.
 - It does **not** count anything in **Hours with no work item**.
 - It does **not** count entries the month recorded that can no longer be found — see the second note below.
 
 So it is not "the number of things on this page". It is the number of work-item lines.
 
-### 4. **This month**
+### 4. **This month**, or **Months in this period**
 
 This card does not show a length. It shows the month's own state as one of five words, with a short line underneath saying whether the hours can still change.
 
@@ -156,10 +180,23 @@ This card does not show a length. It shows the month's own state as one of five 
 | **Closed**        | The month is finished and its figures have gone to payroll.                                | **These hours can no longer change** |
 | **Reopened**      | A month that had been closed and was put back so something could be corrected.             | **These hours can still change**     |
 
-The state also decides where the lines come from, and this matters more than it looks:
+When the days shown run across more than one month — a week over a month's end, or a custom range — the card is called **Months in this period** instead, and it gives every month its own word, because each month is handed in and closed on its own. Months in a row that stand the same way are said once, for example:
+
+```
+Months in this period
+Oct 2026          Not handed in
+Nov 2026          Closed
+Dec 2026          Not handed in
+```
+
+When every month stands the same way, the card shows that one word, with the months underneath it, such as **Closed** and **Jan – Oct 2026**.
+
+The state also decides where the lines come from, month by month, and this matters more than it looks:
 
 - **Not handed in** and **Reopened**: the table shows the hours as they stand **today**.
 - **Handed in**, **Agreed** and **Closed**: the table shows what the month **counted** when it stopped being rebuilt. Nothing recorded afterwards appears in it.
+
+Days across several months follow each month's own rule, so a range over a closed November and an open December shows November as it was counted and December as it stands today.
 
 That is why an hour you add today never turns up in a month that has been handed in, and why a month that has been handed in can show lines for entries that were later deleted.
 
@@ -169,13 +206,15 @@ What each state means for the month as a whole, and how a month moves between th
 
 Two short lines can appear under the four cards. They are the two things the figures cannot say on their own.
 
-### A timer is still running
+### A timer is running
 
-> 1 timer is still running, so it counts nothing yet. Stop it on the work item. The month cannot be handed in while it runs.
+> A timer is running. Its time so far is counted in the figures here and keeps counting; stop it on the work item before the month is handed in.
 
-The line appears whenever at least one entry in this month has no length yet, and the wording changes for more than one.
+The line appears whenever at least one entry on the days shown is a timer that has not been stopped.
 
-The timer is shown in the table with a small clock beside the name, and **How long** for that line reads `—`. Stop it on the work item it belongs to, then come back. "Recording hours" says how.
+Its time so far is in every figure on the screen — the line, its group, the share, the cards — and goes up as it runs. In the table its group says **Timer running** in green, so you see it even when the group is closed, and the line itself has a small green clock beside the name. The screen asks again every minute while a timer runs, so a timer stopped somewhere else stops counting here too.
+
+The month cannot be handed in while a timer runs. Stop it on the work item it belongs to. "Recording hours" says how.
 
 ### An entry has been deleted
 
@@ -201,11 +240,14 @@ Every group has a line of its own. It reads:
 - a small arrow, pointing down when the group is open and right when it is closed,
 - the name of the group,
 - then the number of lines in it, written as **· 12 entries** (or **· 1 entry**),
+- **Timer running**, in green, when one of its lines is a timer that is still running,
+- except when grouped by **Day**, the group's share of the total, written as **38% of the total**,
+- grouped by **Work item** only, a second line with that work item's hours of all time, such as "On this work item in all: 12:40 by this person, 31:05 by everyone". On your own hours it says **by you** instead of **by this person**, and somebody who does not look after the team sees only their own figure: "Your time on this work item in all: 12:40",
 - and on the far right, the group's total.
 
-Press anywhere on that line to open or close the group.
+Press the group's name to open or close it.
 
-A day group is named like **Mon 2 Mar**. Note it carries no year — only the month name at the top of the screen tells you which March. A week group carries its year: **Week of 2 Mar 2026**.
+A day group is named like **Mon 2 Mar**. Note it carries no year — only the days at the top of the screen tell you which March. A week group carries its year: **Week of 2 Mar 2026**.
 
 If a work item, project or workspace has no name on it, the group is called **Not named**.
 
@@ -226,7 +268,7 @@ Within a group the newest entry is at the top.
 | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **· added by hand** in the **When** column                                                | The entry was typed in afterwards rather than timed with a timer.                                                                                                                                                                                                                                                                                            |
 | **· stopped by the system, needs correcting** in the **When** column, in a warning colour | The timer was left running and the system stopped it at the longest time it allows. Hover it and it says: "This timer was left running, so the system stopped it at the longest time it allows. That is a limit, not time that was worked. Correct it on the work item before the month is handed in." The figure beside it is a ceiling, not a measurement. |
-| A small clock beside the name, and `—` under **How long**                                 | The timer is still running. It has no length yet and counts nothing.                                                                                                                                                                                                                                                                                         |
+| A small green clock beside the name, and under **How long** a time that keeps going up    | The timer is still running. Hover the clock and it says "Timer running — its time so far is counted and keeps counting". Its time so far is in every figure on the screen.                                                                                                                                                                                   |
 | The whole line greyed out and struck through, with a warning triangle                     | The entry was deleted after the month counted it. Hover the triangle and it says: "This entry was deleted after the month counted it. Its hours are still in the figures above." The total is right; the line is shown so you can see why.                                                                                                                   |
 | **Not named** where a name should be                                                      | The work item has no name on it.                                                                                                                                                                                                                                                                                                                             |
 | **under a minute** under **How long**                                                     | The entry is shorter than half a minute. It is written in words rather than as `0:00`, so it does not read as a mistake. Those seconds still count towards the day.                                                                                                                                                                                          |
@@ -239,7 +281,7 @@ Below the main table, when there are any, comes a second section headed **Hours 
 
 > Meetings, administration, training, travel, corrections — and hours brought in from somewhere else. They count in the month too, but they are not in the table above. A correction with a minus sign takes hours off the month.
 
-If there are none this month, the whole section is missing. There is no empty message for it. That is normal for most people.
+If there are none on the days shown, the whole section is missing. There is no empty message for it. That is normal for most people.
 
 The columns here are **When**, **What**, **Note**, **How long** — note that **When** and **What** are the other way round from the main table.
 
@@ -306,20 +348,20 @@ Hours with no work item are different: they carry a plain date that somebody typ
 
 ## What this screen cannot do
 
-Say this once and it saves an afternoon: **nothing on this screen can be changed from this screen.** There is no edit, no delete, no export and no print. The work item key, such as `WEB-142`, is plain text and not a link — you cannot jump from a line to the work item it belongs to.
+Say this once and it saves an afternoon: **nothing on this screen can be changed from this screen.** There is no edit, no delete and no print; **Export CSV** only saves a copy.
 
-To correct an hour that is on a work item, go to that work item and correct it in the list of logged time there. Its start, its end and its note can all be changed in place. "Recording hours" explains how.
+To correct an hour that is on a work item, go to that work item and correct it in the list of logged time there. The work item's key and name on a line, such as `WEB-142`, open it in a new tab, so this screen stays as it was. A work item that has since been deleted has nothing to open. Its start, its end and its note can all be changed in place. "Recording hours" explains how.
 
 An hour in **Hours with no work item** works differently. It cannot be changed at all. The only way to correct one is to remove it and enter it again.
 
 **Removing an entry cannot be undone.** There is no restore and no bin to fetch it back from. Before you remove anything, write down the day, the length, the category and the note, so you can type it back correctly.
 
-**If the month has been handed in, agreed or closed, nothing in it can be changed at all.** Look at the **This month** card. If it says **These hours can no longer change**, an attempt to correct anything in that month will be refused with a message telling you to ask whoever looks after the team to reopen it. Reopening is done on **Team time** and is described in "The month, from open to closed". Do not try to make up the difference by entering the hours in a later month — that puts them in the wrong month for payroll.
+**If the month has been handed in, agreed or closed, nothing in it can be changed at all.** Look at the **This month** card (**Months in this period** when the days run across several months). If it says **These hours can no longer change**, an attempt to correct anything in that month will be refused with a message telling you to ask whoever looks after the team to reopen it. Reopening is done on **Team time** and is described in "The month, from open to closed". Do not try to make up the difference by entering the hours in a later month — that puts them in the wrong month for payroll.
 
 Two more things this screen does not carry:
 
-- The month, the person and the grouping are **not** in the address bar. Sending somebody the link does not send them what you are looking at — they get the current month, their own hours, grouped by **Day**. Tell them in words which month and which grouping to choose.
-- There is no search, no filter and no sorting by column.
+- The days, the person, the grouping, the search and the project are **not** in the address bar. Sending somebody the link does not send them what you are looking at — they get the current month, their own hours, grouped by **Day**. Tell them in words which days and which grouping to choose.
+- There is no sorting by column.
 
 ## A whole month worked through
 
@@ -376,15 +418,16 @@ Tue  3 Mar   Correction          Double-booked on 2 Mar         -0:30
 
 ## Messages instead of a table
 
-| What you see                                                                                                                                 | What it means                                                                                                                                  | What to do                                                                                                                                                                   |
-| -------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Two grey blocks and no text                                                                                                                  | The screen is still loading, the first time only.                                                                                              | Wait a moment.                                                                                                                                                               |
-| **No hours were recorded on a work item in this month. Check the month shown at the top.**                                                   | Nothing was logged against a work item in the month you are on. It may be a month before the person started, or one that has not happened yet. | Check the month name at the top. For somebody else's hours, check their start date on **People and their terms**. The four cards and **Hours with no work item** still show. |
-| **No employment record here** and "Your hours are not being tracked yet. If they should be, ask whoever looks after the team to set you up." | The signed-in person has no employment record in use. This is also what somebody who has left the company sees.                                | Ask whoever looks after the team.                                                                                                                                            |
-| **This is not yours to see**                                                                                                                 | Usually reached by following the **Team time** link at the very top when you do not look after the team.                                       | Go back with the browser's back button. Your own month is on **My time**. This message has no **Try again** button, because trying again would be refused too.               |
-| **This could not be loaded**, with a **Try again** button                                                                                    | Something went wrong on the way — the network, or the server.                                                                                  | Press **Try again**. If it keeps happening, tell whoever looks after the team.                                                                                               |
-| **Pick somebody from the list first**                                                                                                        | You look after the team but have no hours of your own — usually whoever administers the installation.                                          | Choose a person in the first box at the top right.                                                                                                                           |
-| The **Hours with no work item** section is missing entirely                                                                                  | There were none this month.                                                                                                                    | Nothing. This is normal.                                                                                                                                                     |
+| What you see                                                                                                                                 | What it means                                                                                                                             | What to do                                                                                                                                                             |
+| -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Two grey blocks and no text                                                                                                                  | The screen is still loading, the first time only.                                                                                         | Wait a moment.                                                                                                                                                         |
+| **No hours were recorded on a work item on these days. Check the dates shown at the top.**                                                   | Nothing was logged against a work item on the days you are on. They may be before the person started, or days that have not happened yet. | Check the days at the top. For somebody else's hours, check their start date on **People and their terms**. The four cards and **Hours with no work item** still show. |
+| **No entries match that.**                                                                                                                   | The search or the project box leaves nothing to show.                                                                                     | Press **Clear filters** under the figures, or search for something else.                                                                                               |
+| **No employment record here** and "Your hours are not being tracked yet. If they should be, ask whoever looks after the team to set you up." | The signed-in person has no employment record in use. This is also what somebody who has left the company sees.                           | Ask whoever looks after the team.                                                                                                                                      |
+| **This is not yours to see**                                                                                                                 | Usually reached by following the **Team time** link at the very top when you do not look after the team.                                  | Go back with the browser's back button. Your own month is on **My time**. This message has no **Try again** button, because trying again would be refused too.         |
+| **This could not be loaded**, with a **Try again** button                                                                                    | Something went wrong on the way — the network, or the server.                                                                             | Press **Try again**. If it keeps happening, tell whoever looks after the team.                                                                                         |
+| **Pick somebody from the list first**                                                                                                        | You look after the team but have no hours of your own — usually whoever administers the installation.                                     | Choose a person in the first box at the top right.                                                                                                                     |
+| The **Hours with no work item** section is missing entirely                                                                                  | There were none on these days.                                                                                                            | Nothing. This is normal.                                                                                                                                               |
 
 If the table stays on screen but seems out of date, leave the browser tab and come back to it; the screen quietly reloads when you return to it.
 
