@@ -240,7 +240,9 @@
       "nobody_matches_detail": "Solo chi ha già un account qui può avere una scheda dipendente. Gli account si creano nelle impostazioni dello spazio, in Membri.",
       "everybody_added_detail": "Tutti coloro che hanno un account qui hanno già una scheda dipendente.",
       "can_approve_own": "Può approvare il proprio mese",
-      "can_approve_own_hint": "Approvare il proprio mese non è un secondo controllo, quindi questa opzione resta disattivata a meno che nessun altro possa approvarlo. Deve attivarla qualcun altro e la modifica viene registrata."
+      "can_approve_own_hint": "Approvare il proprio mese non è un secondo controllo, quindi questa opzione resta disattivata a meno che nessun altro possa approvarlo. Deve attivarla qualcun altro e la modifica viene registrata.",
+      "terms_loading": "Caricamento delle condizioni e della settimana lavorativa di questa persona. Sarà possibile salvare appena saranno caricate.",
+      "terms_load_failed": "Non è stato possibile caricare le condizioni e la settimana lavorativa di questa persona, quindi il salvataggio è disattivato per non sovrascriverle. Chiudi questa finestra e riaprila."
     },
     "arrangement": {
       "onsite_full_time": "In sede, tempo pieno",
@@ -539,7 +541,16 @@
         "try_again": "Riprova.",
         "confirm_remove_title": "Eliminare questo motivo?",
         "confirm_remove_body": "«{kind}» non sarà più proposto quando si registra un’assenza. Prema invece Disattiva se vuole solo toglierlo dall’elenco.",
-        "deleting": "Eliminazione…"
+        "deleting": "Eliminazione…",
+        "edit": "Modifica motivo",
+        "edit_title": "Modifica «{kind}»",
+        "code_label": "Codice",
+        "name_en_label": "Nome in inglese",
+        "name_de_label": "Nome in tedesco",
+        "save": "Salva",
+        "cancel": "Annulla",
+        "saved": "Motivo salvato",
+        "in_use_note": "{count, plural, one {La modifica vale per # assenza registrata con questo motivo.} other {La modifica vale per tutte le # assenze registrate con questo motivo.}} Il monte ferie viene ricalcolato subito, comprese le assenze dei mesi chiusi. Anche le ore dei mesi aperti vengono ricalcolate; i mesi già consegnati, approvati o chiusi mantengono i loro valori finché non vengono riaperti."
       },
       "filter_person": "Mostra assenze di",
       "confirm_remove_title": "Eliminare questa assenza?",

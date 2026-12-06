@@ -134,9 +134,7 @@ class TestPeople:
 
     def test_an_employee_cannot_create_a_person(self, workspace):
         user, _ = employ(workspace)
-        response = client_for(user).post(
-            url(workspace, "employees/"), {"member": str(user.id)}, format="json"
-        )
+        response = client_for(user).post(url(workspace, "employees/"), {"member": str(user.id)}, format="json")
         assert response.status_code == 403
 
 
@@ -168,9 +166,9 @@ class TestContracts:
             "arrangement": HrContract.Arrangement.ONSITE_FULL_TIME,
             "weekly_minutes": 2310,
         }
-        assert client.post(
-            url(workspace, f"employees/{profile.id}/contracts/"), payload, format="json"
-        ).status_code == 201
+        assert (
+            client.post(url(workspace, f"employees/{profile.id}/contracts/"), payload, format="json").status_code == 201
+        )
         second = client.post(
             url(workspace, f"employees/{profile.id}/contracts/"),
             {**payload, "valid_from": "2025-01-01"},
@@ -198,9 +196,7 @@ class TestContracts:
             actual_minutes=0,
             balance_minutes=0,
         )
-        response = client_for(manager).delete(
-            url(workspace, f"employees/{profile.id}/contracts/{contract.id}/")
-        )
+        response = client_for(manager).delete(url(workspace, f"employees/{profile.id}/contracts/{contract.id}/"))
         assert response.status_code == 409
 
     def test_an_employee_cannot_read_a_colleagues_terms(self, workspace):
@@ -208,6 +204,108 @@ class TestContracts:
         _, colleague = employ(workspace)
         response = client_for(user).get(url(workspace, f"employees/{colleague.id}/contracts/"))
         assert response.status_code == 404
+
+
+class TestNewTermsFromALaterDate:
+    """New terms from a later date: the old ones end the day before, and the new ones begin.
+
+    Ending the old terms after the last closed month leaves every closed month on exactly the terms
+    it was worked out against, so it goes through. Anything that would change what a closed month
+    relied on is still refused.
+    """
+
+    @pytest.fixture
+    def setup(self, workspace):
+        manager, _ = employ(workspace, is_hr_manager=True)
+        _, profile = employ(workspace)
+        contract = HrContract.objects.create(
+            workspace=workspace,
+            profile=profile,
+            valid_from=date(2024, 1, 1),
+            arrangement=HrContract.Arrangement.ONSITE_FULL_TIME,
+            records_target_hours=True,
+            weekly_minutes=FULL * 5,
+        )
+        HrPeriod.objects.create(
+            workspace=workspace,
+            profile=profile,
+            period_start=date(2026, 3, 1),
+            period_end=date(2026, 3, 31),
+            state=HrPeriod.State.LOCKED,
+            target_minutes=0,
+            actual_minutes=0,
+            balance_minutes=0,
+        )
+        return client_for(manager), profile, contract
+
+    def contract_url(self, workspace, profile, contract=None):
+        tail = f"{contract.id}/" if contract else ""
+        return url(workspace, f"employees/{profile.id}/contracts/{tail}")
+
+    def test_the_old_terms_end_and_the_new_ones_begin(self, workspace, setup):
+        client, profile, contract = setup
+
+        ended = client.patch(self.contract_url(workspace, profile, contract), {"valid_to": "2026-11-30"}, format="json")
+        begun = client.post(
+            self.contract_url(workspace, profile),
+            {
+                "valid_from": "2026-12-01",
+                "arrangement": HrContract.Arrangement.ONSITE_PART_TIME,
+                "records_target_hours": True,
+                "weekly_minutes": FULL * 4,
+            },
+            format="json",
+        )
+
+        assert ended.status_code == 200, ended.content
+        assert begun.status_code == 201, begun.content
+        contract.refresh_from_db()
+        assert contract.valid_to == date(2026, 11, 30)
+        assert contract.weekly_minutes == FULL * 5
+
+    def test_ending_them_inside_a_closed_month_is_refused(self, workspace, setup):
+        client, profile, contract = setup
+
+        response = client.patch(
+            self.contract_url(workspace, profile, contract), {"valid_to": "2026-03-15"}, format="json"
+        )
+
+        assert response.status_code == 409
+        contract.refresh_from_db()
+        assert contract.valid_to is None
+
+    def test_ending_them_before_a_closed_month_is_refused(self, workspace, setup):
+        client, profile, contract = setup
+
+        response = client.patch(
+            self.contract_url(workspace, profile, contract), {"valid_to": "2026-01-31"}, format="json"
+        )
+
+        assert response.status_code == 409
+
+    def test_changing_the_hours_a_closed_month_used_is_still_refused(self, workspace, setup):
+        client, profile, contract = setup
+
+        response = client.patch(
+            self.contract_url(workspace, profile, contract), {"weekly_minutes": FULL * 4}, format="json"
+        )
+
+        assert response.status_code == 409
+        contract.refresh_from_db()
+        assert contract.weekly_minutes == FULL * 5
+
+    def test_the_working_week_ends_the_same_way(self, workspace, setup):
+        client, profile, _ = setup
+        week = HrWorkSchedule.objects.get(profile=profile)
+
+        ended = client.patch(url(workspace, f"schedules/{week.id}/"), {"valid_to": "2026-11-30"}, format="json")
+        rewritten = client.patch(url(workspace, f"schedules/{week.id}/"), {"friday_minutes": 0}, format="json")
+
+        assert ended.status_code == 200, ended.content
+        assert rewritten.status_code == 409
+        week.refresh_from_db()
+        assert week.valid_to == date(2026, 11, 30)
+        assert week.friday_minutes == FULL
 
 
 class TestSharedReferenceData:
@@ -507,9 +605,7 @@ class TestTimeEntries:
     def test_one_person_cannot_see_anothers_entries(self, workspace):
         user, _ = employ(workspace)
         _, colleague = employ(workspace)
-        HrTimeEntry.objects.create(
-            workspace=workspace, profile=colleague, entry_date=date(2026, 3, 2), minutes=60
-        )
+        HrTimeEntry.objects.create(workspace=workspace, profile=colleague, entry_date=date(2026, 3, 2), minutes=60)
         response = client_for(user).get(url(workspace, "time-entries/"))
         assert response.json() == []
 
@@ -618,10 +714,11 @@ class TestTimeEntryScoping:
         day = date(2026, 8, 20)
         self._hours(colleague, day, 120, "theirs")
 
-        rows = client_for(user).get(
-            url(workspace, f"time-entries/?from={day}&to={day}&profile_id={colleague.id}")
-        ).json()
+        rows = (
+            client_for(user).get(url(workspace, f"time-entries/?from={day}&to={day}&profile_id={colleague.id}")).json()
+        )
         assert rows == []
+
 
 class TestCrmStaffMapping:
     """Which CRM staff account somebody's hours are pushed to.
@@ -656,9 +753,7 @@ class TestCrmStaffMapping:
         _, profile = employ(workspace)
         client = client_for(manager)
         client.patch(url(workspace, f"employees/{profile.id}/"), {"crm_staff_id": 7}, format="json")
-        response = client.patch(
-            url(workspace, f"employees/{profile.id}/"), {"crm_staff_id": ""}, format="json"
-        )
+        response = client.patch(url(workspace, f"employees/{profile.id}/"), {"crm_staff_id": ""}, format="json")
         assert response.status_code == 200
         assert response.data["crm_staff_id"] is None
         assert response.data["crm_link"] == "email"
@@ -674,9 +769,7 @@ class TestCrmStaffMapping:
         elsewhere = WorkspaceFactory(owner=new_user())
         WorkspaceMemberFactory(workspace=elsewhere, member=profile.member, role=ROLE.MEMBER.value)
 
-        client_for(manager).patch(
-            url(workspace, f"employees/{profile.id}/"), {"crm_staff_id": 9}, format="json"
-        )
+        client_for(manager).patch(url(workspace, f"employees/{profile.id}/"), {"crm_staff_id": 9}, format="json")
         assert WorkspaceMember.objects.get(workspace=elsewhere, member=profile.member).crm_staff_id == 9
 
     def test_something_that_is_not_a_staff_id_is_refused(self, workspace):

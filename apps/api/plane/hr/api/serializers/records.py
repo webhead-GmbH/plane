@@ -204,6 +204,26 @@ class HrHolidaySerializer(HrBaseSerializer):
 
 
 class HrAbsenceTypeSerializer(HrBaseSerializer):
+    # How many absences, agreed or waiting, are filed under this reason: what a change
+    # to its arithmetic reaches, said before it is made. Only where the list counted
+    # them (the reasons endpoint does); None elsewhere rather than a guess.
+    in_use = serializers.SerializerMethodField()
+
+    def get_in_use(self, row):
+        return getattr(row, "in_use", None)
+
+    def validate_code(self, value):
+        """A code nobody else has, ignoring case: imports match reasons by code that way."""
+        code = (value or "").strip()
+        if not code:
+            raise serializers.ValidationError("A reason needs a code.")
+        clash = HrAbsenceType.objects.filter(code__iexact=code)
+        if self.instance is not None:
+            clash = clash.exclude(pk=self.instance.pk)
+        if clash.exists():
+            raise serializers.ValidationError("Another reason already has this code.")
+        return code
+
     class Meta:
         model = HrAbsenceType
         fields = [
@@ -220,6 +240,7 @@ class HrAbsenceTypeSerializer(HrBaseSerializer):
             "max_consecutive_days",
             "colour",
             "is_active",
+            "in_use",
         ]
         read_only_fields = ["workspace"]
 

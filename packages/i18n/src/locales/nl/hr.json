@@ -240,7 +240,9 @@
       "nobody_matches_detail": "Alleen mensen die hier al een account hebben, kunnen een dienstverband krijgen. Accounts worden aangemaakt in de werkruimte-instellingen, onder Leden.",
       "everybody_added_detail": "Iedereen met een account hier heeft al een dienstverband.",
       "can_approve_own": "Mag de eigen maand goedkeuren",
-      "can_approve_own_hint": "De eigen maand goedkeuren is geen tweede paar ogen. Daarom staat dit uit, tenzij niemand anders kan goedkeuren. Iemand anders moet dit aanzetten en het wordt vastgelegd."
+      "can_approve_own_hint": "De eigen maand goedkeuren is geen tweede paar ogen. Daarom staat dit uit, tenzij niemand anders kan goedkeuren. Iemand anders moet dit aanzetten en het wordt vastgelegd.",
+      "terms_loading": "De voorwaarden en de werkweek van deze persoon worden geladen. Opslaan kan zodra ze zijn geladen.",
+      "terms_load_failed": "De voorwaarden en de werkweek van deze persoon konden niet worden geladen. Opslaan staat daarom uit, zodat ze niet worden overschreven. Sluit dit venster en open het opnieuw."
     },
     "arrangement": {
       "onsite_full_time": "Op locatie, voltijd",
@@ -539,7 +541,16 @@
         "try_again": "Probeer het opnieuw.",
         "confirm_remove_title": "Deze reden verwijderen?",
         "confirm_remove_body": "“{kind}” wordt niet meer aangeboden als iemand een afwezigheid vastlegt. Kies in plaats daarvan Buiten gebruik stellen als je hem alleen uit de lijst wilt halen.",
-        "deleting": "Bezig met verwijderen…"
+        "deleting": "Bezig met verwijderen…",
+        "edit": "Reden bewerken",
+        "edit_title": "“{kind}” bewerken",
+        "code_label": "Code",
+        "name_en_label": "Naam in het Engels",
+        "name_de_label": "Naam in het Duits",
+        "save": "Opslaan",
+        "cancel": "Annuleren",
+        "saved": "Reden opgeslagen",
+        "in_use_note": "{count, plural, one {De wijziging geldt voor de # afwezigheid die onder deze reden is vastgelegd.} other {De wijziging geldt voor alle # afwezigheden die onder deze reden zijn vastgelegd.}} Het verloftegoed wordt meteen opnieuw berekend, ook met afwezigheden in afgesloten maanden. De uren in open maanden worden ook opnieuw berekend; maanden die al zijn ingeleverd, akkoord bevonden of afgesloten, houden hun cijfers tot ze worden heropend."
       },
       "filter_person": "Afwezigheden tonen voor",
       "confirm_remove_title": "Deze afwezigheid verwijderen?",

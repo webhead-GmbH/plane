@@ -240,7 +240,9 @@
       "nobody_matches_detail": "Hanya orang yang sudah punya akun di sini yang bisa dibuatkan catatan kepegawaian. Akun dibuat di pengaturan ruang kerja, bagian Anggota.",
       "everybody_added_detail": "Semua orang yang punya akun di sini sudah memiliki catatan kepegawaian.",
       "can_approve_own": "Boleh menyetujui bulannya sendiri",
-      "can_approve_own_hint": "Menyetujui bulan sendiri bukan pemeriksaan oleh orang kedua, jadi opsi ini mati kecuali tidak ada orang lain yang bisa menyetujui. Orang lain yang harus mengaktifkannya, dan itu dicatat."
+      "can_approve_own_hint": "Menyetujui bulan sendiri bukan pemeriksaan oleh orang kedua, jadi opsi ini mati kecuali tidak ada orang lain yang bisa menyetujui. Orang lain yang harus mengaktifkannya, dan itu dicatat.",
+      "terms_loading": "Memuat ketentuan dan minggu kerja orang ini. Simpan bisa dipakai setelah selesai dimuat.",
+      "terms_load_failed": "Ketentuan dan minggu kerja orang ini tidak dapat dimuat, jadi Simpan dinonaktifkan agar datanya tidak tertimpa. Tutup jendela ini lalu buka lagi."
     },
     "arrangement": {
       "onsite_full_time": "Di kantor, penuh waktu",
@@ -539,7 +541,16 @@
         "try_again": "Silakan coba lagi.",
         "confirm_remove_title": "Hapus alasan ini?",
         "confirm_remove_body": "“{kind}” tidak akan ditawarkan lagi saat seseorang mencatat ketidakhadiran. Tekan Nonaktifkan jika hanya ingin menghilangkannya dari daftar.",
-        "deleting": "Menghapus…"
+        "deleting": "Menghapus…",
+        "edit": "Ubah alasan",
+        "edit_title": "Ubah “{kind}”",
+        "code_label": "Kode",
+        "name_en_label": "Nama dalam bahasa Inggris",
+        "name_de_label": "Nama dalam bahasa Jerman",
+        "save": "Simpan",
+        "cancel": "Batal",
+        "saved": "Alasan disimpan",
+        "in_use_note": "{count, plural, other {Perubahan ini berlaku untuk # ketidakhadiran yang dicatat dengan alasan ini.}} Jatah cuti langsung dihitung ulang, termasuk ketidakhadiran di bulan yang sudah ditutup. Jam di bulan yang masih terbuka juga dihitung ulang; bulan yang sudah diserahkan, disetujui, atau ditutup tetap memakai angkanya sampai dibuka kembali."
       },
       "filter_person": "Tampilkan absen untuk",
       "confirm_remove_title": "Hapus ketidakhadiran ini?",

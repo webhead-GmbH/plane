@@ -159,6 +159,8 @@ export type THrContract = {
   records_leave_account: boolean;
   weekly_minutes: number | null;
   agreed_scope_minutes: number | null;
+  shortfall_handling?: string;
+  note?: string;
 };
 
 export type THrWorkSchedule = {
@@ -677,6 +679,8 @@ export type THrAbsenceType = {
   max_consecutive_days: number | null;
   colour: string;
   is_active: boolean;
+  /** Absences agreed or waiting under this reason, where the reasons list counted them. */
+  in_use?: number | null;
 };
 
 /** How much of a day an absence covers. */

@@ -33,8 +33,9 @@ import { HrRowAction } from "./row-action";
 import { HrOpeningBalanceModal } from "./opening-balance-modal";
 import { HrLeaveModal } from "./leave-modal";
 import { HrRateCardModal } from "./rate-card-modal";
-import { HrPersonModal, type TPersonDraft } from "./person-modal";
-import { formatDayWithYear, formatMinutes, refusalMessage } from "./utils";
+import { HrPersonModal, type TPersonDraft, type TTermsState } from "./person-modal";
+import { applySliceWrites, planSlice } from "./terms-plan";
+import { formatDayWithYear, formatMinutes, isoDay, refusalMessage } from "./utils";
 import { HrManagerPage } from "./hr-manager-only";
 
 const hrService = new HrService();
@@ -71,10 +72,19 @@ const PeopleManagement = observer(function PeopleManagement() {
 
   const { data: people, isLoading, error, mutate } = useSWR("HR_EMPLOYEES", () => hrService.employees());
   const { data: candidates, mutate: refreshCandidates } = useSWR("HR_CANDIDATES", () => hrService.candidates());
-  const { data: schedules, mutate: refreshSchedules } = useSWR("HR_SCHEDULES", () => hrService.schedules());
-  const { data: contracts, mutate: refreshContracts } = useSWR(editing ? `HR_CONTRACTS_${editing.id}` : null, () =>
-    editing ? hrService.contracts(editing.id) : null
-  );
+  const {
+    data: schedules,
+    error: schedulesError,
+    mutate: refreshSchedules,
+  } = useSWR("HR_SCHEDULES", () => hrService.schedules());
+  const {
+    data: contracts,
+    error: contractsError,
+    mutate: refreshContracts,
+  } = useSWR(editing ? `HR_CONTRACTS_${editing.id}` : null, () => (editing ? hrService.contracts(editing.id) : null));
+  // The dialog seeds itself from these two. Saving before they arrive saved the
+  // blank form's defaults as if they were somebody's terms.
+  const termsState = termsStateOf([contracts, schedules], [contractsError, schedulesError]);
 
   const complain = (failure: unknown) =>
     setToast({
@@ -109,13 +119,7 @@ const PeopleManagement = observer(function PeopleManagement() {
     if (!editing) return;
     setIsBusy(true);
     try {
-      // Terms and week first, the person's own fields after. The terms are what
-      // the server refuses — an overlapping contract, a closed month built on
-      // the old schedule — and a refusal there used to leave the timezone, the
-      // CRM id and the manager flag already written while the toast said
-      // nothing had gone through.
-      await recordTerms(editing.id, draft, contracts ?? [], schedules ?? []);
-      await hrService.updateEmployee(editing.id, draft.profile);
+      await savePerson(editing.id, draft);
       await Promise.all([mutate(), refreshSchedules(), refreshContracts()]);
       setEditing(null);
       setToast({ type: "success", title: t("hr.people.toasts.saved") });
@@ -220,6 +224,7 @@ const PeopleManagement = observer(function PeopleManagement() {
         editing={editing}
         contracts={contracts ?? []}
         schedules={schedules ?? []}
+        termsState={termsState}
         opening={opening}
         rating={rating}
         leaving={leaving}
@@ -286,6 +291,7 @@ type TDialogsProps = {
   editing: THrEmploymentProfile | null;
   contracts: THrContract[];
   schedules: THrWorkSchedule[];
+  termsState: TTermsState;
   opening: THrEmploymentProfile | null;
   rating: THrEmploymentProfile | null;
   leaving: THrEmploymentProfile | null;
@@ -309,6 +315,7 @@ const PeopleDialogs = ({
   editing,
   contracts,
   schedules,
+  termsState,
   opening,
   rating,
   leaving,
@@ -351,6 +358,7 @@ const PeopleDialogs = ({
         person={editing}
         contract={terms}
         schedule={ownSchedule}
+        termsState={termsState}
         isBusy={isBusy}
         onClose={onCloseEdit}
         onSave={onSave}
@@ -571,37 +579,136 @@ const PersonRowActions = ({
   );
 };
 
+// What the dialog sets, and so what decides whether the terms or the week in force
+// already say what it says.
+const TERMS_FIELDS = ["arrangement", "records_target_hours", "records_leave_account", "weekly_minutes"] as const;
+const WEEK_FIELDS = [
+  "monday_minutes",
+  "tuesday_minutes",
+  "wednesday_minutes",
+  "thursday_minutes",
+  "friday_minutes",
+  "saturday_minutes",
+  "sunday_minutes",
+] as const;
+
+function only<T extends object>(source: Partial<T>, keys: readonly (keyof T)[]): Partial<T> {
+  return Object.fromEntries(keys.filter((key) => key in source).map((key) => [key, source[key]])) as Partial<T>;
+}
+
+function says<T extends object>(row: T, wanted: Partial<T>, keys: readonly (keyof T)[]): boolean {
+  return keys.every((key) => !(key in wanted) || (row[key] ?? null) === (wanted[key] ?? null));
+}
+
 /**
- * One set of terms and one schedule per stretch of time. Whichever is already in
- * force from the same date is amended; anything else would leave two records
- * covering the same day and no way to say which applies.
+ * One set of terms and one week per stretch of time, written as `planSlice`
+ * works out: nothing where the dialog says what is already in force, an amendment
+ * where something starts on its date, and otherwise the old slice ended the day
+ * before the new one.
+ *
+ * Read fresh here rather than taken from what the screen fetched when the dialog
+ * opened: a list that had not arrived yet looked like somebody with no terms, so
+ * the save created a second set over the first and the server refused it.
+ *
+ * Hands back what undoes it, for when the person's own fields are refused after.
  */
-async function recordTerms(
-  profileId: string,
-  draft: TPersonDraft,
-  contracts: THrContract[],
-  schedules: THrWorkSchedule[]
-) {
-  const existingContract = contracts.find((row) => row.valid_from === draft.contract.valid_from);
-  if (existingContract) await hrService.updateContract(profileId, existingContract.id, draft.contract);
-  else await hrService.createContract(profileId, draft.contract);
+async function recordTerms(profileId: string, draft: TPersonDraft): Promise<() => Promise<void>> {
+  const from = draft.contract.valid_from ?? "";
+  const [contracts, schedules] = await Promise.all([hrService.contracts(profileId), hrService.schedules()]);
 
-  const own = schedules.find((row) => row.profile === profileId && row.valid_from === draft.schedule.valid_from);
-  if (own) await hrService.updateSchedule(own.id, draft.schedule);
-  else await hrService.createSchedule({ ...draft.schedule, profile: profileId });
-}
-
-/** The terms in force now: the latest that has started. */
-function pickCurrent(contracts: THrContract[]): THrContract | null {
-  return contracts.reduce<THrContract | null>(
-    (latest, row) => (latest === null || row.valid_from > latest.valid_from ? row : latest),
-    null
+  const terms = only<THrContract>(draft.contract, TERMS_FIELDS);
+  const undoTerms = await applySliceWrites(
+    planSlice<THrContract>(
+      contracts ?? [],
+      from,
+      terms,
+      (row) => says(row, terms, TERMS_FIELDS),
+      (row) => ({
+        legal_form: row.legal_form,
+        records_attendance: row.records_attendance,
+        agreed_scope_minutes: row.agreed_scope_minutes,
+        shortfall_handling: row.shortfall_handling,
+        note: row.note,
+      })
+    ),
+    {
+      update: (id, payload) => hrService.updateContract(profileId, id, payload),
+      create: (payload) => hrService.createContract(profileId, payload),
+      remove: (id) => hrService.deleteContract(profileId, id),
+    }
   );
+
+  const week = only<THrWorkSchedule>(draft.schedule, WEEK_FIELDS);
+  try {
+    const undoWeek = await applySliceWrites(
+      planSlice<THrWorkSchedule>(
+        (schedules ?? []).filter((row) => row.profile === profileId),
+        from,
+        week,
+        (row) => says(row, week, WEEK_FIELDS),
+        (row) => ({ name: row.name, is_flexible: row.is_flexible, notional_daily_minutes: row.notional_daily_minutes })
+      ),
+      {
+        update: (id, payload) => hrService.updateSchedule(id, payload),
+        create: (payload) => hrService.createSchedule({ ...payload, profile: profileId }),
+        remove: (id) => hrService.deleteSchedule(id),
+      }
+    );
+    return async () => {
+      await undoWeek();
+      await undoTerms();
+    };
+  } catch (failure) {
+    await undoTerms();
+    throw failure;
+  }
 }
 
-/** The hours somebody keeps to, where they have been given some of their own. */
+/**
+ * Everything the person dialog saves. Terms and week first, the person's own
+ * fields after. The terms are what the server refuses — a closed month built on
+ * the old schedule — and a refusal there used to leave the timezone, the CRM id
+ * and the manager flag already written while the toast said nothing had gone
+ * through. The other way round too: a refused manager flag takes the terms back
+ * with it.
+ */
+async function savePerson(profileId: string, draft: TPersonDraft): Promise<void> {
+  const undoTerms = await recordTerms(profileId, draft);
+  try {
+    await hrService.updateEmployee(profileId, draft.profile);
+  } catch (failure) {
+    await undoTerms();
+    throw failure;
+  }
+}
+
+/** Whether everything the person dialog is seeded from has arrived, is still coming, or failed. */
+function termsStateOf(loaded: readonly unknown[], errors: readonly unknown[]): TTermsState {
+  if (errors.some(Boolean)) return "failed";
+  return loaded.every(Boolean) ? "ready" : "loading";
+}
+
+/**
+ * The slice in force today: the latest that has started, or for somebody who has
+ * not started yet the first to come. Saving can now leave a person with several,
+ * so "the latest" would show terms agreed for next year as today's.
+ */
+function inForceNow<T extends { valid_from: string }>(rows: T[]): T | null {
+  const today = isoDay(new Date());
+  // oxlint-disable-next-line unicorn/no-array-sort -- sorts a copy; toSorted is not in this app's ES2022 lib
+  const ordered = [...rows].sort((a, b) => a.valid_from.localeCompare(b.valid_from));
+  const started = ordered.reduce<T | undefined>((found, row) => (row.valid_from <= today ? row : found), undefined);
+  return started ?? ordered[0] ?? null;
+}
+
+/** The terms in force now. */
+function pickCurrent(contracts: THrContract[]): THrContract | null {
+  return inForceNow(contracts);
+}
+
+/** The hours somebody keeps to now, where they have been given some of their own. */
 function scheduleFor(schedules: THrWorkSchedule[], profileId: string): THrWorkSchedule | null {
-  return schedules.find((row) => row.profile === profileId) ?? null;
+  return inForceNow(schedules.filter((row) => row.profile === profileId));
 }
 
 /** What to call somebody: their name, or the address they were invited under. */

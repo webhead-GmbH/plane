@@ -240,7 +240,9 @@
       "nobody_matches_detail": "只有已在此擁有帳號的人才能建立僱傭記錄。帳號在工作區設定的成員中建立。",
       "everybody_added_detail": "所有擁有帳號的人都已有僱傭記錄。",
       "can_approve_own": "可核准自己的月份",
-      "can_approve_own_hint": "自己核准自己的月份並不是第二雙眼睛的把關，因此除非沒有其他人能核准，否則維持關閉。需要由其他人開啟，並且會留下紀錄。"
+      "can_approve_own_hint": "自己核准自己的月份並不是第二雙眼睛的把關，因此除非沒有其他人能核准，否則維持關閉。需要由其他人開啟，並且會留下紀錄。",
+      "terms_loading": "正在載入這個人的任職條件與每週工時安排。載入完成後即可儲存。",
+      "terms_load_failed": "無法載入這個人的任職條件與每週工時安排，為避免覆寫，已停用儲存。請關閉此視窗後重新開啟。"
     },
     "rates": {
       "title": "{person} 的計酬費率",
@@ -687,7 +689,16 @@
         "try_again": "請再試一次。",
         "confirm_remove_title": "刪除這個事由？",
         "confirm_remove_body": "登記缺勤時將不再提供「{kind}」。如果只是想讓它不出現在清單中，請改按「停用」。",
-        "deleting": "正在刪除…"
+        "deleting": "正在刪除…",
+        "edit": "編輯事由",
+        "edit_title": "編輯「{kind}」",
+        "code_label": "代碼",
+        "name_en_label": "英文名稱",
+        "name_de_label": "德文名稱",
+        "save": "儲存",
+        "cancel": "取消",
+        "saved": "事由已儲存",
+        "in_use_note": "{count, plural, other {此變更適用於以該事由登記的全部 # 筆缺勤。}}年假額度會立即重新計算，包括已結算月份中的缺勤。未結月份的工時也會重新計算；已提交、已同意或已結算的月份在重新開啟之前保持原有數字。"
       },
       "filter_person": "顯示誰的缺勤",
       "confirm_remove_title": "刪除這筆缺勤？",

@@ -11,6 +11,7 @@ anything a closed month depends on.
 
 # Django imports
 from django.db import transaction
+from django.db.models import Count, Q
 
 # Third-party imports
 from rest_framework import status
@@ -352,6 +353,7 @@ class HrContractEndpoint(BaseAPIView):
                 serializer.validated_data.get("valid_to", row.valid_to),
             ),
             "terms",
+            figures_change=_changes_more_than_dates(row, serializer.validated_data),
         )
         if refusal:
             return Response(refusal, status=status.HTTP_409_CONFLICT)
@@ -386,7 +388,7 @@ _DEPENDS_ON = {
 }
 
 
-def _refuse_if_a_closed_month_depends_on_it(profile, was, becomes, kind):
+def _refuse_if_a_closed_month_depends_on_it(profile, was, becomes, kind, *, figures_change=True):
     """The refusal for editing a dated slice a closed month was built on, or None.
 
     Both the range it covers now and the range it would cover afterwards, because
@@ -395,10 +397,38 @@ def _refuse_if_a_closed_month_depends_on_it(profile, was, becomes, kind):
     slice has been refused from the start; editing it was not, and an edit changes
     exactly the same thing — what the frozen figures say they were derived from,
     which is the one record that has to still explain them a year later.
+
+    What a closed month relied on is the part of the slice that covers it, so an
+    edit that leaves that part exactly as it was is let through: one that moves
+    only the dates (``figures_change`` false) and covers the same days of every
+    closed month afterwards as before. That is ending somebody's terms after their
+    last closed month, which recording new terms from a later date needs: the old
+    terms end the day before, and every closed month keeps the terms it was worked
+    out against.
     """
-    if _overlaps_a_closed_month(profile, *was) or _overlaps_a_closed_month(profile, *becomes):
-        return {"error": _DEPENDS_ON[kind]}
+    closed = HrPeriod.objects.filter(profile_id=profile.id, state=HrPeriod.State.LOCKED)
+    for start, end in closed.values_list("period_start", "period_end"):
+        before = _days_covered(start, end, *was)
+        after = _days_covered(start, end, *becomes)
+        if before != after or (before is not None and figures_change):
+            return {"error": _DEPENDS_ON[kind]}
     return None
+
+
+def _days_covered(period_start, period_end, valid_from, valid_to):
+    """The first and last day of a month that a slice covers, or None where it covers none of it."""
+    first = max(period_start, valid_from)
+    last = period_end if valid_to is None else min(period_end, valid_to)
+    return (first, last) if first <= last else None
+
+
+def _changes_more_than_dates(row, validated_data):
+    """Whether an edit changes anything about a slice besides when it starts and ends."""
+    return any(
+        getattr(row, field) != value
+        for field, value in validated_data.items()
+        if field not in ("valid_from", "valid_to")
+    )
 
 
 def _overlaps_a_closed_month(profile, valid_from, valid_to):
@@ -445,6 +475,7 @@ class HrWorkScheduleEndpoint(HrWorkspaceConfigEndpoint):
                     serializer.validated_data.get("valid_to", row.valid_to),
                 ),
                 "schedule",
+                figures_change=_changes_more_than_dates(row, serializer.validated_data),
             )
             if refusal:
                 return Response(refusal, status=status.HTTP_409_CONFLICT)
@@ -493,11 +524,25 @@ class HrHolidayEndpoint(HrWorkspaceConfigEndpoint):
 
 
 class HrAbsenceTypeEndpoint(HrWorkspaceConfigEndpoint):
+    """The reasons for being away.
+
+    A reason is edited in place, its arithmetic included. Nothing about it is copied
+    onto the absences filed under it, so a change reaches all of them: the leave
+    account is worked out from the absences each time it is read, and so is every
+    month still open. A month already handed in, agreed or closed keeps the figures
+    it had until it is reopened. That is the change the screen describes before it
+    is saved, with the count below.
+    """
+
     model = HrAbsenceType
     serializer_class = HrAbsenceTypeSerializer
     filter_fields = ("is_active",)
     # People need the list to request an absence at all.
     read_requires_manager = False
+
+    def get_queryset(self):
+        counted = Q(absences__state__in=(HrAbsence.State.REQUESTED, HrAbsence.State.APPROVED))
+        return super().get_queryset().annotate(in_use=Count("absences", filter=counted))
 
     @hr_permission(MANAGER)
     def delete(self, request, pk):

@@ -240,7 +240,9 @@
       "nobody_matches_detail": "Rekord zatrudnienia można założyć tylko osobom, które mają tu konto. Konta tworzy się w ustawieniach przestrzeni, w Członkach.",
       "everybody_added_detail": "Wszyscy, którzy mają tu konto, mają już rekord zatrudnienia.",
       "can_approve_own": "Może zatwierdzać własny miesiąc",
-      "can_approve_own_hint": "Zatwierdzanie własnego miesiąca to nie jest druga para oczu, dlatego ta opcja jest domyślnie wyłączona, chyba że nikt inny nie mógłby go zatwierdzić. Włączyć ją musi ktoś inny, a zmiana jest zapisywana."
+      "can_approve_own_hint": "Zatwierdzanie własnego miesiąca to nie jest druga para oczu, dlatego ta opcja jest domyślnie wyłączona, chyba że nikt inny nie mógłby go zatwierdzić. Włączyć ją musi ktoś inny, a zmiana jest zapisywana.",
+      "terms_loading": "Wczytywanie warunków i tygodnia pracy tej osoby. Zapisać będzie można, gdy się wczytają.",
+      "terms_load_failed": "Nie udało się wczytać warunków i tygodnia pracy tej osoby, więc zapisywanie jest wyłączone, aby ich nie nadpisać. Zamknij to okno i otwórz je ponownie."
     },
     "arrangement": {
       "onsite_full_time": "Na miejscu, pełny wymiar godzin",
@@ -539,7 +541,16 @@
         "try_again": "Spróbuj ponownie.",
         "confirm_remove_title": "Usunąć ten powód?",
         "confirm_remove_body": "„{kind}” nie będzie już proponowany przy zapisywaniu nieobecności. Jeśli chcesz go tylko usunąć z listy, naciśnij Wyłącz.",
-        "deleting": "Usuwanie…"
+        "deleting": "Usuwanie…",
+        "edit": "Edytuj powód",
+        "edit_title": "Edytuj „{kind}”",
+        "code_label": "Kod",
+        "name_en_label": "Nazwa po angielsku",
+        "name_de_label": "Nazwa po niemiecku",
+        "save": "Zapisz",
+        "cancel": "Anuluj",
+        "saved": "Powód zapisany",
+        "in_use_note": "Zmiana obejmie {count, plural, one {# nieobecność zapisaną} few {# nieobecności zapisane} many {# nieobecności zapisanych} other {# nieobecności zapisanej}} pod tym powodem. Pula urlopu zostanie od razu przeliczona, łącznie z nieobecnościami w zamkniętych miesiącach. Godziny w otwartych miesiącach również zostaną przeliczone; miesiące już oddane, zatwierdzone lub zamknięte zachowają swoje liczby, dopóki nie zostaną ponownie otwarte."
       },
       "filter_person": "Pokaż nieobecności dla",
       "confirm_remove_title": "Usunąć tę nieobecność?",

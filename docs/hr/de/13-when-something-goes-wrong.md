@@ -285,13 +285,15 @@ Sie haben im Dialog **Gründe** auf den Papierkorb neben einem Grund geklickt. D
 
 **Was zu tun ist.** Klicken Sie stattdessen auf **Deaktivieren**. Der Grund wird beim Erfassen einer neuen Abwesenheit nicht mehr angeboten, und jede bereits darunter erfasste Abwesenheit bleibt genau so, wie sie ist. Mit **Reaktivieren** kommt er später wieder auf die Liste.
 
-### **"The payload is not valid"** beim Hinzufügen eines Grundes
+### **"Another reason already has this code."** beim Hinzufügen oder Berichtigen eines Grundes
 
-Sie haben einen **Code** eingetippt, den es genau so schon gibt. Codes werden in Großbuchstaben gespeichert, und das Feld wandelt alles, was Sie eintippen, in Großbuchstaben um; `urlaub` und `URLAUB` werden also beide als `URLAUB` gespeichert.
+Diesen **Code** hat schon ein anderer Grund, in Groß- oder Kleinbuchstaben: `URLAUB` kollidiert mit `urlaub`. Codes müssen sich in mehr als der Schreibweise unterscheiden, weil eine Datei mit früheren Abwesenheiten ihren Grund so oder so über den Code findet.
 
-**Was zu tun ist.** Schauen Sie zuerst die Spalte **Code** durch. Wenn der Grund schon da, aber deaktiviert ist, klicken Sie auf **Reaktivieren**, statt ihn noch einmal anzulegen.
+**Was zu tun ist.** Schauen Sie zuerst die Spalte **Code** durch. Wenn der Grund schon da, aber deaktiviert ist, klicken Sie auf **Reaktivieren**, statt ihn noch einmal anzulegen. Ist er da, aber falsch, klicken Sie bei ihm auf den Stift und berichtigen Sie ihn.
 
-Eine Falle, die Sie kennen sollten: Die Codes, die mit dem System mitgeliefert wurden, sind kleingeschrieben — `urlaub`, `krankenstand` und so weiter —, deshalb kollidiert `urlaub` **nicht** mit dem vorhandenen. Es entsteht klammheimlich ein _zweiter_, anderer Grund, der nicht vom Urlaubskonto abgezogen wird. Prüfen Sie die Liste, bevor Sie etwas hinzufügen.
+### Ein Schalter eines Grundes war falsch, und es sind schon Abwesenheiten darunter erfasst
+
+Klicken Sie im Dialog **Gründe** beim Grund auf den Stift und berichtigen Sie den Schalter. Die Berichtigung erreicht jede Abwesenheit unter diesem Grund: Die Urlaubskonten ändern sich sofort, und offene Monate werden neu berechnet. Bereits abgegebene, genehmigte oder abgeschlossene Monate behalten ihre Zahlen, bis sie wieder geöffnet werden. Deaktivieren Sie den Grund nicht, um einen neuen anzulegen: Die Abwesenheiten unter dem alten müssten sonst alle neu erfasst werden.
 
 ### **Abwesenheit beantragen** fehlt auf **Meine Zeit**
 
@@ -337,9 +339,9 @@ Sie haben versucht, **Betreut das Team** bei der einzigen Person auszuschalten, 
 
 ### **"This overlaps a contract already recorded for this person. End the previous one first, so each day has exactly one set of terms."**
 
-Sie haben Bedingungen hinzugefügt, die an einem Tag beginnen, der von den Bedingungen dieser Person bereits abgedeckt ist. Jeder Tag muss genau einen Satz Bedingungen haben.
+Die Bedingungen dieser Person haben sich geändert, während ihr Fenster offen war, etwa weil jemand anderes sie gleichzeitig gespeichert hat. Jeder Tag muss genau einen Satz Bedingungen haben, und das Fenster arbeitete mit den Bedingungen, wie sie beim Öffnen waren.
 
-**Was zu tun ist.** Öffnen Sie die bereits erfassten Bedingungen, setzen Sie ihr Enddatum auf den Tag vor dem Beginn der neuen, speichern Sie, und fügen Sie dann die neuen hinzu.
+**Was zu tun ist.** Schließen Sie das Fenster, öffnen Sie es erneut und speichern Sie noch einmal. Für eine Änderung ab einem späteren Datum müssen die alten Bedingungen nicht zuerst beendet werden: Tragen Sie das Datum in **Gültig ab** ein, dann enden sie von selbst am Tag davor.
 
 ### **"A closed month was worked out against these terms. Reopen the month first if they genuinely need to change."**
 
@@ -349,7 +351,7 @@ und
 
 **Warum das passiert ist.** Ein bereits abgeschlossener Monat wurde gegen diese Bedingungen oder diese Arbeitswoche gerechnet. Sie jetzt zu ändern, würde verändern, worauf sich dieser eingefrorene Monat laut eigener Angabe stützt — und das ist genau die Aufzeichnung, die die Zahlen auch ein Jahr später noch erklären muss.
 
-**Was zu tun ist.** Wenn die Änderung wirklich bis in diesen Monat reichen muss, öffnen Sie ihn zuerst unter **Teamzeit** wieder, nehmen Sie die Änderung vor und schließen Sie den Monat danach wieder ab. Wenn die Änderung nur ab jetzt gelten soll, legen Sie neue Bedingungen oder eine neue Arbeitswoche ab dem Tag an, an dem sie wirksam wird, statt die alten zu bearbeiten.
+**Was zu tun ist.** Wenn die Änderung wirklich bis in diesen Monat reichen muss, öffnen Sie ihn zuerst unter **Teamzeit** wieder, nehmen Sie die Änderung vor und schließen Sie den Monat danach wieder ab. Wenn die Änderung nur ab jetzt gelten soll, tragen Sie den Tag, an dem sie wirksam wird, in **Gültig ab** ein und speichern Sie: Die alten Bedingungen und die alte Woche enden am Tag davor, und der abgeschlossene Monat behält, wogegen er gerechnet wurde.
 
 ### **"This entitlement has been agreed with the person. Record a further adjustment rather than editing what was agreed."**
 

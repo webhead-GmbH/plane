@@ -240,7 +240,9 @@
       "nobody_matches_detail": "只有已在此拥有账号的人才能建立雇佣记录。账号在工作区设置的成员中创建。",
       "everybody_added_detail": "所有拥有账号的人都已有雇佣记录。",
       "can_approve_own": "可批准自己的月份",
-      "can_approve_own_hint": "自己批准自己的月份并不是第二双眼睛的把关，因此除非没有其他人能批准，否则保持关闭。需要由其他人开启，并且会留下记录。"
+      "can_approve_own_hint": "自己批准自己的月份并不是第二双眼睛的把关，因此除非没有其他人能批准，否则保持关闭。需要由其他人开启，并且会留下记录。",
+      "terms_loading": "正在加载该成员的雇佣条件和每周工作安排。加载完成后即可保存。",
+      "terms_load_failed": "无法加载该成员的雇佣条件和每周工作安排，为避免覆盖，已禁用保存。请关闭此窗口后重新打开。"
     },
     "arrangement": {
       "onsite_full_time": "现场办公，全职",
@@ -539,7 +541,16 @@
         "try_again": "请重试。",
         "confirm_remove_title": "删除这个事由？",
         "confirm_remove_body": "记录缺勤时将不再提供“{kind}”。如果只是想让它不出现在列表中，请改为点击“停用”。",
-        "deleting": "正在删除…"
+        "deleting": "正在删除…",
+        "edit": "编辑事由",
+        "edit_title": "编辑“{kind}”",
+        "code_label": "代码",
+        "name_en_label": "英文名称",
+        "name_de_label": "德文名称",
+        "save": "保存",
+        "cancel": "取消",
+        "saved": "事由已保存",
+        "in_use_note": "{count, plural, other {此更改适用于以该事由登记的全部 # 条缺勤。}}年假额度会立即重新计算，包括已关闭月份中的缺勤。未结月份的工时也会重新计算；已提交、已同意或已关闭的月份在重新打开之前保持原有数字。"
       },
       "filter_person": "显示谁的缺勤",
       "confirm_remove_title": "删除这条缺勤记录？",

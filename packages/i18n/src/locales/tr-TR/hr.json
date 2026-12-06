@@ -240,7 +240,9 @@
       "nobody_matches_detail": "Yalnızca burada hesabı olan kişilere çalışan kaydı açılabilir. Hesaplar çalışma alanı ayarlarında Üyeler altında oluşturulur.",
       "everybody_added_detail": "Burada hesabı olan herkesin çalışan kaydı zaten var.",
       "can_approve_own": "Kendi ayını onaylayabilir",
-      "can_approve_own_hint": "Kendi ayını onaylamak ikinci bir göz sayılmaz; bu yüzden başka kimse onaylayamayacaksa dışında kapalıdır. Başka birinin açması gerekir ve bu kaydedilir."
+      "can_approve_own_hint": "Kendi ayını onaylamak ikinci bir göz sayılmaz; bu yüzden başka kimse onaylayamayacaksa dışında kapalıdır. Başka birinin açması gerekir ve bu kaydedilir.",
+      "terms_loading": "Bu kişinin koşulları ve çalışma haftası yükleniyor. Yükleme bitince kaydedebilirsiniz.",
+      "terms_load_failed": "Bu kişinin koşulları ve çalışma haftası yüklenemedi; üzerine yazılmasın diye kaydetme kapatıldı. Bu pencereyi kapatıp yeniden açın."
     },
     "arrangement": {
       "onsite_full_time": "İş yerinde, tam zamanlı",
@@ -539,7 +541,16 @@
         "try_again": "Lütfen tekrar deneyin.",
         "confirm_remove_title": "Bu neden silinsin mi?",
         "confirm_remove_body": "Devamsızlık kaydedilirken “{kind}” artık sunulmayacak. Yalnızca listeden çıkarmak istiyorsanız bunun yerine Pasife al düğmesine basın.",
-        "deleting": "Siliniyor…"
+        "deleting": "Siliniyor…",
+        "edit": "Nedeni düzenle",
+        "edit_title": "“{kind}” nedenini düzenle",
+        "code_label": "Kod",
+        "name_en_label": "İngilizce adı",
+        "name_de_label": "Almanca adı",
+        "save": "Kaydet",
+        "cancel": "İptal",
+        "saved": "Neden kaydedildi",
+        "in_use_note": "{count, plural, one {Değişiklik, bu nedenle kaydedilmiş # devamsızlığa uygulanır.} other {Değişiklik, bu nedenle kaydedilmiş # devamsızlığın tümüne uygulanır.}} İzin hakları, kapatılmış aylardaki devamsızlıklar dahil hemen yeniden hesaplanır. Açık ayların saatleri de yeniden hesaplanır; teslim edilmiş, onaylanmış veya kapatılmış aylar yeniden açılana kadar rakamlarını korur."
       },
       "filter_person": "İzinleri göster",
       "confirm_remove_title": "Bu devamsızlık silinsin mi?",
