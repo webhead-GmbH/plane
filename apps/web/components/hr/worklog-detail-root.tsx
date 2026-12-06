@@ -734,7 +734,7 @@ const EntryRow = ({
       <td className="px-4 py-2">
         <div className="flex items-center gap-2">
           {/*
-           * A new tab, like the rows of every work item list: this table's month, person and grouping
+           * A new tab, like the rows of every work item list: this table's days, person and grouping
            * are held on the screen, not in the address, so leaving it in place would lose them.
            */}
           {href ? (
