@@ -177,7 +177,7 @@ export const SubIssuesListItem = observer(function SubIssuesListItem(props: Prop
   const displayProperties = subIssueFilters?.displayProperties ?? {};
 
   //
-  const handleIssuePeekOverview = (issue: TIssue) => handleRedirection(workspaceSlug, issue, isMobile);
+  const handleIssuePeekOverview = (target: TIssue) => handleRedirection(workspaceSlug, target, isMobile);
 
   if (!issue) return <></>;
 
@@ -215,7 +215,11 @@ export const SubIssuesListItem = observer(function SubIssuesListItem(props: Prop
                     </div>
                   ) : (
                     <div
+                      role="presentation"
                       className="flex h-full w-full cursor-pointer items-center justify-center text-placeholder hover:text-tertiary"
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") e.stopPropagation();
+                      }}
                       onClick={async (e) => {
                         e.preventDefault();
                         e.stopPropagation();
@@ -238,7 +242,7 @@ export const SubIssuesListItem = observer(function SubIssuesListItem(props: Prop
               )}
             </div>
 
-            <div className="flex w-full cursor-pointer items-center gap-3 truncate">
+            <div className="flex w-full cursor-pointer items-center gap-3">
               <WithDisplayPropertiesHOC displayProperties={displayProperties} displayPropertyKey="key">
                 <div className="flex-shrink-0">
                   {projectDetail && (
@@ -254,15 +258,20 @@ export const SubIssuesListItem = observer(function SubIssuesListItem(props: Prop
                 </div>
               </WithDisplayPropertiesHOC>
               <Tooltip label={issue.name} layout="stacked" disabled={isMobile}>
-                <span className="w-0 flex-1 truncate text-body-xs-regular text-primary">{issue.name}</span>
+                <span className="w-0 min-w-24 flex-1 truncate text-body-xs-regular text-primary">{issue.name}</span>
               </Tooltip>
             </div>
 
+            {/* Like the menu below: Enter or Space on a property's dropdown must not open the row. */}
             <div
+              role="presentation"
               className="flex-shrink-0 text-body-xs-regular"
               onClick={(e) => {
                 e.preventDefault();
                 e.stopPropagation();
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") e.stopPropagation();
               }}
             >
               <SubIssuesListItemProperties
