@@ -52,7 +52,7 @@ from plane.hr.services.ledger import (
     rebuild_period,
     settle_day,
 )
-from plane.hr.services.worklog_detail import detail_for
+from plane.hr.services.worklog_detail import detail_for, detail_for_range
 from plane.hr.utils.calendar import hr_local_date
 from plane.hr.utils.resolve import effective, effective_schedule
 
@@ -81,6 +81,20 @@ def _int_param(request, name, default=None, low=None, high=None):
     if high is not None and value > high:
         return default
     return value
+
+
+def _date_param(request, name):
+    """A query parameter as a date (``YYYY-MM-DD``), or None when it is missing or is not one.
+
+    Held to the same years as the month parameters, so nothing a typo produces
+    reaches a date sum it cannot hold.
+    """
+    raw = (request.query_params.get(name) or "").strip()
+    try:
+        value = date.fromisoformat(raw)
+    except ValueError:
+        return None
+    return value if MIN_YEAR <= value.year <= MAX_YEAR else None
 
 
 def _requested_month(request, profile=None):
@@ -256,7 +270,7 @@ class HrPeriodDaysEndpoint(BaseAPIView):
 
 
 class HrWorklogDetailEndpoint(BaseAPIView):
-    """Which work items a month's hours went on, grouped as asked.
+    """Which work items a month's hours went on, or any stretch of days' (``start`` to ``end``), grouped as asked.
 
     The month has only ever shown a figure per day. This is the answer to the
     question that figure invites — and it is a read: nothing here rebuilds, so
@@ -273,7 +287,6 @@ class HrWorklogDetailEndpoint(BaseAPIView):
         if profile is None:
             return Response({"error": "Not found."}, status=status.HTTP_404_NOT_FOUND)
 
-        year, month = _requested_month(request, profile)
         grouping = request.query_params.get("group_by") or "day"
         # A project to look at, and something to search for. A project that is not an id is no project:
         # a typo should show everything rather than nothing, and never reach the query.
@@ -281,19 +294,22 @@ class HrWorklogDetailEndpoint(BaseAPIView):
             project = str(UUID(request.query_params.get("project") or "")) or None
         except ValueError:
             project = None
-        return Response(
-            detail_for(
-                profile,
-                year,
-                month,
-                grouping,
-                project=project,
-                query=(request.query_params.get("q") or "")[:100],
-                # What everybody else logged on a work item is for whoever looks after the team.
-                include_everyone=request.hr_is_manager,
-            ),
-            status=status.HTTP_200_OK,
-        )
+        narrowing = {
+            "project": project,
+            "query": (request.query_params.get("q") or "")[:100],
+            # What everybody else logged on a work item is for whoever looks after the team.
+            "include_everyone": request.hr_is_manager,
+        }
+
+        # Any stretch of days — today, a week, a fortnight — when both ends are given and both are dates.
+        # Otherwise a month, as before: a typo in either end shows the month rather than nothing.
+        start = _date_param(request, "start")
+        end = _date_param(request, "end")
+        if start is not None and end is not None:
+            return Response(detail_for_range(profile, start, end, grouping, **narrowing), status=status.HTTP_200_OK)
+
+        year, month = _requested_month(request, profile)
+        return Response(detail_for(profile, year, month, grouping, **narrowing), status=status.HTTP_200_OK)
 
 
 class HrPeriodRecomputeEndpoint(BaseAPIView):

@@ -736,3 +736,185 @@ class TestWhatAWorkItemHasTakenInAll:
     def test_a_listing_without_work_items_has_no_totals(self, person):
         user, profile = person
         assert ask_for(user, profile).json()["work_item_totals"] == {}
+
+
+def ask_between(user, profile, start, end, group_by="day", **params):
+    query = "".join(f"&{key}={value}" for key, value in params.items())
+    return client_for(user).get(f"{URL}?profile_id={profile.id}&start={start}&end={end}&group_by={group_by}{query}")
+
+
+def close_month(profile, year, month):
+    """Freeze one month only, on the figures it was rebuilt to."""
+    first = date(year, month, 1)
+    actual = sum(
+        HrPeriodDay.objects.filter(profile_id=profile.id, work_date__year=year, work_date__month=month).values_list(
+            "project_minutes", flat=True
+        )
+    )
+    HrPeriod.objects.filter(profile_id=profile.id, period_start=first).update(
+        state=HrPeriod.State.LOCKED, target_minutes=9240, actual_minutes=actual, balance_minutes=0
+    )
+
+
+class TestAnyStretchOfDays:
+    """Today, a week, a fortnight across two months: the same rows, cut to the days asked for.
+
+    A month is still read the way it always was — a closed one from what it counted, an open one
+    from what is there now — and only then cut. So a stretch that runs across a closed and an open
+    month reads each half its own way, and nothing it shows disagrees with the month it came from.
+    """
+
+    def test_a_single_day_shows_that_day_only(self, person):
+        user, profile = person
+        _, issue = somewhere_to_work(user, profile.workspace)
+        log(profile, issue, utc_at(2026, 3, 2, 8), 3600)
+        log(profile, issue, utc_at(2026, 3, 3, 8), 1800)
+        rebuild_period(profile, *MARCH)
+
+        body = ask_between(user, profile, "2026-03-03", "2026-03-03").json()
+
+        assert [row["day"] for row in hours_in(body)] == ["2026-03-03"]
+        assert body["work_item_minutes"] == 30
+        assert (body["start"], body["end"]) == ("2026-03-03", "2026-03-03")
+        assert [(month["year"], month["month"]) for month in body["months"]] == [(2026, 3)]
+
+    def test_the_day_is_still_the_subject_s_day(self, person):
+        """23:30 UTC on the 2nd is the 3rd in Vienna, so it is the 3rd's hour and not the 2nd's."""
+        user, profile = person
+        _, issue = somewhere_to_work(user, profile.workspace)
+        log(profile, issue, utc_at(2026, 3, 2, 23, 30), 3600)
+
+        assert ask_between(user, profile, "2026-03-02", "2026-03-02").json()["work_item_minutes"] == 0
+        assert ask_between(user, profile, "2026-03-03", "2026-03-03").json()["work_item_minutes"] == 60
+
+    def test_a_stretch_across_a_closed_and_an_open_month_reads_each_its_own_way(self, person):
+        user, profile = person
+        _, issue = somewhere_to_work(user, profile.workspace)
+        log(profile, issue, utc_at(2026, 2, 27, 8), 3600)
+        log(profile, issue, utc_at(2026, 3, 2, 8), 1800)
+        rebuild_period(profile, 2026, 2)
+        rebuild_period(profile, *MARCH)
+        close_month(profile, 2026, 2)
+        # Written into February after it closed: February never counted it, so neither may this.
+        log(profile, issue, utc_at(2026, 2, 26, 8), 7200)
+
+        body = ask_between(user, profile, "2026-02-20", "2026-03-05").json()
+
+        assert [row["day"] for row in hours_in(body)] == ["2026-03-02", "2026-02-27"]
+        assert body["work_item_minutes"] == 90
+        assert body["months"] == [
+            {"year": 2026, "month": 2, "period_state": HrPeriod.State.LOCKED, "is_settled": True},
+            {"year": 2026, "month": 3, "period_state": HrPeriod.State.OPEN, "is_settled": False},
+        ]
+        # Not every month in it is closed, and no one month's state speaks for the stretch.
+        assert body["is_settled"] is False
+        assert body["period_state"] is None
+
+    def test_a_week_across_the_month_boundary_is_one_week(self, person):
+        """Monday 30 March to Sunday 5 April: two months, one week, and the subtotals still close."""
+        user, profile = person
+        _, issue = somewhere_to_work(user, profile.workspace)
+        for when in (utc_at(2026, 3, 30, 8), utc_at(2026, 3, 31, 8), utc_at(2026, 4, 1, 8)):
+            log(profile, issue, when, 40)
+        rebuild_period(profile, *MARCH)
+        rebuild_period(profile, 2026, 4)
+
+        body = ask_between(user, profile, "2026-03-30", "2026-04-05", group_by="week").json()
+
+        assert [(group["first_day"], group["entries"]) for group in body["groups"]] == [("2026-03-30", 3)]
+        assert body["totals_reconcile"] is True
+        # Rounded per day, as each month rounds it: 40 seconds is a minute three times over.
+        assert body["work_item_minutes"] == 3
+        assert sum(group["minutes"] for group in body["groups"]) == body["work_item_minutes"]
+
+    def test_only_what_the_stretch_counted_and_lost_is_missing(self, person):
+        """An entry erased from a closed month is missing from the days it was filed under, not from every day."""
+        user, profile = person
+        _, issue = somewhere_to_work(user, profile.workspace)
+        log(profile, issue, utc_at(2026, 3, 2, 8), 3600)
+        erased = log(profile, issue, utc_at(2026, 3, 20, 8), 3600)
+        rebuild_period(profile, *MARCH)
+        close(profile)
+        IssueWorkLog.all_objects.filter(pk=erased.id).delete()
+
+        assert ask_between(user, profile, "2026-03-01", "2026-03-10").json()["missing"] == 0
+        assert ask_between(user, profile, "2026-03-15", "2026-03-31").json()["missing"] == 1
+        assert ask(user, profile).json()["missing"] == 1
+
+    def test_the_other_hours_are_cut_to_the_same_days(self, person):
+        user, profile = person
+        for day, minutes in ((2, 90), (10, 30)):
+            HrTimeEntry.objects.create(
+                workspace=profile.workspace, profile=profile, entry_date=date(2026, 3, day), minutes=minutes
+            )
+
+        body = ask_between(user, profile, "2026-03-09", "2026-03-15").json()
+
+        assert body["other_minutes"] == 30
+        assert [entry["day"] for entry in body["other"]] == ["2026-03-10"]
+
+    def test_a_project_and_a_search_still_narrow_a_stretch(self, person):
+        user, profile = person
+        project_a, issue_a = somewhere_to_work(user, profile.workspace, name="Fix the login")
+        _, issue_b = somewhere_to_work(user, profile.workspace, name="Plan the launch")
+        log(profile, issue_a, utc_at(2026, 3, 2, 8), 3600)
+        log(profile, issue_b, utc_at(2026, 3, 2, 9), 1800)
+
+        by_project = ask_between(user, profile, "2026-03-02", "2026-03-02", project=project_a.id).json()
+        by_search = ask_between(user, profile, "2026-03-02", "2026-03-02", q="launch").json()
+
+        assert [row["issue_name"] for row in hours_in(by_project)] == ["Fix the login"]
+        assert [row["issue_name"] for row in hours_in(by_search)] == ["Plan the launch"]
+
+    def test_a_month_still_says_which_days_it_covered(self, person):
+        """Asked by year and month, the answer names the month's days and its own state, as before."""
+        user, profile = person
+        _, issue = somewhere_to_work(user, profile.workspace)
+        log(profile, issue, utc_at(2026, 3, 2, 8), 3600)
+        rebuild_period(profile, *MARCH)
+
+        body = ask(user, profile).json()
+
+        assert (body["start"], body["end"]) == ("2026-03-01", "2026-03-31")
+        assert (body["year"], body["month"]) == MARCH
+        assert body["period_state"] == HrPeriod.State.OPEN
+        assert len(body["months"]) == 1
+
+    def test_a_colleague_cannot_read_somebody_else_s_stretch(self, person):
+        _, profile = person
+        colleague = new_user()
+        employ(profile.workspace, colleague)
+
+        assert ask_between(colleague, profile, "2026-03-01", "2026-03-02").status_code == 404
+
+
+class TestABadStretchDoesNotBreakIt:
+    def test_a_stretch_given_backwards_is_turned_round(self, person):
+        user, profile = person
+        body = ask_between(user, profile, "2026-03-10", "2026-03-01").json()
+        assert (body["start"], body["end"]) == ("2026-03-01", "2026-03-10")
+
+    def test_a_stretch_longer_than_a_year_is_cut_to_one(self, person):
+        user, profile = person
+        body = ask_between(user, profile, "2024-01-01", "2026-12-31").json()
+        assert (body["start"], body["end"]) == ("2024-01-01", "2024-12-31")
+        assert len(body["months"]) == 12
+
+    @pytest.mark.parametrize(
+        ("start", "end"),
+        [
+            ("2026-03-03", "garbage"),
+            ("2026-03-03", ""),
+            ("2026-02-30", "2026-03-03"),
+            ("0001-01-01", "2026-03-03"),
+            ("2026-03-03", "9999-12-31"),
+            ("';%20drop%20table%20--", "2026-03-03"),
+        ],
+    )
+    def test_an_end_that_is_not_a_date_falls_back_to_the_month(self, person, start, end):
+        """A typo in either end shows the month asked about rather than nothing, or an error."""
+        user, profile = person
+        response = client_for(user).get(f"{URL}?profile_id={profile.id}&year=2026&month=3&start={start}&end={end}")
+
+        assert response.status_code == 200
+        assert (response.json()["start"], response.json()["end"]) == ("2026-03-01", "2026-03-31")

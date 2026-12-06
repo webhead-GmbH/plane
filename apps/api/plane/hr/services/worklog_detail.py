@@ -326,17 +326,20 @@ def work_item_totals(profile, rows, include_everyone=False):
     }
 
 
-def detail_for(profile, year, month, grouping="day", *, project=None, query="", include_everyone=False):
-    """A month's hours, entry by entry, grouped as asked.
+# The longest stretch one request may cover. A year of one person's entries is a
+# few thousand rows at most; anything longer is a typo or a scrape, and it is cut
+# here rather than refused, with the dates actually used sent back.
+MAX_RANGE_DAYS = 366
 
-    Reads only. A closed month is explained by what it counted, an open one by
-    what is there now — and nothing here rebuilds anything, because a screen
-    that recomputed on being looked at would rewrite figures somebody had
-    already read.
 
-    A project and a search narrow what is listed; the figures and the groups then describe what is
-    listed, and `filtered` says so. The project list and the "rows it cannot show" count stay about
-    the whole month.
+def _month_slice(profile, year, month, start, end):
+    """One month's rows and other hours, cut to the days from ``start`` to ``end``.
+
+    The month decides how it is read, never the range: a closed month is explained
+    by what it counted and an open one by what is there now, so a range that runs
+    across both reads each half its own way. Only then are the days outside the
+    range dropped, which keeps whole days — and so whole (day, project) rounding
+    buckets — on either side of the cut.
     """
     # The local first and last of the month. Taken from the calendar rather than
     # from the UTC bounds: east of Greenwich the lower bound is the previous
@@ -358,29 +361,97 @@ def detail_for(profile, year, month, grouping="day", *, project=None, query="", 
         counted = {str(identifier): day for day, logged, _ in stored for identifier in (logged or [])}
         entry_ids = [identifier for _, _, entered in stored for identifier in (entered or [])]
 
-    rows = _worklog_rows(profile, first, last, counted=counted)
-    entries = _entry_rows(profile, first, last, ids=entry_ids)
+    # The live read already keeps to the month's days; a pinned one takes the day
+    # the month filed each entry under, so both are cut by that same day here.
+    rows = [row for row in _worklog_rows(profile, first, last, counted=counted) if start <= row["day"] <= end]
+    entries = [entry for entry in _entry_rows(profile, first, last, ids=entry_ids) if start <= entry["day"] <= end]
 
     # Counted from what the month recorded against what could be resolved, not
     # from a flag on the rows that came back. A soft-deleted row still returns
     # and can say it is gone; a hard-deleted one returns nothing at all, and
     # only the ids were ever snapshotted — no duration, no name. So the honest
     # figure is the difference, and the screen can say how many rows it cannot
-    # show rather than quietly showing fewer.
-    missing = max(len(counted) - len(rows), 0) if counted is not None else 0
+    # show rather than quietly showing fewer. Only the ids filed under a day in
+    # the range are the range's to miss.
+    missing = 0
+    if counted is not None:
+        missing = max(sum(1 for day in counted.values() if start <= day <= end) - len(rows), 0)
+
+    return {"period": period, "settled": settled, "rows": rows, "entries": entries, "missing": missing}
+
+
+def _months_from(start, end):
+    """The months a stretch of days touches, newest first, as (year, month)."""
+    year, month = end.year, end.month
+    while (year, month) >= (start.year, start.month):
+        yield year, month
+        year, month = (year - 1, 12) if month == 1 else (year, month - 1)
+
+
+def detail_for(profile, year, month, grouping="day", *, project=None, query="", include_everyone=False):
+    """A month's hours, entry by entry, grouped as asked: the range of its first to its last day."""
+    first, last = month_range(year, month)
+    return detail_for_range(
+        profile, first, last, grouping, project=project, query=query, include_everyone=include_everyone
+    )
+
+
+def detail_for_range(profile, start, end, grouping="day", *, project=None, query="", include_everyone=False):
+    """The hours from one day to another, entry by entry, grouped as asked.
+
+    Reads only. A closed month is explained by what it counted, an open one by
+    what is there now — and nothing here rebuilds anything, because a screen
+    that recomputed on being looked at would rewrite figures somebody had
+    already read.
+
+    A project and a search narrow what is listed; the figures and the groups then describe what is
+    listed, and `filtered` says so. The project list and the "rows it cannot show" count stay about
+    the whole range.
+    """
+    if end < start:
+        start, end = end, start
+    if (end - start).days >= MAX_RANGE_DAYS:
+        end = start + timedelta(days=MAX_RANGE_DAYS - 1)
+
+    # Newest month first: each month's rows already come newest first, so laying
+    # the months end to end keeps the whole list in that order.
+    slices = [(year, month, _month_slice(profile, year, month, start, end)) for year, month in _months_from(start, end)]
+    rows = [row for _, _, piece in slices for row in piece["rows"]]
+    entries = [entry for _, _, piece in slices for entry in piece["entries"]]
+    missing = sum(piece["missing"] for _, _, piece in slices)
+    months = [
+        {
+            "year": year,
+            "month": month,
+            "period_state": piece["period"].state if piece["period"] else None,
+            "is_settled": piece["settled"],
+        }
+        for year, month, piece in reversed(slices)
+    ]
+    # One month's word is only meaningful when the range lies inside one month.
+    # Across several, each month keeps its own in `months`.
+    single = months[0] if len(months) == 1 else None
+
     projects = _projects_in(rows)
     filtered = bool(project) or bool((query or "").strip())
     rows, entries = narrow(rows, entries, project=project, query=query)
 
     return {
-        "year": year,
-        "month": month,
+        # The month the range starts in, for a reader that still thinks in months.
+        "year": start.year,
+        "month": start.month,
+        # The days actually read: a range that was too long, or given backwards,
+        # comes back as the one that was used.
+        "start": start.isoformat(),
+        "end": end.isoformat(),
+        "months": months,
         "grouping": grouping if grouping in GROUPINGS else "day",
         # Whether these rows are the month's own record or today's answer to the
         # same question. A closed month says so, because its rows can no longer
-        # change and its figures no longer move with them.
-        "is_settled": settled,
-        "period_state": period.state if period else None,
+        # change and its figures no longer move with them. Across several months
+        # it is true only when every one of them is closed.
+        "is_settled": all(month["is_settled"] for month in months),
+        "period_state": single["period_state"] if single else None,
         "work_item_minutes": _bucketed_minutes(rows),
         "other_minutes": sum(entry["minutes"] for entry in entries),
         "running": sum(1 for row in rows if row["is_running"]),

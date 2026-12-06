@@ -352,12 +352,27 @@ export type THrWorklogOtherRow = {
   project_name: string;
 };
 
-export type THrWorklogDetail = {
+/** One month a stretch of days touches, and how that month stands. */
+export type THrWorklogDetailMonth = {
   year: number;
   month: number;
-  grouping: THrWorklogGrouping;
-  /** Whether these are the month's own record or today's answer to it. */
+  period_state: EHrPeriodState | null;
   is_settled: boolean;
+};
+
+export type THrWorklogDetail = {
+  /** The month the days start in. */
+  year: number;
+  month: number;
+  /** The days actually read, as `YYYY-MM-DD`: a stretch longer than a year comes back cut to one. */
+  start: string;
+  end: string;
+  /** Every month the days touch, oldest first. */
+  months: THrWorklogDetailMonth[];
+  grouping: THrWorklogGrouping;
+  /** Whether these are the months' own record or today's answer to them: true only when every month is closed. */
+  is_settled: boolean;
+  /** The month's state when the days lie inside one month, otherwise null. */
   period_state: EHrPeriodState | null;
   work_item_minutes: number;
   other_minutes: number;
@@ -885,7 +900,8 @@ export class HrService extends APIService {
   }
 
   /**
-   * Where a month's hours went, entry by entry.
+   * Where the hours from one day to another went, entry by entry (both days
+   * included, as `YYYY-MM-DD`; a whole month is its first to its last day).
    *
    * Always for one person. Unscoped this would return every work item name and
    * note the caller may see, which for a manager is the whole company — a great
@@ -893,15 +909,15 @@ export class HrService extends APIService {
    */
   async worklogDetail(
     profileId: string,
-    year: number,
-    month: number,
+    start: string,
+    end: string,
     groupBy: THrWorklogGrouping,
     project = "",
     query = ""
   ): Promise<THrWorklogDetail> {
     const narrowed = `${project ? `&project=${encodeURIComponent(project)}` : ""}${query ? `&q=${encodeURIComponent(query)}` : ""}`;
     return this.get(
-      `${this.base}/worklogs/?profile_id=${profileId}&year=${year}&month=${month}&group_by=${groupBy}${narrowed}`
+      `${this.base}/worklogs/?profile_id=${profileId}&start=${start}&end=${end}&group_by=${groupBy}${narrowed}`
     )
       .then((response) => response?.data)
       .catch((error) => {
