@@ -122,13 +122,18 @@ class TestAskingForALink:
         app.link_request(account_name="می‌خواهم علی")
         assert AgentAuthorizationRequest.objects.get().account_name == "می‌خواهم علی"
 
-    def test_the_app_is_throttled_by_address(self, app, monkeypatch):
+    def test_the_app_is_throttled_by_address(self, app, monkeypatch, settings):
         from plane.agent.throttles import OAuthRateThrottle
 
         monkeypatch.setattr(OAuthRateThrottle, "rate", "2/minute")
-        # Each call claims a different origin in a header the caller writes. That must not buy a fresh allowance.
+        # One proxy in front, the default, pinned so a NUM_PROXIES in the local .env cannot change the result.
+        settings.REST_FRAMEWORK = {**settings.REST_FRAMEWORK, "NUM_PROXIES": 1}
+        # Each call claims a different origin in the part of the header the caller writes; the proxy appends the
+        # address it was really called from. The claim must not buy a fresh allowance.
         responses = [
-            app.link_request(auth={**app.credentials(), "HTTP_X_FORWARDED_FOR": f"203.0.113.{number}"})[0]
+            app.link_request(
+                auth={**app.credentials(), "HTTP_X_FORWARDED_FOR": f"203.0.113.{number}, 198.51.100.7"}
+            )[0]
             for number in range(4)
         ]
         assert [response.status_code for response in responses] == [201, 201, 429, 429]

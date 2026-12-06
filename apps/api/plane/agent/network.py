@@ -10,10 +10,11 @@ Used for a rate limit, that lets anybody get a fresh allowance by varying a head
 The only entry that can be trusted is the one the nearest of *our* proxies wrote,
 which is counted from the end: that is what `NUM_PROXIES` says how to find.
 
-Without `NUM_PROXIES` nothing in the header can be trusted, so the address of the
-connection itself is used. Behind a proxy that is the proxy, and all callers then
-share one allowance; that is the safe way to be wrong, and the operations guide says
-to set `NUM_PROXIES`.
+`NUM_PROXIES` is 1 unless the environment says otherwise: the bundled proxy, which
+appends the address it was called from. With a second hop in front of it (a load
+balancer, a CDN) it has to be raised by one per hop, or every caller is counted as
+that hop. Set to 0, nothing in the header is trusted and the address of the
+connection itself is used.
 """
 
 # Python imports
