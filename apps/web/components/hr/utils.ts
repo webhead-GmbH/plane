@@ -141,6 +141,34 @@ export function formatMonthLabel(isoDate: string, locale?: string): string {
   return date.toLocaleDateString(locale, { month: "long", year: "numeric" });
 }
 
+/**
+ * A stretch of days, both ends included: `Sun, 6 Dec 2026` for one day, and
+ * `30 Nov – 6 Dec 2026` for more, in the reader's own way of writing a range.
+ */
+export function formatDayRange(start: string, end: string, locale?: string): string {
+  const from = new Date(`${start}T00:00:00`);
+  const to = new Date(`${end}T00:00:00`);
+  if (Number.isNaN(from.getTime()) || Number.isNaN(to.getTime())) return `${start} – ${end}`;
+  if (start === end)
+    return from.toLocaleDateString(locale, { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  return new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" }).formatRange(from, to);
+}
+
+/** A month or a run of months: `Nov 2026`, `Oct – Dec 2026`. */
+export function formatMonthRange(
+  first: { year: number; month: number },
+  last: { year: number; month: number },
+  locale?: string
+): string {
+  const from = new Date(first.year, first.month - 1, 1);
+  if (first.year === last.year && first.month === last.month)
+    return from.toLocaleDateString(locale, { month: "short", year: "numeric" });
+  return new Intl.DateTimeFormat(locale, { month: "short", year: "numeric" }).formatRange(
+    from,
+    new Date(last.year, last.month - 1, 1)
+  );
+}
+
 /** A day as `YYYY-MM-DD`, in the reader's own calendar rather than in UTC. */
 export function isoDay(date: Date): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;

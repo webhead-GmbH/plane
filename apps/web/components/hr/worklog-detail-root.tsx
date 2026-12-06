@@ -31,10 +31,11 @@ import {
 // local imports
 import { HrFigure } from "./figure";
 import { useTickingNow } from "./running-timer";
-import { DetailPeriodPicker, rangeAround, type TDetailRange } from "./worklog-detail-period";
+import { DetailPeriodPicker } from "./worklog-detail-period";
+import { rangeAround, type TDetailRange } from "./worklog-detail-range";
 import { DetailFilters, ExportButton, FilteredNote, GroupingTabs } from "./worklog-detail-tools";
 import { CATEGORY_KEY } from "./worklog-detail-export";
-import { formatDayLabel, formatDayWithYear, formatMinutes, isoDay, periodStateKey } from "./utils";
+import { formatDayLabel, formatDayWithYear, formatMinutes, formatMonthRange, isoDay, periodStateKey } from "./utils";
 
 const hrService = new HrService();
 
@@ -419,16 +420,6 @@ const monthRuns = (months: THrWorklogDetailMonth[]) => {
   return runs;
 };
 
-/** One month, or a run of them, by name: "Nov 2026", "Oct – Dec 2026". */
-const runLabel = (first: THrWorklogDetailMonth, last: THrWorklogDetailMonth, locale?: string) => {
-  const from = new Date(first.year, first.month - 1, 1);
-  if (first === last) return from.toLocaleDateString(locale, { month: "short", year: "numeric" });
-  return new Intl.DateTimeFormat(locale, { month: "short", year: "numeric" }).formatRange(
-    from,
-    new Date(last.year, last.month - 1, 1)
-  );
-};
-
 /**
  * Where each month the days touch stands: handed in, agreed, closed, or not yet.
  *
@@ -447,7 +438,7 @@ const MonthsStateFigure = ({ months }: { months: THrWorklogDetailMonth[] }) => {
       <HrFigure
         label={t("hr.detail.months_state")}
         value={t(periodStateKey(runs[0].state))}
-        hint={runLabel(runs[0].first, runs[0].last, currentLocale)}
+        hint={formatMonthRange(runs[0].first, runs[0].last, currentLocale)}
       />
     );
 
@@ -460,7 +451,7 @@ const MonthsStateFigure = ({ months }: { months: THrWorklogDetailMonth[] }) => {
             key={`${run.first.year}-${run.first.month}`}
             className="flex items-baseline justify-between gap-3 text-13"
           >
-            <span className="text-tertiary">{runLabel(run.first, run.last, currentLocale)}</span>
+            <span className="text-tertiary">{formatMonthRange(run.first, run.last, currentLocale)}</span>
             <span className="font-medium text-primary">{t(periodStateKey(run.state))}</span>
           </li>
         ))}
