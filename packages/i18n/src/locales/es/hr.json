@@ -240,7 +240,9 @@
       "nobody_matches_detail": "Solo las personas que ya tienen cuenta aquí pueden tener un registro laboral. Las cuentas se crean en la configuración del espacio, en Miembros.",
       "everybody_added_detail": "Todas las personas con cuenta aquí ya tienen un registro laboral.",
       "can_approve_own": "Puede aprobar su propio mes",
-      "can_approve_own_hint": "Aprobar el propio mes no es una segunda opinión, por eso esta opción está desactivada salvo que nadie más pudiera aprobarlo. Otra persona tiene que activarla y queda registrada."
+      "can_approve_own_hint": "Aprobar el propio mes no es una segunda opinión, por eso esta opción está desactivada salvo que nadie más pudiera aprobarlo. Otra persona tiene que activarla y queda registrada.",
+      "terms_loading": "Cargando las condiciones y la semana laboral de esta persona. Podrá guardar en cuanto se carguen.",
+      "terms_load_failed": "No se han podido cargar las condiciones y la semana laboral de esta persona, así que Guardar está desactivado para no sobrescribirlas. Cierre esta ventana y vuelva a abrirla."
     },
     "arrangement": {
       "onsite_full_time": "Presencial, jornada completa",
@@ -539,7 +541,16 @@
         "try_again": "Inténtelo de nuevo.",
         "confirm_remove_title": "¿Eliminar este motivo?",
         "confirm_remove_body": "«{kind}» dejará de ofrecerse al registrar una ausencia. Pulse Desactivar si solo quiere quitarlo de la lista.",
-        "deleting": "Eliminando…"
+        "deleting": "Eliminando…",
+        "edit": "Editar motivo",
+        "edit_title": "Editar «{kind}»",
+        "code_label": "Código",
+        "name_en_label": "Nombre en inglés",
+        "name_de_label": "Nombre en alemán",
+        "save": "Guardar",
+        "cancel": "Cancelar",
+        "saved": "Motivo guardado",
+        "in_use_note": "{count, plural, one {El cambio se aplica a la # ausencia registrada con este motivo.} other {El cambio se aplica a las # ausencias registradas con este motivo.}} Los saldos de vacaciones se recalculan en el acto, incluidas las ausencias de meses cerrados. Las horas de los meses abiertos también se recalculan; los meses ya entregados, aprobados o cerrados conservan sus cifras hasta que se reabran."
       },
       "filter_person": "Mostrar ausencias de",
       "confirm_remove_title": "¿Eliminar esta ausencia?",

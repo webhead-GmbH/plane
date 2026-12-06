@@ -250,6 +250,19 @@ Die Tabelle listet jeden Grund auf, mit **Zählt als gearbeitet** und **Vom Urla
 
 **Wenn die Liste leer ist**, steht in der Tabelle **Noch keine Gründe angelegt.**, und darunter **Die üblichen Gründe hinzufügen**. Ein Druck darauf legt die sechs Gründe aus der Tabelle weiter oben auf dieser Seite auf einmal an. Solange es keinen einzigen Grund gibt, kann niemand Urlaub beantragen: Das Feld **Grund** hat nichts zur Auswahl. Die Schaltfläche gibt es nur, solange die Liste leer ist.
 
+**Um einen Grund zu berichtigen**, klicken Sie in seiner Zeile auf den Stift. Das Formular unten im Dialog wird zu **„…“ bearbeiten**, mit **Code**, **Name auf Englisch**, **Name auf Deutsch** und den beiden Schaltern des Grundes. Ändern Sie, was falsch ist, und klicken Sie auf **Speichern**. **Abbrechen** lässt den Grund, wie er war.
+
+Eine Berichtigung erreicht jede Abwesenheit, die bereits unter dem Grund erfasst ist, es muss also nichts neu erfasst werden:
+
+- **Der Tag wird vom Urlaubskonto abgezogen** ein- oder auszuschalten ändert sofort das Urlaubskonto aller, die eine Abwesenheit unter diesem Grund haben, auch mit Abwesenheiten in abgeschlossenen Monaten.
+- Die Stunden noch offener Monate werden neu berechnet. Bereits abgegebene, genehmigte oder abgeschlossene Monate behalten ihre Zahlen, bis sie wieder geöffnet werden.
+
+Bevor Sie speichern, sagt ein Hinweis unter den Schaltern, wie viele Abwesenheiten die Änderung erreicht, zum Beispiel: _Die Änderung gilt für alle 4 Abwesenheiten, die unter diesem Grund erfasst sind._ Er erscheint, wenn Sie bei einem verwendeten Grund einen Schalter umgelegt haben.
+
+Wurden also ein paar Stunden Urlaub unter einem Grund erfasst, der nicht vom Urlaubskonto abgeht, etwa **Sonstiges (bezahlt)**, gibt es zwei Wege, das richtigzustellen. Ist nur diese Abwesenheit falsch, klicken Sie bei ihr auf den Stift und wählen den richtigen **Grund**. Ist der Grund selbst falsch und hätte alles darunter vom Urlaubskonto abgehen sollen, berichtigen Sie den Grund.
+
+Beim Bearbeiten bleibt der Code so, wie Sie ihn eintippen. Über ihn findet auch eine Datei mit früheren Abwesenheiten ihren Grund (siehe „Stunden von anderswo übernehmen“), eine danach vorbereitete Datei muss also den neuen Code verwenden.
+
 **Damit ein Grund nicht mehr angeboten wird**, klicken Sie in seiner Zeile auf **Deaktivieren**. Er verschwindet aus dem Feld **Grund**, wenn jemand eine Abwesenheit erfasst, und jede bereits damit erfasste Abwesenheit bleibt lesbar und richtig benannt. **Reaktivieren** holt ihn zurück.
 
 **Um einen Grund hinzuzufügen**, füllen Sie unten die beiden Felder aus und klicken Sie auf **Hinzufügen**.
@@ -261,7 +274,7 @@ Die Tabelle listet jeden Grund auf, mit **Zählt als gearbeitet** und **Vom Urla
 
 Zwei Warnungen zu diesem Feld:
 
-- **Der als Beispiel gezeigte Code ist bereits vergeben.** Der Urlaub ist unter diesem Code bereits angelegt. Legen Sie einen Grund mit einem Code an, der sich nur in der Groß- und Kleinschreibung unterscheidet, bekommen Sie einen zweiten Grund, der wie Urlaub aussieht, aber nicht vom Urlaubskonto abgeht, weil dieser Schalter zu Beginn aus ist. Geben Sie einem neuen Grund einen eigenen Code, etwa `TRAINING`.
+- **Der als Beispiel gezeigte Code ist bereits vergeben.** Der Urlaub ist unter diesem Code bereits angelegt. Ein Code, den schon ein anderer Grund hat, ob in Groß- oder Kleinbuchstaben, wird abgelehnt mit „Another reason already has this code.“ Geben Sie einem neuen Grund einen eigenen Code, etwa `TRAINING`.
 - **Das zweite Kästchen anzuhaken und das erste abzuhaken** ergibt einen Grund, der jemandes Urlaub verbraucht und für dessen Monat nichts anrechnet. Vor dieser Kombination wird nicht gewarnt.
 
 **Einen Grund zu löschen** wird verweigert, sobald etwas damit erfasst ist. Die Meldung sagt, wie viele Abwesenheiten es sind, und endet mit: _Klicken Sie stattdessen auf Deaktivieren: Der Grund verschwindet aus der Auswahlliste, und die bestehenden Einträge bleiben lesbar._ Das ist auch das Richtige — klicken Sie auf **Deaktivieren**.

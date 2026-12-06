@@ -240,7 +240,9 @@
       "nobody_matches_detail": "Somente pessoas que já têm conta aqui podem ter registro de emprego. Contas são criadas nas configurações do workspace, em Membros.",
       "everybody_added_detail": "Todos com conta aqui já têm registro de emprego.",
       "can_approve_own": "Pode aprovar o próprio mês",
-      "can_approve_own_hint": "Aprovar o próprio mês não é uma segunda conferência, por isso esta opção fica desativada, a menos que mais ninguém possa aprovar. Outra pessoa precisa ativá-la, e isso fica registrado."
+      "can_approve_own_hint": "Aprovar o próprio mês não é uma segunda conferência, por isso esta opção fica desativada, a menos que mais ninguém possa aprovar. Outra pessoa precisa ativá-la, e isso fica registrado.",
+      "terms_loading": "Carregando as condições e a semana de trabalho desta pessoa. Será possível salvar assim que forem carregadas.",
+      "terms_load_failed": "Não foi possível carregar as condições e a semana de trabalho desta pessoa, então Salvar está desativado para não sobrescrevê-las. Feche esta janela e abra de novo."
     },
     "rates": {
       "title": "Quanto vale o tempo de {person}",
@@ -687,7 +689,16 @@
         "try_again": "Tente novamente.",
         "confirm_remove_title": "Excluir este motivo?",
         "confirm_remove_body": "“{kind}” deixará de ser oferecido ao registrar uma ausência. Clique em Desativar se você só quer tirá-lo da lista.",
-        "deleting": "Excluindo…"
+        "deleting": "Excluindo…",
+        "edit": "Editar motivo",
+        "edit_title": "Editar “{kind}”",
+        "code_label": "Código",
+        "name_en_label": "Nome em inglês",
+        "name_de_label": "Nome em alemão",
+        "save": "Salvar",
+        "cancel": "Cancelar",
+        "saved": "Motivo salvo",
+        "in_use_note": "{count, plural, one {A mudança vale para a # ausência registrada com este motivo.} other {A mudança vale para todas as # ausências registradas com este motivo.}} Os saldos de férias são recalculados na hora, incluindo as ausências de meses fechados. As horas dos meses abertos também são recalculadas; os meses já entregues, aprovados ou fechados mantêm seus números até serem reabertos."
       },
       "filter_person": "Mostrar ausências de",
       "confirm_remove_title": "Excluir esta ausência?",

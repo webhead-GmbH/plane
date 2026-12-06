@@ -240,7 +240,9 @@
       "nobody_matches_detail": "Nur Personen mit einem Konto hier können einen Personaldatensatz bekommen. Konten werden in den Workspace-Einstellungen unter Mitglieder angelegt.",
       "everybody_added_detail": "Alle mit einem Konto hier haben bereits einen Personaldatensatz.",
       "can_approve_own": "Darf den eigenen Monat genehmigen",
-      "can_approve_own_hint": "Den eigenen Monat zu genehmigen ist keine Kontrolle durch eine zweite Person. Deshalb ist diese Option nur für den Fall gedacht, dass sonst niemand genehmigen könnte. Sie muss von jemand anderem eingeschaltet werden und wird protokolliert."
+      "can_approve_own_hint": "Den eigenen Monat zu genehmigen ist keine Kontrolle durch eine zweite Person. Deshalb ist diese Option nur für den Fall gedacht, dass sonst niemand genehmigen könnte. Sie muss von jemand anderem eingeschaltet werden und wird protokolliert.",
+      "terms_loading": "Bedingungen und Arbeitswoche dieser Person werden geladen. Speichern ist möglich, sobald sie geladen sind.",
+      "terms_load_failed": "Bedingungen und Arbeitswoche dieser Person konnten nicht geladen werden. Speichern ist deshalb gesperrt, damit nichts überschrieben wird. Schließen Sie das Fenster und öffnen Sie es erneut."
     },
     "arrangement": {
       "onsite_full_time": "Vor Ort, Vollzeit",
@@ -539,7 +541,16 @@
         "try_again": "Bitte versuchen Sie es erneut.",
         "confirm_remove_title": "Diesen Grund löschen?",
         "confirm_remove_body": "„{kind}“ wird beim Erfassen einer Abwesenheit nicht mehr angeboten. Klicken Sie auf Deaktivieren, wenn Sie den Grund nur aus der Liste nehmen möchten.",
-        "deleting": "Wird gelöscht…"
+        "deleting": "Wird gelöscht…",
+        "edit": "Grund bearbeiten",
+        "edit_title": "„{kind}“ bearbeiten",
+        "code_label": "Code",
+        "name_en_label": "Name auf Englisch",
+        "name_de_label": "Name auf Deutsch",
+        "save": "Speichern",
+        "cancel": "Abbrechen",
+        "saved": "Grund gespeichert",
+        "in_use_note": "{count, plural, one {Die Änderung gilt für die # Abwesenheit, die unter diesem Grund erfasst ist.} other {Die Änderung gilt für alle # Abwesenheiten, die unter diesem Grund erfasst sind.}} Die Urlaubskonten werden sofort neu berechnet, auch mit Abwesenheiten in abgeschlossenen Monaten. Auch die Stunden offener Monate werden neu berechnet; bereits abgegebene, genehmigte oder abgeschlossene Monate behalten ihre Zahlen, bis sie wieder geöffnet werden."
       },
       "filter_person": "Abwesenheiten anzeigen für",
       "confirm_remove_title": "Diese Abwesenheit löschen?",

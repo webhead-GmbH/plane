@@ -502,3 +502,105 @@ class TestWhatTheAppSees:
             "remaining_minutes",
             "is_final",
         }
+
+
+class TestEditingAReason:
+    """A reason is corrected in place, and the correction reaches what is already filed under it.
+
+    Retiring a wrong reason and adding a right one would leave every absence filed under the old one
+    to be entered again by hand. Nothing about a reason is copied onto its absences, so editing it is
+    enough: the account is worked out from the absences every time it is read.
+    """
+
+    def edit(self, actor, reason, **changes):
+        return client_for(actor).patch(f"/api/hr/absence-types/{reason.id}/", changes, format="json")
+
+    def test_turning_on_draws_on_leave_takes_hours_already_recorded_off_the_account(self, workspace, manager, person):
+        user, profile = person
+        # Three hours away under a paid reason that was set up not to come off the account.
+        paid_other = a_reason(workspace, draws_on_leave=False, name="Other (paid)")
+        record(manager[0], profile, paid_other, "2026-12-03", granularity=HOURS, minutes_per_day=180)
+        assert page_of(user)["year"]["taken_minutes"] == 0
+
+        response = self.edit(manager[0], paid_other, consumes_leave_entitlement=True)
+
+        assert response.status_code == 200, response.content
+        year = page_of(user)["year"]
+        assert year["taken_minutes"] == 180
+        assert year["remaining_minutes"] == 24 * DAY - 180
+        assert standing_of(user)["remaining_minutes"] == 24 * DAY - 180
+
+    def test_turning_it_off_gives_the_leave_back(self, workspace, manager, person):
+        user, profile = person
+        annual = a_reason(workspace, draws_on_leave=True)
+        record(manager[0], profile, annual, "2026-12-02")
+        assert page_of(user)["year"]["taken_minutes"] == DAY
+
+        self.edit(manager[0], annual, consumes_leave_entitlement=False)
+
+        assert page_of(user)["year"]["taken_minutes"] == 0
+
+    def test_names_and_code_change_with_the_absences_kept(self, workspace, manager, person):
+        _, profile = person
+        annual = a_reason(workspace, draws_on_leave=True)
+        recorded = record(manager[0], profile, annual, "2026-12-02")
+
+        response = self.edit(manager[0], annual, code="LEAVE", name_en="Annual leave", name_de="Urlaub")
+
+        assert response.status_code == 200, response.content
+        annual.refresh_from_db()
+        assert (annual.code, annual.name_en, annual.name_de) == ("LEAVE", "Annual leave", "Urlaub")
+        absence = HrAbsence.objects.get(pk=recorded["id"])
+        assert absence.absence_type_id == annual.id
+
+    def test_the_list_says_how_many_absences_each_reason_reaches(self, workspace, manager, person):
+        user, profile = person
+        annual = a_reason(workspace, draws_on_leave=True)
+        unused = a_reason(workspace, draws_on_leave=False, name="Unused")
+        record(manager[0], profile, annual, "2026-12-02")
+        record(user, profile, annual, "2026-12-03", as_self=True)
+        refused = record(user, profile, annual, "2026-12-04", as_self=True)
+        # A refused request reaches nothing: it never counted.
+        HrAbsence.objects.filter(pk=refused["id"]).update(state=HrAbsence.State.REJECTED)
+
+        rows = client_for(manager[0]).get("/api/hr/absence-types/").json()
+
+        in_use = {row["id"]: row["in_use"] for row in rows}
+        assert in_use[str(annual.id)] == 2
+        assert in_use[str(unused.id)] == 0
+
+    def test_a_code_another_reason_has_is_refused_whatever_its_case(self, workspace, manager):
+        first = a_reason(workspace, draws_on_leave=True)
+        second = a_reason(workspace, draws_on_leave=False, name="Other")
+
+        response = self.edit(manager[0], second, code=f"  {first.code.upper()} ")
+
+        assert response.status_code == 400
+        assert "code" in response.json()
+        second.refresh_from_db()
+        assert second.code != first.code.upper()
+
+    def test_keeping_its_own_code_is_not_a_clash(self, workspace, manager):
+        reason = a_reason(workspace, draws_on_leave=True)
+
+        response = self.edit(manager[0], reason, code=reason.code, name_en="Holiday")
+
+        assert response.status_code == 200, response.content
+
+    def test_an_empty_code_is_refused(self, workspace, manager):
+        reason = a_reason(workspace, draws_on_leave=True)
+
+        response = self.edit(manager[0], reason, code="   ")
+
+        assert response.status_code == 400
+        assert "code" in response.json()
+
+    def test_somebody_who_does_not_look_after_the_team_cannot_edit_one(self, workspace, person):
+        user, _ = person
+        reason = a_reason(workspace, draws_on_leave=False)
+
+        response = self.edit(user, reason, consumes_leave_entitlement=True)
+
+        assert response.status_code == 403
+        reason.refresh_from_db()
+        assert reason.consumes_leave_entitlement is False

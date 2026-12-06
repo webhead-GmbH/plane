@@ -240,7 +240,9 @@
       "nobody_matches_detail": "Chỉ những người đã có tài khoản ở đây mới có thể tạo hồ sơ nhân sự. Tài khoản được tạo trong cài đặt không gian làm việc, mục Thành viên.",
       "everybody_added_detail": "Mọi người có tài khoản ở đây đều đã có hồ sơ nhân sự.",
       "can_approve_own": "Được phê duyệt tháng của chính mình",
-      "can_approve_own_hint": "Tự phê duyệt tháng của mình không phải là một lượt kiểm tra thứ hai, nên tùy chọn này tắt, trừ khi không còn ai khác có thể phê duyệt. Người khác phải bật nó, và việc này được ghi lại."
+      "can_approve_own_hint": "Tự phê duyệt tháng của mình không phải là một lượt kiểm tra thứ hai, nên tùy chọn này tắt, trừ khi không còn ai khác có thể phê duyệt. Người khác phải bật nó, và việc này được ghi lại.",
+      "terms_loading": "Đang tải điều khoản và tuần làm việc của người này. Bạn có thể lưu sau khi tải xong.",
+      "terms_load_failed": "Không tải được điều khoản và tuần làm việc của người này, nên nút Lưu đã bị tắt để tránh ghi đè. Hãy đóng cửa sổ này rồi mở lại."
     },
     "rates": {
       "title": "Giá trị thời gian của {person}",
@@ -687,7 +689,16 @@
         "try_again": "Vui lòng thử lại.",
         "confirm_remove_title": "Xóa lý do này?",
         "confirm_remove_body": "“{kind}” sẽ không còn xuất hiện khi ai đó ghi nhận vắng mặt. Hãy bấm Ngừng dùng nếu bạn chỉ muốn nó biến khỏi danh sách.",
-        "deleting": "Đang xóa…"
+        "deleting": "Đang xóa…",
+        "edit": "Sửa lý do",
+        "edit_title": "Sửa “{kind}”",
+        "code_label": "Mã",
+        "name_en_label": "Tên tiếng Anh",
+        "name_de_label": "Tên tiếng Đức",
+        "save": "Lưu",
+        "cancel": "Hủy",
+        "saved": "Đã lưu lý do",
+        "in_use_note": "{count, plural, other {Thay đổi áp dụng cho cả # lượt vắng mặt đã ghi với lý do này.}} Quỹ phép được tính lại ngay, kể cả các lượt vắng mặt trong những tháng đã đóng. Số giờ của các tháng đang mở cũng được tính lại; các tháng đã nộp, đã đồng ý hoặc đã đóng giữ nguyên số liệu cho đến khi được mở lại."
       },
       "filter_person": "Hiện ngày nghỉ của",
       "confirm_remove_title": "Xóa vắng mặt này?",

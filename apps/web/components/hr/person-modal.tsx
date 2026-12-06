@@ -52,8 +52,12 @@ export type TPersonDraft = {
   schedule: Partial<THrWorkSchedule>;
 };
 
+/** Whether the person's terms and week, which the form is seeded from, have arrived. */
+export type TTermsState = "loading" | "ready" | "failed";
+
 type TProps = {
   isOpen: boolean;
+  termsState: TTermsState;
   person: THrEmploymentProfile | null;
   contract: THrContract | null;
   schedule: THrWorkSchedule | null;
@@ -71,7 +75,7 @@ type TProps = {
  * Someone setting a person up half way would produce months that compute, and
  * compute wrongly.
  */
-export const HrPersonModal = ({ isOpen, person, contract, schedule, isBusy, onClose, onSave }: TProps) => {
+export const HrPersonModal = ({ isOpen, termsState, person, contract, schedule, isBusy, onClose, onSave }: TProps) => {
   const { t } = useTranslation();
 
   // Seeded once, when this dialog is built. The caller keys it on the person,
@@ -297,6 +301,9 @@ export const HrPersonModal = ({ isOpen, person, contract, schedule, isBusy, onCl
               {problem}
             </p>
           ) : null}
+          {/* Until the terms and week arrive the form shows defaults, and saving it
+              would write those defaults over what is really agreed. */}
+          <TermsLoadNote state={termsState} />
 
           <div className="flex items-center justify-end gap-2">
             <Button variant="secondary" size="md" stretch="auto" label={t("hr.people.cancel")} onClick={onClose} />
@@ -306,6 +313,7 @@ export const HrPersonModal = ({ isOpen, person, contract, schedule, isBusy, onCl
               stretch="auto"
               label={t("hr.people.save")}
               loading={isBusy}
+              disabled={termsState !== "ready"}
               onClick={handleSave}
             />
           </div>
@@ -313,6 +321,26 @@ export const HrPersonModal = ({ isOpen, person, contract, schedule, isBusy, onCl
       </DialogContent>
     </Dialog>
   );
+};
+
+/** Why Save is off, while it is: the terms are still loading, or could not be. */
+const TermsLoadNote = ({ state }: { state: TTermsState }) => {
+  const { t } = useTranslation();
+  if (state === "failed") {
+    return (
+      <p role="alert" className="text-13 text-danger-primary">
+        {t("hr.people.terms_load_failed")}
+      </p>
+    );
+  }
+  if (state === "loading") {
+    return (
+      <p role="status" className="text-13 text-tertiary">
+        {t("hr.people.terms_loading")}
+      </p>
+    );
+  }
+  return null;
 };
 
 const inputClass =

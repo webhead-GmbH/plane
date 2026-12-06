@@ -168,19 +168,21 @@ Read this before changing anything for somebody who already has terms.
 
 **In force from** is the day these terms start. For somebody being set up it is filled in with their start date, and you can leave it alone.
 
-Recording a change from a later date — new hours from the first of next month, say — cannot be done on this screen today. If you put a new date into **In force from** and press **Save**, it is refused with:
+**Changing only something about the person** (ticking **May agree to their own month**, say) leaves their terms and their working week alone. **Save** writes the terms and the week only when something in them has changed.
 
-> This overlaps a contract already recorded for this person. End the previous one first, so each day has exactly one set of terms.
+**A change from a later date** (new hours from the first of next month, say):
 
-There is no way to end the previous terms on any screen, so that message cannot be acted on.
+1. Change the terms or the working week.
+2. Put the day the change takes effect into **In force from**.
+3. Press **Save**.
 
-The only save that goes through is one that leaves **In force from** exactly as it was. That rewrites the terms and the working week all the way back to that date. Every month that is still open, back to the day they started, is then worked out again against hours that were not in force at the time.
+The terms in force until then end the day before that date, and the new ones begin on it. The working week is handled the same way. Every month before that date keeps the terms it had, closed months included. Afterwards the dialog shows the terms in force today, so terms that start next month appear in it once that month has begun.
 
-What to do:
+**Leaving In force from as it was** rewrites the terms from that date onwards. Every month that is still open, back to that date, is then worked out again against the new figures. If one of those months has been closed, the save is refused with "A closed month was worked out against these terms. Reopen the month first if they genuinely need to change." Nothing is silently rewritten. A date that falls inside or before a closed month is refused in the same way. For a change that should only count from now on, use a later **In force from**.
 
-1. Before touching anything, look at that person on **Team time** and see whether any of their months have been closed. Months that have been closed are protected: the save is refused with "A closed month was worked out against these terms. Reopen the month first if they genuinely need to change." Nothing is silently rewritten.
-2. If nothing has been closed and nothing has been handed in, changing the week in place is harmless as long as you understand that it applies to the whole of their history here.
-3. If a month in between has been handed in, agreed or closed, say so to whoever looks after the team before you change anything. Recording a change from a date is not something this screen can do yet, and saving over the old figures is not the same thing.
+If any part of a save is refused, whatever it had already written is put back, so the person is left exactly as they were.
+
+**While the window is loading** the person's terms, **Save** stays off and the window reads "Loading this person's terms and working week. Save becomes available once they have loaded." If they cannot be loaded, **Save** stays off and the window says so. Close it and open it again.
 
 ## Timezone
 
@@ -339,13 +341,13 @@ Two figures that look wrong on Sofia's row and are not: **To work** at `0:00`, a
 
 A refusal appears as a red box titled **That did not go through** ( **That could not be saved** in the **Rates** and **Leave** windows). What you typed stays in the window, so you can correct it and try again.
 
-| The message                                                                                                                        | What it means                                                             | What to do                                                                                                |
-| ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| "This overlaps a contract already recorded for this person. End the previous one first, so each day has exactly one set of terms." | You changed **In force from** to a new date.                              | Put the date back to what it was. See [Changing somebody's terms later](#changing-somebodys-terms-later). |
-| "A closed month was worked out against these terms. Reopen the month first if they genuinely need to change."                      | One of this person's months has been closed on the terms you are editing. | Nothing has been changed. Whether to reopen that month is a decision for whoever looks after the team.    |
-| "A closed month was worked out against this schedule. Reopen the month first if it genuinely needs to change."                     | The same, for the working week.                                           | The same.                                                                                                 |
-| "This is the only person who looks after the team…"                                                                                | You are removing the last manager, or marking them as left.               | Make somebody else a manager first.                                                                       |
-| "You don't have the required permissions."                                                                                         | You are not one of the people who looks after the team.                   | Nothing on this screen will save for you.                                                                 |
+| The message                                                                                                                        | What it means                                                                                                         | What to do                                                                                                                                                                            |
+| ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| "This overlaps a contract already recorded for this person. End the previous one first, so each day has exactly one set of terms." | This person's terms changed while the window was open, for example because somebody else saved them at the same time. | Close the window, open it again and save once more. See [Changing somebody's terms later](#changing-somebodys-terms-later).                                                           |
+| "A closed month was worked out against these terms. Reopen the month first if they genuinely need to change."                      | One of this person's months has been closed on the terms you are editing.                                             | Nothing has been changed. For a change that counts from now on, put a later date into **In force from**. Whether to reopen that month is a decision for whoever looks after the team. |
+| "A closed month was worked out against this schedule. Reopen the month first if it genuinely needs to change."                     | The same, for the working week.                                                                                       | The same.                                                                                                                                                                             |
+| "This is the only person who looks after the team…"                                                                                | You are removing the last manager, or marking them as left.                                                           | Make somebody else a manager first.                                                                                                                                                   |
+| "You don't have the required permissions."                                                                                         | You are not one of the people who looks after the team.                                                               | Nothing on this screen will save for you.                                                                                                                                             |
 
 Some of these sentences arrive in English even when the rest of the screen is in German. They are the same messages either way.
 

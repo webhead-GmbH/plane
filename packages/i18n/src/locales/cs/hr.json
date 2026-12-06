@@ -240,7 +240,9 @@
       "nobody_matches_detail": "Personální záznam lze založit jen lidem, kteří tu už mají účet. Účty se zakládají v nastavení prostoru v sekci Členové.",
       "everybody_added_detail": "Všichni, kdo tu mají účet, už mají personální záznam.",
       "can_approve_own": "Může schvalovat vlastní měsíc",
-      "can_approve_own_hint": "Schvalovat vlastní měsíc není druhý pár očí, proto je tato volba vypnutá, pokud by nikdo jiný nemohl schvalovat. Zapnout ji musí někdo jiný a zapisuje se to."
+      "can_approve_own_hint": "Schvalovat vlastní měsíc není druhý pár očí, proto je tato volba vypnutá, pokud by nikdo jiný nemohl schvalovat. Zapnout ji musí někdo jiný a zapisuje se to.",
+      "terms_loading": "Načítají se podmínky a pracovní týden této osoby. Uložit bude možné, jakmile se načtou.",
+      "terms_load_failed": "Podmínky a pracovní týden této osoby se nepodařilo načíst, proto je ukládání vypnuté, aby se nic nepřepsalo. Zavřete okno a otevřete ho znovu."
     },
     "rates": {
       "title": "Hodnota času – {person}",
@@ -687,7 +689,16 @@
         "try_again": "Zkuste to prosím znovu.",
         "confirm_remove_title": "Smazat tento důvod?",
         "confirm_remove_body": "„{kind}“ se už nebude nabízet při zápisu nepřítomnosti. Pokud jej chcete jen odebrat ze seznamu, stiskněte Vyřadit.",
-        "deleting": "Maže se…"
+        "deleting": "Maže se…",
+        "edit": "Upravit důvod",
+        "edit_title": "Upravit „{kind}“",
+        "code_label": "Kód",
+        "name_en_label": "Název v angličtině",
+        "name_de_label": "Název v němčině",
+        "save": "Uložit",
+        "cancel": "Zrušit",
+        "saved": "Důvod uložen",
+        "in_use_note": "{count, plural, one {Změna se týká # nepřítomnosti zapsané pod tímto důvodem.} few {Změna se týká všech # nepřítomností zapsaných pod tímto důvodem.} many {Změna se týká # nepřítomnosti zapsané pod tímto důvodem.} other {Změna se týká všech # nepřítomností zapsaných pod tímto důvodem.}} Fond dovolené se přepočítá hned, včetně nepřítomností v uzavřených měsících. Přepočítají se i hodiny v otevřených měsících; měsíce už odevzdané, schválené nebo uzavřené si ponechají svá čísla, dokud nebudou znovu otevřeny."
       },
       "filter_person": "Zobrazit nepřítomnosti pro",
       "confirm_remove_title": "Smazat tuto nepřítomnost?",

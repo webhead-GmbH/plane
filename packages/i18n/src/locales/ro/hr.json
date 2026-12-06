@@ -240,7 +240,9 @@
       "nobody_matches_detail": "Doar persoanele care au deja cont aici pot primi o fișă de angajare. Conturile se creează în setările spațiului, la Membri.",
       "everybody_added_detail": "Toate persoanele cu cont aici au deja o fișă de angajare.",
       "can_approve_own": "Poate aproba propria lună",
-      "can_approve_own_hint": "Aprobarea propriei luni nu este o a doua pereche de ochi, de aceea opțiunea este dezactivată, cu excepția cazului în care nimeni altcineva nu ar putea aproba. Trebuie să o activeze altcineva, iar acest lucru se înregistrează."
+      "can_approve_own_hint": "Aprobarea propriei luni nu este o a doua pereche de ochi, de aceea opțiunea este dezactivată, cu excepția cazului în care nimeni altcineva nu ar putea aproba. Trebuie să o activeze altcineva, iar acest lucru se înregistrează.",
+      "terms_loading": "Se încarcă condițiile și săptămâna de lucru ale acestei persoane. Veți putea salva după ce se încarcă.",
+      "terms_load_failed": "Condițiile și săptămâna de lucru ale acestei persoane nu s-au putut încărca, așa că salvarea este dezactivată ca să nu fie suprascrise. Închideți fereastra și deschideți-o din nou."
     },
     "arrangement": {
       "onsite_full_time": "La sediu, normă întreagă",
@@ -539,7 +541,16 @@
         "try_again": "Vă rugăm să încercați din nou.",
         "confirm_remove_title": "Ștergeți acest motiv?",
         "confirm_remove_body": "„{kind}” nu va mai fi oferit la înregistrarea unei absențe. Apăsați „Dezactivați” dacă vreți doar să îl scoateți din listă.",
-        "deleting": "Se șterge…"
+        "deleting": "Se șterge…",
+        "edit": "Editați motivul",
+        "edit_title": "Editați „{kind}”",
+        "code_label": "Cod",
+        "name_en_label": "Numele în engleză",
+        "name_de_label": "Numele în germană",
+        "save": "Salvați",
+        "cancel": "Anulați",
+        "saved": "Motivul a fost salvat",
+        "in_use_note": "{count, plural, one {Modificarea se aplică singurei absențe înregistrate sub acest motiv.} few {Modificarea se aplică celor # absențe înregistrate sub acest motiv.} other {Modificarea se aplică celor # de absențe înregistrate sub acest motiv.}} Soldurile de concediu se recalculează imediat, inclusiv cu absențele din lunile închise. Se recalculează și orele din lunile deschise; lunile deja predate, aprobate sau închise își păstrează cifrele până când sunt redeschise."
       },
       "filter_person": "Arată absențele pentru",
       "confirm_remove_title": "Ștergeți această absență?",

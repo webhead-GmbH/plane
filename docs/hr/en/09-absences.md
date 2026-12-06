@@ -250,6 +250,19 @@ The table lists every reason, with **Counts as worked** and **Off the leave acco
 
 **When the list is empty**, the table reads **No reasons set up yet**, and under it is **Add the usual reasons**. Pressing it adds the six reasons in the table further up this page in one go. Until there is at least one reason, nobody can ask for time off: the **Reason** box has nothing to choose. The button is only there while the list is empty.
 
+**To correct a reason**, press the pencil on its row. The form at the bottom of the dialog becomes **Edit "…"**, with the reason's **Code**, **Name in English**, **Name in German** and the two switches. Change what is wrong and press **Save**. **Cancel** leaves the reason as it was.
+
+A correction reaches every absence already filed under the reason, so nothing has to be recorded again:
+
+- Turning **The day comes off the leave account** on or off changes the leave balance of everybody who has an absence under that reason at once, absences in closed months included.
+- Hours in months that are still open are worked out again. Months already handed in, agreed or closed keep their figures until they are reopened.
+
+Before you save, a note under the switches says how many absences the change reaches, for example: _The change applies to all 4 absences filed under this reason._ It appears when you have turned a switch on a reason that is in use.
+
+So when a few hours of leave were recorded under a reason that does not come off the leave account, such as **Other (paid)**, there are two ways to put it right. If only that absence is wrong, press the pencil on the absence and choose the right **Reason**. If the reason itself is wrong, and everything under it should have come off the leave account, correct the reason.
+
+The code is kept as you type it when you edit a reason. It is also how a file of past absences names the reason (see "Bringing hours in"), so a file prepared afterwards has to use the new code.
+
 **To stop a reason being offered**, press **Retire** on its row. It disappears from the **Reason** box when somebody records an absence, and every absence already recorded under it stays readable and correctly named. **Bring back** puts it back.
 
 **To add a reason**, fill in the two boxes at the bottom and press **Add**.
@@ -261,7 +274,7 @@ The table lists every reason, with **Counts as worked** and **Off the leave acco
 
 Two warnings about this box:
 
-- **The example code shown is already in use.** Annual leave is already set up under that code. Adding a reason with a code that only differs in capitals gives you a second reason that looks like annual leave but does not come off the leave account, because the box starts with that switch off. Give a new reason its own code, such as `TRAINING`.
+- **The example code shown is already in use.** Annual leave is already set up under that code. A code another reason already has, in capitals or in small letters, is refused with "Another reason already has this code." Give a new reason its own code, such as `TRAINING`.
 - **Ticking the second box while unticking the first** creates a reason that spends somebody's leave and credits nothing towards their month. Nothing warns you about that combination.
 
 **Deleting a reason** is refused as soon as anything has been recorded under it. The message says how many absences there are and ends: _Press Retire instead: it disappears from the list of reasons somebody can choose, and the existing ones stay readable._ That is the right answer — press **Retire**.

@@ -240,7 +240,9 @@
       "nobody_matches_detail": "Personálny záznam možno založiť len ľuďom, ktorí tu už majú účet. Účty sa zakladajú v nastaveniach priestoru v sekcii Členovia.",
       "everybody_added_detail": "Všetci, ktorí tu majú účet, už majú personálny záznam.",
       "can_approve_own": "Môže schvaľovať vlastný mesiac",
-      "can_approve_own_hint": "Schvaľovať vlastný mesiac nie je druhý pár očí, preto je táto voľba vypnutá, ak by nikto iný nemohol schvaľovať. Zapnúť ju musí niekto iný a zaznamenáva sa to."
+      "can_approve_own_hint": "Schvaľovať vlastný mesiac nie je druhý pár očí, preto je táto voľba vypnutá, ak by nikto iný nemohol schvaľovať. Zapnúť ju musí niekto iný a zaznamenáva sa to.",
+      "terms_loading": "Načítavajú sa podmienky a pracovný týždeň tejto osoby. Uložiť bude možné, keď sa načítajú.",
+      "terms_load_failed": "Podmienky a pracovný týždeň tejto osoby sa nepodarilo načítať, preto je ukladanie vypnuté, aby sa nič neprepísalo. Zatvorte okno a otvorte ho znova."
     },
     "arrangement": {
       "onsite_full_time": "Na pracovisku, plný úväzok",
@@ -539,7 +541,16 @@
         "try_again": "Skúste to znova.",
         "confirm_remove_title": "Odstrániť tento dôvod?",
         "confirm_remove_body": "„{kind}“ sa už nebude ponúkať pri zápise neprítomnosti. Ak ho chcete iba odobrať zo zoznamu, stlačte radšej Vyradiť.",
-        "deleting": "Odstraňuje sa…"
+        "deleting": "Odstraňuje sa…",
+        "edit": "Upraviť dôvod",
+        "edit_title": "Upraviť „{kind}“",
+        "code_label": "Kód",
+        "name_en_label": "Názov v angličtine",
+        "name_de_label": "Názov v nemčine",
+        "save": "Uložiť",
+        "cancel": "Zrušiť",
+        "saved": "Dôvod uložený",
+        "in_use_note": "{count, plural, one {Zmena sa týka # neprítomnosti zapísanej pod týmto dôvodom.} few {Zmena sa týka všetkých # neprítomností zapísaných pod týmto dôvodom.} many {Zmena sa týka # neprítomnosti zapísanej pod týmto dôvodom.} other {Zmena sa týka všetkých # neprítomností zapísaných pod týmto dôvodom.}} Konto dovolenky sa prepočíta hneď, vrátane neprítomností v uzavretých mesiacoch. Prepočítajú sa aj hodiny v otvorených mesiacoch; mesiace už odovzdané, schválené alebo uzavreté si ponechajú svoje čísla, kým ich znova neotvoria."
       },
       "filter_person": "Zobraziť neprítomnosti pre",
       "confirm_remove_title": "Odstrániť túto neprítomnosť?",

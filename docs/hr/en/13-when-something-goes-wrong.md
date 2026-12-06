@@ -285,13 +285,19 @@ You pressed the bin beside a reason in the **Reasons** dialog. The count is the 
 
 **What to do.** Press **Retire** instead. The reason stops being offered when somebody records a new absence, and every absence already filed under it stays exactly as it is. **Bring back** puts it on the list again later.
 
-### **"The payload is not valid"** when adding a reason
+### **"Another reason already has this code."** when adding or correcting a reason
 
-You typed a **Code** that already exists exactly. Codes are stored in capitals, and the box turns whatever you type into capitals, so `urlaub` and `URLAUB` are both stored as `URLAUB`.
+Another reason already uses that **Code**, in capitals or in small letters: `URLAUB` clashes with `urlaub`. Codes have to differ by more than their capitals, because a file of past absences finds its reason by code either way.
 
-**What to do.** Look down the **Code** column first. If the reason is already there but retired, press **Bring back** rather than adding it again.
+**What to do.** Look down the **Code** column first. If the reason is already there but retired, press **Bring back** rather than adding it again. If it is there but wrong, press the pencil on it and correct it.
 
-One trap worth knowing: the codes that came with the system are in small letters — `urlaub`, `krankenstand` and so on — so typing `urlaub` does **not** clash with the existing one. It quietly creates a _second_, different reason that does not come off the leave account. Check the list before you add anything.
+### **"A reason needs a code."**
+
+The **Code** box was left empty while correcting a reason. Type one, or press **Cancel** to leave the reason as it was.
+
+### A reason's switch was wrong, and absences are already filed under it
+
+Press the pencil on the reason in the **Reasons** dialog and correct the switch. The correction reaches every absence filed under the reason: the leave balances change at once, and open months are worked out again. Months already handed in, agreed or closed keep their figures until they are reopened. Do not retire the reason and add a new one: the absences under the old one would all have to be entered again.
 
 ### **Ask for time off** is not on **My time**
 
@@ -337,9 +343,9 @@ You tried to switch **Looks after the team** off for the only person who has it,
 
 ### **"This overlaps a contract already recorded for this person. End the previous one first, so each day has exactly one set of terms."**
 
-You added terms starting on a date already covered by the terms this person is on. Every day must have exactly one set of terms.
+This person's terms changed while their window was open, for example because somebody else saved them at the same time. Every day must have exactly one set of terms, and the window was working from the terms as they were when it opened.
 
-**What to do.** Open the terms already recorded, put an end date on them the day before the new ones start, save, then add the new ones.
+**What to do.** Close the window, open it again and save once more. A change from a later date does not need the old terms ended first: putting that date into **In force from** ends them the day before by itself.
 
 ### **"A closed month was worked out against these terms. Reopen the month first if they genuinely need to change."**
 
@@ -349,7 +355,7 @@ and
 
 **Why it happened.** A month that has been closed was worked out against these terms or this working week. Changing them now would change what that frozen month says it was derived from — the one record that has to still explain the figures a year later.
 
-**What to do.** If the change genuinely has to reach that month, reopen it on **Team time** first, make the change, then close the month again. If the change is only meant to apply from now on, add a new set of terms or a new working week starting on the day it takes effect, rather than editing the old one.
+**What to do.** If the change genuinely has to reach that month, reopen it on **Team time** first, make the change, then close the month again. If the change is only meant to apply from now on, put the day it takes effect into **In force from** and save: the old terms and week end the day before, and the closed month keeps what it was worked out against.
 
 ### **"This entitlement has been agreed with the person. Record a further adjustment rather than editing what was agreed."**
 

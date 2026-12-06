@@ -240,7 +240,9 @@
       "nobody_matches_detail": "Seules les personnes ayant déjà un compte ici peuvent avoir un dossier RH. Les comptes se créent dans les paramètres de l’espace, sous Membres.",
       "everybody_added_detail": "Toutes les personnes ayant un compte ici ont déjà un dossier RH.",
       "can_approve_own": "Peut approuver son propre mois",
-      "can_approve_own_hint": "Approuver son propre mois n’est pas un second regard : cette option est désactivée, sauf si personne d’autre ne pourrait l’approuver. Quelqu’un d’autre doit l’activer, et cela est consigné."
+      "can_approve_own_hint": "Approuver son propre mois n’est pas un second regard : cette option est désactivée, sauf si personne d’autre ne pourrait l’approuver. Quelqu’un d’autre doit l’activer, et cela est consigné.",
+      "terms_loading": "Chargement des conditions et de la semaine de travail de cette personne. Vous pourrez enregistrer dès qu’elles seront chargées.",
+      "terms_load_failed": "Les conditions et la semaine de travail de cette personne n’ont pas pu être chargées : l’enregistrement est donc désactivé pour ne pas les écraser. Fermez cette fenêtre et rouvrez-la."
     },
     "rates": {
       "title": "Ce que vaut le temps de {person}",
@@ -687,7 +689,16 @@
         "try_again": "Veuillez réessayer.",
         "confirm_remove_title": "Supprimer ce motif ?",
         "confirm_remove_body": "« {kind} » ne sera plus proposé lors de la saisie d’une absence. Appuyez sur Archiver si vous voulez seulement le retirer de la liste.",
-        "deleting": "Suppression…"
+        "deleting": "Suppression…",
+        "edit": "Modifier le motif",
+        "edit_title": "Modifier « {kind} »",
+        "code_label": "Code",
+        "name_en_label": "Nom en anglais",
+        "name_de_label": "Nom en allemand",
+        "save": "Enregistrer",
+        "cancel": "Annuler",
+        "saved": "Motif enregistré",
+        "in_use_note": "{count, plural, one {La modification s’applique à # absence enregistrée sous ce motif.} other {La modification s’applique aux # absences enregistrées sous ce motif.}} Les compteurs de congés sont recalculés immédiatement, y compris avec les absences des mois clôturés. Les heures des mois ouverts sont aussi recalculées ; les mois déjà remis, approuvés ou clôturés gardent leurs chiffres jusqu’à leur réouverture."
       },
       "filter_person": "Afficher les absences de",
       "confirm_remove_title": "Supprimer cette absence ?",

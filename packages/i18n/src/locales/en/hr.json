@@ -240,7 +240,9 @@
       "nobody_matches_detail": "Only people who already have an account here can be given an employment record. Accounts are created in Workspace settings, under Members.",
       "everybody_added_detail": "Everyone with an account here already has an employment record.",
       "can_approve_own": "May agree to their own month",
-      "can_approve_own_hint": "Agreeing to your own month is not a second pair of eyes, so this is off unless nobody else could agree to it. Somebody else has to turn it on, and it is recorded."
+      "can_approve_own_hint": "Agreeing to your own month is not a second pair of eyes, so this is off unless nobody else could agree to it. Somebody else has to turn it on, and it is recorded.",
+      "terms_loading": "Loading this person's terms and working week. Save becomes available once they have loaded.",
+      "terms_load_failed": "This person's terms and working week could not be loaded, so Save is off to keep them from being overwritten. Close this window and open it again."
     },
     "arrangement": {
       "onsite_full_time": "On site, full time",
@@ -539,7 +541,16 @@
         "try_again": "Please try again.",
         "confirm_remove_title": "Delete this reason?",
         "confirm_remove_body": "“{kind}” will no longer be offered when somebody records an absence. Press Retire instead if you only want it out of the list.",
-        "deleting": "Deleting…"
+        "deleting": "Deleting…",
+        "edit": "Edit reason",
+        "edit_title": "Edit “{kind}”",
+        "code_label": "Code",
+        "name_en_label": "Name in English",
+        "name_de_label": "Name in German",
+        "save": "Save",
+        "cancel": "Cancel",
+        "saved": "Reason saved",
+        "in_use_note": "{count, plural, one {The change applies to the # absence filed under this reason.} other {The change applies to all # absences filed under this reason.}} Leave balances are counted again straight away, absences in closed months included. Hours in open months are counted again too; months already handed in, agreed or closed keep their figures until they are reopened."
       },
       "filter_person": "Show absences for",
       "confirm_remove_title": "Delete this absence?",
