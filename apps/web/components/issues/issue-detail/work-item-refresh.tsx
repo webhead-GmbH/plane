@@ -13,7 +13,13 @@ import { RefreshOutline } from "@makeplane/propel/icons";
 import { setToast } from "@plane/blocks/toast";
 import { useTranslation } from "@plane/i18n";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
-import { msUntilTypingSaved, shouldReloadOnReturn, shouldShowRefreshedDescription } from "./work-item-refresh-state";
+import {
+  msUntilTypingSaved,
+  normalizeDescription,
+  pickRefreshedDescription,
+  shouldReloadOnReturn,
+  shouldShowRefreshedDescription,
+} from "./work-item-refresh-state";
 
 /** The description a reload found changed, per work item, for the editor to show. Absent: the editor keeps its own. */
 const refreshedDescriptions = observable.map<string, string>();
@@ -23,11 +29,11 @@ const setRefreshedDescription = action((workItemId: string, html: string | null)
 });
 
 /**
- * For the description editor's `swrDescription`: the text a reload found changed, or null so the editor keeps what it
- * shows. The editor takes text from outside only through that prop, and only when it changes.
+ * For the description editor's `swrDescription`: the text a reload found changed, while the work item still has it, or
+ * null so the editor keeps what it shows. The editor takes text from outside only through that prop.
  */
-export function getRefreshedDescription(workItemId: string): string | null {
-  return refreshedDescriptions.get(workItemId) ?? null;
+export function getRefreshedDescription(workItemId: string, currentDescription: string | null | undefined) {
+  return pickRefreshedDescription(refreshedDescriptions.get(workItemId), currentDescription);
 }
 
 /** Whether this element takes typing: a text field or an editor. */
@@ -102,8 +108,7 @@ export const WorkItemRefreshButton = observer(function WorkItemRefreshButton(pro
       const after = getIssueById(workItemId)?.description_html ?? undefined;
       const isEditing = isTextEntry(document.activeElement);
       if (shouldShowRefreshedDescription({ before, after, lastTypedAt, now: Date.now(), isEditing })) {
-        // an emptied description is an empty paragraph to the editor, as the work item passes it
-        setRefreshedDescription(workItemId, after || "<p></p>");
+        setRefreshedDescription(workItemId, normalizeDescription(after));
       }
     } finally {
       inFlight.current = false;

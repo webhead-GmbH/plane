@@ -9,6 +9,8 @@ import {
   RETURN_RELOAD_GAP_MS,
   TYPING_QUIET_MS,
   msUntilTypingSaved,
+  normalizeDescription,
+  pickRefreshedDescription,
   shouldReloadOnReturn,
   shouldShowRefreshedDescription,
 } from "./work-item-refresh-state";
@@ -40,6 +42,26 @@ describe("shouldShowRefreshedDescription", () => {
     expect(
       shouldShowRefreshedDescription({ before: "<p>a</p>", after: "<p>b</p>", ...quiet, lastTypedAt: NOW - 1000 })
     ).toBe(false);
+  });
+});
+
+describe("pickRefreshedDescription", () => {
+  it("hands the text over while the work item still has it", () => {
+    expect(pickRefreshedDescription("<p>b</p>", "<p>b</p>")).toBe("<p>b</p>");
+  });
+
+  it("drops it once the description has moved on, so reopening shows the newer text", () => {
+    expect(pickRefreshedDescription("<p>b</p>", "<p>b, then my edit</p>")).toBeNull();
+  });
+
+  it("gives nothing when no reload handed text over", () => {
+    expect(pickRefreshedDescription(undefined, "<p>b</p>")).toBeNull();
+  });
+
+  it("treats an emptied description as an empty paragraph", () => {
+    expect(normalizeDescription("")).toBe("<p></p>");
+    expect(normalizeDescription(null)).toBe("<p></p>");
+    expect(pickRefreshedDescription("<p></p>", "")).toBe("<p></p>");
   });
 });
 

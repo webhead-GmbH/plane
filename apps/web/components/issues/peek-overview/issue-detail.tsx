@@ -138,7 +138,7 @@ export const PeekOverviewIssueDetails = observer(function PeekOverviewIssueDetai
           entityId={issue.id}
           fileAssetType={EFileAssetType.ISSUE_DESCRIPTION}
           initialValue={issueDescription}
-          swrDescription={getRefreshedDescription(issue.id)}
+          swrDescription={getRefreshedDescription(issue.id, issue.description_html)}
           key={issue.id}
           onSubmit={async (value, isMigrationUpdate) => {
             if (!issue.id || !issue.project_id) return;

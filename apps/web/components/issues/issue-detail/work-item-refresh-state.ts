@@ -47,6 +47,24 @@ export function shouldShowRefreshedDescription({
   return msUntilTypingSaved(lastTypedAt, now) === 0;
 }
 
+/** A description as the editor sees it: an empty one is an empty paragraph. */
+export function normalizeDescription(html: string | null | undefined): string {
+  return html?.trim() || "<p></p>";
+}
+
+/**
+ * The text a reload handed over, while the work item still has it; null once the description has moved on (the
+ * person's own save, another reload). The editor applies this value every time it is created, so a leftover one would
+ * otherwise put back old text when the work item is opened again.
+ */
+export function pickRefreshedDescription(
+  refreshed: string | undefined,
+  current: string | null | undefined
+): string | null {
+  if (refreshed === undefined) return null;
+  return normalizeDescription(current) === normalizeDescription(refreshed) ? refreshed : null;
+}
+
 type TReturnCheck = {
   /** When the work item was last loaded (ms), opening it included. */
   lastLoadedAt: number;
