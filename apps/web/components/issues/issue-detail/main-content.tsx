@@ -37,6 +37,7 @@ import { IssueDetailMetaRow } from "./detail-meta-row";
 import { IssueActivity } from "./issue-activity";
 import { IssueParentDetail } from "./parent";
 import { IssueReaction } from "./reactions";
+import { getRefreshedDescription } from "./work-item-refresh";
 import type { TIssueOperations } from "./root";
 // services init
 const workItemVersionService = new WorkItemVersionService();
@@ -177,6 +178,7 @@ export const IssueMainContent = observer(function IssueMainContent(props: Props)
               entityId={issue.id}
               fileAssetType={EFileAssetType.ISSUE_DESCRIPTION}
               initialValue={issue.description_html}
+              swrDescription={getRefreshedDescription(issue.id, issue.description_html)}
               key={issue.id}
               onSubmit={async (value, isMigrationUpdate) => {
                 if (!issue.id || !issue.project_id) return;

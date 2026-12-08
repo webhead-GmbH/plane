@@ -28,6 +28,7 @@ import {
   LayoutSelection,
   MobileLayoutSelection,
 } from "./issue-layouts/filters";
+import { WorkItemsRefreshButton } from "./issue-layouts/work-items-refresh";
 
 type Props = {
   currentProjectDetails: TProject | undefined;
@@ -96,6 +97,7 @@ export const HeaderFilters = observer(function HeaderFilters(props: Props) {
         projectDetails={currentProjectDetails ?? undefined}
         isEpic={storeType === EIssuesStoreType.EPIC}
       />
+      {storeType === EIssuesStoreType.PROJECT && <WorkItemsRefreshButton storeType={EIssuesStoreType.PROJECT} />}
       <div className="hidden @4xl:flex">
         <LayoutSelection
           layouts={LAYOUTS}

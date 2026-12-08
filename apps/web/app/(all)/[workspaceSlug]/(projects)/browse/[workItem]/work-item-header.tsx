@@ -14,6 +14,7 @@ import { Header } from "@plane/blocks/layout";
 // components
 import { BreadcrumbLink } from "@/components/common/breadcrumb-link";
 import { IssueDetailQuickActions } from "@/components/issues/issue-detail/issue-detail-quick-actions";
+import { WorkItemRefreshButton } from "@/components/issues/issue-detail/work-item-refresh";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useProject } from "@/hooks/store/use-project";
@@ -65,6 +66,9 @@ export const WorkItemDetailsHeader = observer(function WorkItemDetailsHeader() {
         </Breadcrumbs>
       </Header.LeftItem>
       <Header.RightItem>
+        {!issueDetails?.archived_at && (
+          <WorkItemRefreshButton workspaceSlug={workspaceSlug.toString()} projectId={projectId} workItemId={issueId} />
+        )}
         {projectId && issueId && (
           <IssueDetailQuickActions
             workspaceSlug={workspaceSlug?.toString()}

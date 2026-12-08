@@ -32,6 +32,7 @@ import { useUser } from "@/hooks/store/user";
 import { usePlatformOS } from "@/hooks/use-platform-os";
 // local imports
 import { IssueSubscription } from "../issue-detail/subscription";
+import { WorkItemRefreshButton } from "../issue-detail/work-item-refresh";
 import { WorkItemDetailQuickActions } from "../issue-layouts/quick-action-dropdowns";
 import { NameDescriptionUpdateStatus } from "../issue-update-status";
 import { IconButton } from "@makeplane/propel/components/icon-button";
@@ -216,6 +217,14 @@ export const IssuePeekOverviewHeader = observer(function IssuePeekOverviewHeader
         <div className="flex items-center gap-2">
           {currentUser && !isArchived && (
             <IssueSubscription workspaceSlug={workspaceSlug} projectId={projectId} issueId={issueId} />
+          )}
+          {!isArchived && (
+            <WorkItemRefreshButton
+              workspaceSlug={workspaceSlug}
+              projectId={projectId}
+              workItemId={issueId}
+              reloadOnReturn
+            />
           )}
           <Tooltip label={t("common.actions.copy_link")} disabled={isMobile}>
             <IconButton
