@@ -59,8 +59,10 @@ def get_default_filters():
 
 
 def get_default_display_filters():
+    # A project's work items open grouped by state, as the sample project upstream seeds them;
+    # ungrouped, a first visit looked broken until the board layout forced a grouping.
     return {
-        "group_by": None,
+        "group_by": "state",
         "order_by": "-created_at",
         "type": None,
         "sub_issue": True,
