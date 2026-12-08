@@ -27,6 +27,7 @@ import { WorkItemVersionService } from "@/services/issue";
 // local components
 import type { TIssueOperations } from "../issue-detail";
 import { DescriptionOverflow } from "../issue-detail/description-overflow";
+import { WorkItemProjectCrumb } from "@/components/issues/work-item-project";
 import { IssueDetailMetaRow } from "../issue-detail/detail-meta-row";
 import { IssueParentDetail } from "../issue-detail/parent";
 import { IssueReaction } from "../issue-detail/reactions";
@@ -88,6 +89,7 @@ export const PeekOverviewIssueDetails = observer(function PeekOverviewIssueDetai
     <div className="space-y-4">
       <div className="flex min-h-7 items-center justify-between gap-2">
         <div className="flex min-h-6 min-w-0 flex-1 items-center gap-1.5 text-body-xs-medium">
+          <WorkItemProjectCrumb workspaceSlug={workspaceSlug} projectId={issue.project_id} />
           {issue.parent_id && (
             <>
               <IssueParentDetail
