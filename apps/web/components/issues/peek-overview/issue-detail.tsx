@@ -31,6 +31,7 @@ import { WorkItemProjectCrumb } from "@/components/issues/work-item-project";
 import { IssueDetailMetaRow } from "../issue-detail/detail-meta-row";
 import { IssueParentDetail } from "../issue-detail/parent";
 import { IssueReaction } from "../issue-detail/reactions";
+import { getRefreshedDescription } from "../issue-detail/work-item-refresh";
 import { IssueTitleInput } from "../title-input";
 // services init
 const workItemVersionService = new WorkItemVersionService();
@@ -137,6 +138,7 @@ export const PeekOverviewIssueDetails = observer(function PeekOverviewIssueDetai
           entityId={issue.id}
           fileAssetType={EFileAssetType.ISSUE_DESCRIPTION}
           initialValue={issueDescription}
+          swrDescription={getRefreshedDescription(issue.id)}
           key={issue.id}
           onSubmit={async (value, isMigrationUpdate) => {
             if (!issue.id || !issue.project_id) return;
