@@ -16,6 +16,7 @@ import type { IIssueDisplayFilterOptions, IIssueDisplayProperties } from "@plane
 import { EIssuesStoreType, EIssueLayoutTypes } from "@plane/types";
 // components
 import { DisplayFiltersSelection, FiltersDropdown, LayoutSelection } from "@/components/issues/issue-layouts/filters";
+import { WorkItemsRefreshButton } from "@/components/issues/issue-layouts/work-items-refresh";
 import { WorkItemFiltersToggle } from "@/components/work-item-filters/filters-toggle";
 // hooks
 import { useIssues } from "@/hooks/store/use-issues";
@@ -65,6 +66,7 @@ export const ProfileIssuesFilter = observer(function ProfileIssuesFilter() {
 
   return (
     <div className="relative flex items-center justify-end gap-2">
+      <WorkItemsRefreshButton storeType={EIssuesStoreType.PROFILE} />
       <LayoutSelection
         layouts={[EIssueLayoutTypes.LIST, EIssueLayoutTypes.KANBAN]}
         onChange={(layout) => handleLayoutChange(layout)}
