@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
 import { action, observable } from "mobx";
 import { observer } from "mobx-react";
 import { Icon } from "@makeplane/propel/components/icon";
@@ -73,10 +73,14 @@ export const WorkItemRefreshButton = observer(function WorkItemRefreshButton(pro
   } = useIssueDetail();
   const [isReloading, setIsReloading] = useState(false);
   const inFlight = useRef(false);
-  // opening the work item counts as its first load
-  const lastLoadedAt = useRef(Date.now());
+  const lastLoadedAt = useRef(0);
   // the store this button reloads through holds work items, not epics
   const isEpic = !!getIssueById(workItemId)?.is_epic;
+
+  // opening a work item counts as its first load
+  useEffect(() => {
+    lastLoadedAt.current = Date.now();
+  }, [workItemId]);
 
   const reload = useCallback(async () => {
     if (inFlight.current) return;
@@ -113,26 +117,28 @@ export const WorkItemRefreshButton = observer(function WorkItemRefreshButton(pro
     return () => document.removeEventListener("input", noteTyping, true);
   }, []);
 
+  const handleReturn = useEffectEvent(() => {
+    if (document.visibilityState !== "visible") return;
+    const canReload = shouldReloadOnReturn({
+      lastLoadedAt: lastLoadedAt.current,
+      now: Date.now(),
+      isEditing: isTextEntry(document.activeElement),
+      isReloading: inFlight.current,
+    });
+    // a background reload that fails leaves the work item as it was, with no message
+    if (canReload) reload().catch(() => undefined);
+  });
+
   useEffect(() => {
     if (!reloadOnReturn || isEpic) return;
-    const handleReturn = () => {
-      if (document.visibilityState !== "visible") return;
-      const canReload = shouldReloadOnReturn({
-        lastLoadedAt: lastLoadedAt.current,
-        now: Date.now(),
-        isEditing: isTextEntry(document.activeElement),
-        isReloading: inFlight.current,
-      });
-      // a background reload that fails leaves the work item as it was, with no message
-      if (canReload) reload().catch(() => undefined);
-    };
-    document.addEventListener("visibilitychange", handleReturn);
-    window.addEventListener("focus", handleReturn);
+    const onReturn = () => handleReturn();
+    document.addEventListener("visibilitychange", onReturn);
+    window.addEventListener("focus", onReturn);
     return () => {
-      document.removeEventListener("visibilitychange", handleReturn);
-      window.removeEventListener("focus", handleReturn);
+      document.removeEventListener("visibilitychange", onReturn);
+      window.removeEventListener("focus", onReturn);
     };
-  }, [reloadOnReturn, isEpic, reload]);
+  }, [reloadOnReturn, isEpic]);
 
   const handlePress = () => {
     reload().catch(() => {
