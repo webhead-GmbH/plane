@@ -14,6 +14,7 @@ import { getDate, getIssueDueDateClassName, renderFormattedPayloadDate } from "@
 import { MemberSelect } from "@/components/dropdowns/member/member-select";
 import { PrioritySelect } from "@/components/dropdowns/priority/priority-select";
 import { StateSelect } from "@/components/dropdowns/state/state-select";
+import { IssueTrackedTimeCell } from "@/components/issues/worklog/property";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useProjectState } from "@/hooks/store/use-project-state";
@@ -34,7 +35,7 @@ function PropertyDivider() {
 }
 
 /**
- * Inline bar of the primary work item properties (state, priority, assignees, start and due date),
+ * Inline bar of the primary work item properties (state, priority, assignees, start and due date, tracked time),
  * rendered under the title on the detail page and in the peek overview.
  */
 export const IssueDetailMetaRow = observer(function IssueDetailMetaRow(props: Props) {
@@ -146,6 +147,8 @@ export const IssueDetailMetaRow = observer(function IssueDetailMetaRow(props: Pr
             tooltipHeading={t("common.order_by.due_date")}
           />
         </div>
+
+        <IssueTrackedTimeCell issueId={issueId} />
       </div>
     </div>
   );
