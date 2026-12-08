@@ -22,6 +22,7 @@ import { calculateTimeAgo, cn, renderFormattedDate } from "@plane/utils";
 // components
 import { SidebarPropertyListItem } from "@/components/common/layout/sidebar/property-list-item";
 import { IssueCustomFieldsProperties } from "@/components/custom-fields";
+import { WorkItemProjectField } from "@/components/issues/work-item-project";
 import { IssueWorklogProperty } from "@/components/issues/worklog/property";
 import { EstimateSelect } from "@/components/dropdowns/estimate/estimate-select";
 import { IssueParentSelectRoot } from "@/components/issues/parent-select-root";
@@ -116,6 +117,8 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
 
       <div className={cn("flex flex-col gap-5", { "opacity-60": disabled })}>
         <IssueDetailSidebarGroup label={t("common.details")}>
+          <WorkItemProjectField workspaceSlug={workspaceSlug} projectId={issue.project_id} />
+
           <SidebarPropertyListItem icon={ParentOutline} label={t("common.parent")}>
             <IssueParentSelectRoot
               className="w-full grow"

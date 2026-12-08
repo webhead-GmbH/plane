@@ -24,6 +24,7 @@ import { cn, generateWorkItemLink } from "@plane/utils";
 import { MultipleSelectEntityAction } from "@/components/core/multiple-select";
 import { IssueProperties } from "@/components/issues/issue-layouts/properties";
 import { IssueIdentifier } from "@/components/issues/issue-detail/issue-identifier";
+import { WorkItemProjectLabel } from "@/components/issues/work-item-project";
 // hooks
 import { useAppTheme } from "@/hooks/store/use-app-theme";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
@@ -412,6 +413,7 @@ export const IssueBlock = observer(function IssueBlock(props: IssueBlockProps) {
                 selectionHelpers={selectionHelpers}
                 isEpic={isEpic}
               />
+              <WorkItemProjectLabel projectId={issue.project_id} variant="list" />
               <IssueBlockIdentifier
                 issue={issue}
                 issueId={issueId}
