@@ -27,7 +27,6 @@ class TestAttachmentType:
             ("guide.markdown", "text/markdown"),
             ("export.csv", "text/csv"),
             ("data.json", "application/json"),
-            ("feed.xml", "application/xml"),
             ("dump.sql", "application/x-sql"),
         ],
     )
@@ -45,7 +44,7 @@ class TestAttachmentType:
         # Content that says it is a program stays one, whatever the file is called.
         assert attachment_type("notes.txt", "application/x-msdownload") == "application/x-msdownload"
 
-    @pytest.mark.parametrize("name", ["page.html", "run.sh", "logo.svg", "archive", ".env", "", None])
+    @pytest.mark.parametrize("name", ["page.html", "run.sh", "logo.svg", "feed.xml", "archive", ".env", "", None])
     def test_a_name_that_names_no_plain_text_format_gives_no_type(self, name):
         assert attachment_type(name, "") is None
 

@@ -71,7 +71,7 @@ export function AuthHeaderBase(props: TAuthHeaderBase) {
     <>
       <PageHead title={`${pageTitle} - ${BRAND_NAME}`} />
       <div className="sticky top-0 flex w-full flex-shrink-0 items-center justify-between gap-6">
-        <Link href="/">
+        <Link href="/" aria-label={BRAND_NAME}>
           <WebheadLockup className="h-5 w-auto text-primary" />
         </Link>
         {additionalAction}

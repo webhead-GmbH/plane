@@ -13,12 +13,14 @@ import { CommentBox } from "@plane/blocks/comment-box";
 import type { EditorRefApi } from "@plane/editor";
 import { useTranslation } from "@plane/i18n";
 import type { TCommentsOperations, TIssueComment } from "@plane/types";
-import { isCommentEmpty } from "@plane/utils";
+import { isCommentEmpty, isCommentSubmissionValid } from "@plane/utils";
 // components
 import { LiteTextEditor } from "@/components/editor/lite-text";
 import { IssueCommentToolbar } from "@/components/editor/lite-text/toolbar";
 import { useDriveTarget } from "@/components/google-drive/drive-issue";
 import { useEditorUploads } from "@/components/google-drive/editor-uploads";
+// hooks
+import { useUserProfile } from "@/hooks/store/user";
 
 type Props = {
   activityOperations: TCommentsOperations;
@@ -49,6 +51,10 @@ export const CommentCardEditForm = observer(function CommentCardEditForm(props: 
   const isUploading = useEditorUploads(driveTarget ? comment.id : undefined).length > 0;
   // refs
   const editorRef = useRef<EditorRefApi>(null);
+  // store hooks
+  const {
+    data: { comment_submit_shortcut },
+  } = useUserProfile();
   // states
   const [isEditorReady, setIsEditorReady] = useState(false);
   // form info
@@ -134,7 +140,16 @@ export const CommentCardEditForm = observer(function CommentCardEditForm(props: 
           role="presentation"
           className="w-full"
           onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey && !e.ctrlKey && !e.metaKey && !isEmpty && !isUploading)
+            if (
+              !isUploading &&
+              isCommentSubmissionValid({
+                e,
+                shortcut: comment_submit_shortcut,
+                isEmpty,
+                isSubmitting,
+                isEditorReadyToDiscard: !!editorRef.current?.isEditorReadyToDiscard(),
+              })
+            )
               handleSubmit(onEnter)(e);
           }}
         >
@@ -149,11 +164,6 @@ export const CommentCardEditForm = observer(function CommentCardEditForm(props: 
             value={null}
             handleEditorReady={setIsEditorReady}
             onChange={(_comment_json, comment_html) => setValue("comment_html", comment_html)}
-            onEnterKeyPress={(e) => {
-              if (!isEmpty && !isSubmitting && !isUploading) {
-                handleSubmit(onEnter)(e);
-              }
-            }}
             showSubmitButton={false}
             uploadFile={async (blockId, file) => {
               const { asset_id } = await activityOperations.uploadCommentAsset(blockId, file, comment.id);

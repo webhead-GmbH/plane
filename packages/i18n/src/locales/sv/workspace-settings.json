@@ -1,0 +1,349 @@
+{
+  "workspace_settings": {
+    "page_label": "{workspace} - Allmänna inställningar",
+    "key_created": "Nyckel skapad",
+    "copy_key": "Kopiera och spara den här hemliga nyckeln i Sidor i Plane. Du kan inte se nyckeln igen efter att du klickar på Stäng. En CSV-fil med nyckeln har laddats ner.",
+    "token_copied": "Token har kopierats till urklipp.",
+    "settings": {
+      "general": {
+        "title": "Allmänt",
+        "upload_logo": "Ladda upp logotyp",
+        "edit_logo": "Redigera logotyp",
+        "name": "Namn på arbetsyta",
+        "company_size": "Företagsstorlek",
+        "url": "Arbetsytans URL",
+        "workspace_timezone": "Arbetsytans tidszon",
+        "update_workspace": "Uppdatera arbetsyta",
+        "delete_workspace": "Ta bort den här arbetsytan",
+        "delete_workspace_description": "När en arbetsyta tas bort raderas all data och alla resurser i den permanent och kan inte återställas.",
+        "delete_modal": {
+          "title": "Vill du verkligen ta bort den här arbetsytan?",
+          "success_title": "Arbetsytan har tagits bort.",
+          "success_message": "Du skickas snart vidare till din profilsida.",
+          "error_title": "Det fungerade inte.",
+          "error_message": "Försök igen.",
+          "confirm_description": "Du håller på att ta bort arbetsytan {workspaceName}. Du förlorar åtkomsten till all arbetsdata i den här arbetsytan och den kan inte återställas."
+        },
+        "errors": {
+          "company_size": {
+            "select_a_range": "Välj organisationsstorlek"
+          }
+        }
+      },
+      "members": {
+        "title": "Medlemmar",
+        "add_member": "Lägg till medlem",
+        "pending_invites": "Väntande inbjudningar",
+        "invitations_sent_successfully": "Inbjudningarna har skickats",
+        "leave_confirmation": "Vill du verkligen lämna arbetsytan {workspaceName}? Du kommer inte längre att ha åtkomst till den här arbetsytan. Den här åtgärden kan inte ångras.",
+        "details": {
+          "full_name": "Fullständigt namn",
+          "display_name": "Visningsnamn",
+          "email_address": "E-postadress",
+          "account_type": "Kontotyp",
+          "authentication": "Autentisering",
+          "joining_date": "Anslutningsdatum"
+        },
+        "modal": {
+          "title": "Bjud in personer att samarbeta",
+          "description": "Bjud in personer att samarbeta i din arbetsyta.",
+          "button": "Skicka inbjudningar",
+          "button_loading": "Skickar inbjudningar",
+          "placeholder": "namn@foretag.se",
+          "errors": {
+            "required": "Vi behöver en e-postadress för att skicka inbjudan.",
+            "invalid": "Ogiltig e-postadress"
+          }
+        },
+        "leave_input_label": "Skriv arbetsytans namn för att fortsätta.",
+        "description": "Hantera åtkomst till den här arbetsytan.",
+        "leave_title": "Lämna arbetsyta?"
+      },
+      "billing_and_plans": {
+        "heading": "Fakturering och planer",
+        "description": "Välj din plan, hantera prenumerationer och uppgradera enkelt i takt med att dina behov växer.",
+        "title": "Fakturering och planer"
+      },
+      "exports": {
+        "heading": "Exporter",
+        "description": "Exportera din projektdata i olika format och kom åt din exporthistorik med nedladdningslänkar.",
+        "title": "Exporter",
+        "exporting": "Exporterar",
+        "previous_exports": "Tidigare exporter",
+        "export_separate_files": "Exportera datan i separata filer",
+        "exporting_projects": "Exporterar projekt",
+        "format": "Format",
+        "filters_info": "Använd filter för att exportera specifika arbetsuppgifter utifrån dina kriterier.",
+        "modal": {
+          "title": "Exportera till",
+          "toasts": {
+            "success": {
+              "title": "Exporten lyckades",
+              "message": "Du kommer att kunna ladda ner din exporterade {entity}-fil under Tidigare exporter."
+            },
+            "error": {
+              "message": "Exporten kunde inte slutföras. Försök igen."
+            }
+          }
+        }
+      },
+      "custom_fields": {
+        "add_field": "Lägg till fält",
+        "projects": {
+          "title": "Projekt",
+          "description": "Definiera extra fält som visas när projekt i den här arbetsytan skapas eller redigeras.",
+          "section_title": "Anpassade fält",
+          "section_description": "Ytterligare information som definierats för projekt i den här arbetsytan.",
+          "save_values": "Spara anpassade fält",
+          "section_title_short": "Anpassade fält"
+        },
+        "work_items": {
+          "title": "Arbetsuppgifter",
+          "description": "Definiera extra fält som visas på arbetsuppgifter i hela den här arbetsytan.",
+          "section_title": "Anpassade fält",
+          "tab_empty": "Inga anpassade fält har definierats för arbetsuppgifter än."
+        },
+        "types": {
+          "text": "Text",
+          "paragraph": "Stycke",
+          "number": "Tal",
+          "single_select": "Enkelval",
+          "multi_select": "Flerval",
+          "boolean": "Kryssruta",
+          "radio": "Radioknapp",
+          "date": "Datum",
+          "datetime": "Datum och tid",
+          "color": "Färg",
+          "url": "Hyperlänk",
+          "email": "E-post"
+        },
+        "form": {
+          "create_title": "Skapa anpassat fält",
+          "edit_title": "Redigera anpassat fält",
+          "field_type": "Fälttyp",
+          "type_locked": "Fälttypen kan inte ändras efter att fältet har skapats.",
+          "name": "Namn",
+          "name_placeholder": "t.ex. Avdelning",
+          "name_required": "Namn är obligatoriskt",
+          "description": "Beskrivning",
+          "description_placeholder": "Hjälptext som visas under fältet (valfritt)",
+          "options": "Alternativ",
+          "option_label": "Alternativets etikett",
+          "add_option": "Lägg till alternativ",
+          "options_required": "Lägg till minst ett alternativ.",
+          "placeholder": "Platshållare",
+          "min_length": "Minsta längd",
+          "max_length": "Största längd",
+          "min": "Min",
+          "max": "Max",
+          "step": "Steg",
+          "min_date": "Tidigaste datum",
+          "max_date": "Senaste datum",
+          "fixed": "Fast datum",
+          "relative": "Relativt till idag",
+          "today": "Idag",
+          "relative_offset": "Förskjutning från idag",
+          "relative_unit": {
+            "d": "dagar",
+            "w": "veckor",
+            "m": "månader",
+            "y": "år"
+          },
+          "checkbox_label": "Kryssrutans etikett",
+          "default_value": "Standardvärde",
+          "width": "Bredd (kolumner)",
+          "width_hint": "1–12 i ett rutnät med 12 kolumner",
+          "required": "Obligatoriskt",
+          "required_help": "Användare måste fylla i det här fältet.",
+          "admin_only": "Endast administratörer",
+          "admin_only_help": "Bara arbetsyteadministratörer kan se och redigera det här fältet.",
+          "active": "Aktivt",
+          "active_help": "Inaktiva fält döljs i projektformulär.",
+          "save": "Spara ändringar",
+          "create": "Skapa fält",
+          "required_fields_missing": "Fyll i alla obligatoriska anpassade fält."
+        },
+        "list": {
+          "required": "Obligatoriskt",
+          "admin_only": "Endast administratörer",
+          "inactive": "Inaktivt",
+          "width": "Bredd {width}/12",
+          "move_up": "Flytta upp",
+          "move_down": "Flytta ner"
+        },
+        "empty": {
+          "title": "Inga anpassade fält än",
+          "description": "Skapa anpassade fält för att samla in extra information om varje projekt i den här arbetsytan."
+        },
+        "delete": {
+          "title": "Ta bort anpassat fält",
+          "description": "Vill du verkligen ta bort \"{name}\"? Sparade värden för det här fältet tas bort. Den här åtgärden kan inte ångras."
+        },
+        "toasts": {
+          "created": {
+            "title": "Fält skapat",
+            "message": "Det anpassade fältet har skapats."
+          },
+          "updated": {
+            "title": "Fält uppdaterat",
+            "message": "Det anpassade fältet har uppdaterats."
+          },
+          "removed": {
+            "title": "Fält borttaget",
+            "message": "Det anpassade fältet har tagits bort."
+          },
+          "not_removed": {
+            "message": "Det gick inte att ta bort det anpassade fältet. Försök igen."
+          },
+          "values_saved": {
+            "title": "Sparat",
+            "message": "Värdena för de anpassade fälten har sparats."
+          },
+          "error": {
+            "title": "Något gick fel",
+            "message": "Försök igen."
+          }
+        }
+      },
+      "crm_sync": {
+        "title": "CRM-synkronisering",
+        "heading": "CRM-synkronisering",
+        "description": "Skicka arbetsuppgifter och registrerade timmar till ditt CRM så att kundfaktureringen hålls uppdaterad.",
+        "realtime_note": "Ändringar synkroniseras automatiskt till CRM, så befintliga data behöver bara överföras för arbetsuppgifter och tidsregistreringar som redan finns.",
+        "form": {
+          "crm_url": "Bas-URL för CRM",
+          "crm_url_placeholder": "https://crm.example.com",
+          "crm_url_required": "Bas-URL för CRM krävs.",
+          "api_key": "API-nyckel",
+          "api_key_placeholder": "Bearer-token från CRM-modulen Plane API",
+          "api_key_set": "En nyckel är konfigurerad. Lämna tomt för att behålla den.",
+          "api_key_required": "API-nyckel krävs.",
+          "mapping_source": "Koppla projekt via",
+          "mapping_source_custom_field": "Anpassat fält",
+          "mapping_source_identifier": "Projekt-ID",
+          "mapping_source_custom_field_help": "Varje projekts CRM-ID läses från ett anpassat projektfält.",
+          "mapping_source_identifier_help": "Varje projekts CRM-ID är dess projekt-ID i projektinställningarna. Projekt vars projekt-ID inte är ett tal hoppas över.",
+          "project_id_field": "Anpassat fält i Plane för CRM-projektets ID",
+          "project_id_field_help": "Ett anpassat projektfält vars värde innehåller det motsvarande CRM-projektets ID.",
+          "project_id_field_none": "Välj ett anpassat fält",
+          "active": "Aktiv",
+          "active_help": "När detta är av synkroniseras inget till CRM för den här arbetsytan.",
+          "save": "Spara ändringar",
+          "test_connection": "Testa anslutningen",
+          "backfill": "Överför befintliga data till CRM"
+        },
+        "toasts": {
+          "saved": {
+            "title": "Sparat",
+            "message": "Inställningarna för CRM-integrationen har sparats."
+          },
+          "connection_ok": {
+            "title": "Anslutningen lyckades",
+            "message": "CRM nåddes och {count} projekt hittades."
+          },
+          "connection_failed": {
+            "title": "Anslutningen misslyckades",
+            "message": "Det gick inte att nå CRM. Kontrollera URL:en och API-nyckeln."
+          },
+          "backfill_started": {
+            "title": "Överföringen har startat",
+            "message": "Befintliga arbetsuppgifter och tidsregistreringar skickas till CRM i bakgrunden."
+          },
+          "error": {
+            "title": "Något gick fel",
+            "message": "Försök igen."
+          }
+        }
+      },
+      "google_drive": {
+        "title": "Google Drive",
+        "heading": "Google Drive",
+        "description": "Spara arbetsuppgifternas filer i varje projekts mapp i Google Drive, utan gräns för storlek, typ eller antal."
+      },
+      "webhooks": {
+        "description": "Automatisera aviseringar till externa tjänster när projekthändelser inträffar.",
+        "title": "Webhooks",
+        "add_webhook": "Lägg till webhook",
+        "modal": {
+          "title": "Skapa webhook",
+          "details": "Webhook-detaljer",
+          "payload": "Nyttolast-URL",
+          "question": "Vilka händelser vill du ska utlösa den här webhooken?",
+          "error": "URL krävs"
+        },
+        "secret_key": {
+          "title": "Hemlig nyckel",
+          "message": "Generera en token för att signera webhook-nyttolasten"
+        },
+        "options": {
+          "all": "Skicka allt till mig",
+          "individual": "Välj enskilda händelser"
+        },
+        "toasts": {
+          "created": {
+            "title": "Webhook skapad",
+            "message": "Webhooken har skapats"
+          },
+          "not_created": {
+            "title": "Webhook skapades inte",
+            "message": "Det gick inte att skapa webhooken"
+          },
+          "not_updated": {
+            "title": "Webhook uppdaterades inte",
+            "message": "Det gick inte att uppdatera webhooken"
+          },
+          "secret_key_copied": {
+            "message": "Den hemliga nyckeln har kopierats till urklipp."
+          },
+          "secret_key_not_copied": {
+            "message": "Ett fel uppstod när den hemliga nyckeln skulle kopieras."
+          }
+        }
+      },
+      "api_tokens": {
+        "title": "Åtkomsttoken",
+        "add_token": "Lägg till åtkomsttoken",
+        "create_token": "Skapa token",
+        "never_expires": "Löper aldrig ut",
+        "generate_token": "Generera token",
+        "generating": "Genererar",
+        "delete": {
+          "title": "Ta bort åtkomsttoken",
+          "description": "Alla applikationer som använder den här token förlorar åtkomsten till data i Plane. Den här åtgärden kan inte ångras.",
+          "success": {
+            "title": "Klart",
+            "message": "Token har tagits bort"
+          },
+          "error": {
+            "title": "Fel",
+            "message": "Det gick inte att ta bort token"
+          }
+        },
+        "columns": {
+          "expires": "Löper ut",
+          "last_used": "Senast använd"
+        },
+        "expired": "Utgången",
+        "not_used_yet": "Inte använd ännu"
+      },
+      "project_log": {
+        "title": "Projektlogg",
+        "heading": "Projektlogg",
+        "description": "Vem som skapade vilket projekt, och när.",
+        "column_project": "Projekt",
+        "column_created_by": "Skapat av",
+        "column_when": "När",
+        "column_how": "Hur",
+        "source": {
+          "web": "Webbappen",
+          "api": "API",
+          "crm": "CRM",
+          "system": "System",
+          "unknown": "Före loggen"
+        },
+        "deleted": "Borttaget",
+        "empty": "Inget projekt har skapats än."
+      }
+    }
+  }
+}

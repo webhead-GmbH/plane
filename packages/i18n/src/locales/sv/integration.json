@@ -1,0 +1,153 @@
+{
+  "integrations": {
+    "integrations": "Integrationer"
+  },
+  "google_drive_integration": {
+    "connection": {
+      "heading": "Anslutning",
+      "connected_as": "Ansluten som {email} sedan {date}.",
+      "not_connected": "Inte ansluten. Plane loggar in på Google med ditt företags egen Google Cloud-klient, så att dina filer stannar mellan dig och Google.",
+      "steps": {
+        "enable_api": "Skapa eller välj ett projekt i Google Cloud Console och aktivera Google Drive API.",
+        "consent_screen": "Konfigurera OAuth-medgivandeskärmen. För ett Google Workspace-konto väljer du Intern.",
+        "create_client": "Skapa ett OAuth-klient-ID av typen Webbapp.",
+        "redirect_uri": "Lägg till adressen nedan som en auktoriserad omdirigerings-URI.",
+        "paste": "Klistra in klient-ID och klienthemlighet här och anslut sedan."
+      },
+      "redirect_uri": "Auktoriserad omdirigerings-URI",
+      "redirect_uri_help": "Google skickar dig tillbaka till den här adressen när du har loggat in. Den måste stämma exakt.",
+      "copy": "Kopiera omdirigerings-URI",
+      "redirect_copied": "Omdirigerings-URI kopierad",
+      "client_id": "Klient-ID",
+      "client_secret": "Klienthemlighet",
+      "client_secret_placeholder": "Klienthemlighet från Google Cloud",
+      "client_secret_set": "Sparad. Lämna tomt för att behålla den.",
+      "client_change_warning": "Ett nytt klient-ID kopplar från det nuvarande Google-kontot. Anslut igen efteråt.",
+      "connect": "Anslut med Google",
+      "reconnect": "Anslut igen",
+      "connect_failed": "Det gick inte att starta Google-inloggningen",
+      "disconnect": "Koppla från",
+      "disconnecting": "Kopplar från",
+      "disconnect_title": "Koppla från Google Drive?",
+      "disconnect_body": "Nya filer lagras i Plane igen. Filer som redan finns i Drive ligger kvar där, och projektens mappkopplingar sparas till nästa gång du ansluter.",
+      "disconnected": "Google Drive har kopplats från",
+      "disconnect_failed": "Det gick inte att koppla från Google Drive"
+    },
+    "outcome": {
+      "connected": {
+        "title": "Google Drive anslutet",
+        "message": "Välj nu mappen där dina projektmappar ligger."
+      },
+      "refused": {
+        "title": "Google Drive inte anslutet",
+        "message": "Åtkomst beviljades inte på sidan hos Google. Försök igen och tillåt åtkomst till Drive."
+      },
+      "failed": {
+        "title": "Google Drive inte anslutet",
+        "message": "Google godtog inte inloggningen. Kontrollera klient-ID, klienthemlighet och omdirigerings-URI och försök sedan igen."
+      },
+      "no_refresh_token": {
+        "title": "Google Drive inte anslutet",
+        "message": "Google beviljade ingen varaktig åtkomst. Ta bort åtkomsten för Plane i inställningarna för ditt Google-konto och anslut sedan igen."
+      }
+    },
+    "root": {
+      "heading": "Huvudmapp för projekt",
+      "description": "Mappen i Drive där dina projektmappar ligger, till exempel projects / webhead. Bara mapparna i den erbjuds för projekt.",
+      "none": "Ingen mapp vald än",
+      "open_in_drive": "Öppna i Google Drive",
+      "choose": "Välj mapp",
+      "change": "Byt mapp",
+      "paste_label": "Eller klistra in en länk till mappen",
+      "use_link": "Använd länk",
+      "saved": "Huvudmappen för projekt har sparats",
+      "save_failed": "Det gick inte att spara huvudmappen för projekt",
+      "auto_link": "Ge nya projekt en mapp",
+      "auto_link_help": "Ett nytt projekt får mappen vars namn stämmer med projektets. Finns ingen sådan skapar Plane en."
+    },
+    "projects": {
+      "heading": "Projektmappar",
+      "description": "Välj mapp för varje projekt. Mappar med liknande namn föreslås först.",
+      "summary": "{linked} av {total} projekt har en mapp.",
+      "link_clear": "{count, plural, one {Koppla # tydlig träff} other {Koppla # tydliga träffar}}",
+      "linked_clear": "{count, plural, =0 {Inga projekt kopplade} one {# projekt kopplat} other {# projekt kopplade}}",
+      "search": "Sök projekt",
+      "no_results": "Inga projekt matchar din sökning.",
+      "no_projects": "Det finns inga projekt i den här arbetsytan än.",
+      "choose_folder": "Välj en mapp",
+      "search_folders": "Sök mappar",
+      "no_folders": "Inga mappar hittades",
+      "suggested": "Föreslagna",
+      "all_folders": "Alla mappar",
+      "match": "{percent} % matchning",
+      "use_suggestion": "Använd \"{name}\"",
+      "more_ways": "Fler sätt att välja en mapp för {project}",
+      "create": "Skapa mappen \"{name}\"",
+      "browse": "Välj från Google Drive…",
+      "actions": "Åtgärder för {project}",
+      "change": "Byt mapp",
+      "unlink": "Koppla bort mappen",
+      "linked": "{project} har kopplats till sin mapp",
+      "created": "Mapp skapad för {project}",
+      "unlinked": "{project} har kopplats bort från sin mapp",
+      "save_failed": "Det gick inte att ändra projektmappen",
+      "method": {
+        "chosen": "Vald",
+        "matched": "Matchad på namn",
+        "created": "Skapad av Plane"
+      }
+    },
+    "browser": {
+      "title": "Välj en mapp",
+      "top": "Google Drive",
+      "open": "Öppna {name}",
+      "empty": "Inga mappar här.",
+      "cancel": "Avbryt",
+      "use_this": "Använd den här mappen"
+    },
+    "attachments": {
+      "in_drive": "Lagrad i Google Drive",
+      "open_folder": "Öppna mapp",
+      "open_in_drive": "Öppna i Google Drive",
+      "uploaded_by": "Uppladdad av {name} den {date}",
+      "upload_failed": "Det gick inte att ladda upp {name}",
+      "close": "Stäng",
+      "remove": "Ta bort",
+      "removing": "Tar bort",
+      "remove_title": "Ta bort bilaga?",
+      "remove_body": "{name} flyttas till papperskorgen i Google Drive, där den kan återställas i 30 dagar.",
+      "remove_failed": "Det gick inte att ta bort bilagan",
+      "drop_here": "Släpp filer här för att ladda upp dem till Google Drive",
+      "in_plane": "Lagrad i Plane",
+      "move_to_drive": "Flytta till Google Drive",
+      "moving": "Flyttar till Google Drive",
+      "move_failed": "Vissa filer kunde inte flyttas till Google Drive"
+    },
+    "uploads": {
+      "heading": "Laddar upp till Google Drive",
+      "progress": "Uppladdningsförlopp för {name}",
+      "stop": "Sluta ladda upp {name}"
+    },
+    "plane_files": {
+      "heading": "Filer som fortfarande ligger på Plane-servern",
+      "description": "Bilagor från innan projektet fick en mapp: {count} st, totalt {size}. Om du flyttar dem till Google Drive frigörs det utrymmet på servern.",
+      "moving": "Flyttar dem till Google Drive. Filer kvar: {count}",
+      "move": "Flytta till Google Drive",
+      "failed": "Det gick inte att flytta filerna till Google Drive"
+    },
+    "errors": {
+      "DRIVE_NOT_CONNECTED": "Google Drive är inte anslutet till den här arbetsytan.",
+      "DRIVE_ACCESS_REVOKED": "Plane har inte längre åtkomst till Google Drive. En arbetsyteadministratör måste ansluta det igen.",
+      "DRIVE_PROJECT_NOT_LINKED": "Det här projektet har ingen mapp i Google Drive än.",
+      "DRIVE_NOT_FOUND": "Mappen eller filen finns inte längre i Google Drive.",
+      "DRIVE_NOT_A_FOLDER": "Det där är ingen mapp som Plane kan använda.",
+      "DRIVE_NO_PERMISSION": "Det anslutna Google-kontot har inte åtkomst till den här mappen.",
+      "DRIVE_STORAGE_FULL": "Lagringsutrymmet i Google Drive är fullt.",
+      "DRIVE_BAD_LINK": "Det där är ingen länk till en mapp i Google Drive.",
+      "DRIVE_CLIENT_MISSING": "Ange klient-ID och klienthemlighet först.",
+      "DRIVE_EMPTY_FILE": "Den här filen är tom.",
+      "DRIVE_INCOMPLETE": "Google Drive fick inte hela filen. Försök igen.",
+      "DRIVE_ERROR": "Google Drive svarade inte som förväntat. Försök igen."
+    }
+  }
+}

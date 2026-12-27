@@ -16,14 +16,15 @@ import { Tooltip } from "@makeplane/propel/components/tooltip";
 import { IconButton } from "@makeplane/propel/elements/icon-button";
 // components
 import { ProductUpdatesModal } from "@/components/global";
-import { PlaneVersionNumber } from "@/components/global/version-number";
 // hooks
+import { useInstanceVersionLabel } from "@/hooks/use-instance-version";
 import { usePowerK } from "@/hooks/store/use-power-k";
 
 export const HelpMenuRoot = observer(function HelpMenuRoot() {
   // store hooks
   const { t } = useTranslation();
   const { toggleShortcutsListModal } = usePowerK();
+  const versionLabel = useInstanceVersionLabel();
   // states
   const [isProductUpdatesModalOpen, setProductUpdatesModalOpen] = useState(false);
 
@@ -52,7 +53,7 @@ export const HelpMenuRoot = observer(function HelpMenuRoot() {
           footer={
             <MenuFooter>
               <div className="flex flex-col gap-0.5">
-                <PlaneVersionNumber />
+                {versionLabel && <span>{versionLabel}</span>}
                 <span>{t("built_on_plane")}</span>
               </div>
             </MenuFooter>
