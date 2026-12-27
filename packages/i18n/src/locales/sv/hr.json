@@ -76,7 +76,7 @@
       "per_week": "{duration} i veckan",
       "includes_away": "varav {duration} frånvaro eller helgdagar",
       "carried_forward": "{duration} överfört",
-      "as_of": "Så här ser det ut {date}. Månaden är inte slut.",
+      "as_of": "Läget {date} – månaden är inte slut.",
       "not_started": "Den här månaden har inte börjat än.",
       "needs_review": "Några dagar behöver ses över – timmar som tidigare räknades finns inte längre kvar. Den som ansvarar för teamet måste reda ut dem innan månaden kan stängas.",
       "timer_running": "En timer går fortfarande på en av dina arbetsuppgifter, i den här eller en annan arbetsyta. Stoppa den, så kan du lämna in månaden.",
