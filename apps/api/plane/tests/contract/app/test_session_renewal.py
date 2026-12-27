@@ -22,6 +22,7 @@ from django.utils import timezone
 from rest_framework import status
 
 from plane.authentication.middleware.session_renewal import RENEWED_AT
+from plane.authentication.utils.login import ADMIN_SESSION_KEY
 from plane.db.models.session import Session, SessionStore
 from plane.license.models import Instance, InstanceAdmin
 
@@ -147,6 +148,7 @@ class TestOnlyASignedInSessionIsRenewed:
         api_client.cookies[settings.ADMIN_SESSION_COOKIE_NAME] = key
         store = SessionStore(session_key=key)
         store.set_expiry(settings.ADMIN_SESSION_COOKIE_AGE)
+        store[ADMIN_SESSION_KEY] = True
         store.save()
         ends = Session.objects.get(session_key=key).expire_date
 
