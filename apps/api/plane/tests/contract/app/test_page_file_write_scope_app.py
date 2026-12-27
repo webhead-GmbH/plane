@@ -45,6 +45,14 @@ def _no_background_tasks(mock_celery):
     yield
 
 
+@pytest.fixture(autouse=True)
+def _files_in_storage():
+    # Confirming an upload first asks storage whether the file arrived
+    with mock.patch("plane.utils.asset_upload.S3Storage") as storage:
+        storage.return_value.find_object.return_value = {"ContentLength": 100}
+        yield
+
+
 def _member(workspace, project, name):
     user = User.objects.create(email=f"{name}-{uuid4().hex[:8]}@plane.so", username=f"{name}_{uuid4().hex[:8]}")
     WorkspaceMember.objects.create(workspace=workspace, member=user, role=15)

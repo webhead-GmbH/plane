@@ -89,7 +89,8 @@ class TestModuleReorderAPI:
         list_response = api_key_client.get(f"{_lite_url(workspace.slug, project.id)}?order_by=sort_order")
 
         assert list_response.status_code == status.HTTP_200_OK
-        assert [item["id"] for item in list_response.data["results"]] == [
+        # The serializer data holds UUIDs; only the rendered JSON holds strings
+        assert [str(item["id"]) for item in list_response.data["results"]] == [
             str(second_module.id),
             str(first_module.id),
         ]
