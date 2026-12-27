@@ -15,7 +15,6 @@ TYPE_BY_EXTENSION = {
     ".markdown": "text/markdown",
     ".csv": "text/csv",
     ".json": "application/json",
-    ".xml": "application/xml",
     ".sql": "application/x-sql",
 }
 

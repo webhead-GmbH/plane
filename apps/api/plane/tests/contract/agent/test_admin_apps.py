@@ -25,6 +25,7 @@ from plane.agent.models import AgentAuditLog, AgentClient, AgentGrant
 from plane.agent.scopes import DEFAULT_SCOPES, SCOPES
 from plane.agent.services import events
 from plane.agent.tokens import hash_secret
+from plane.authentication.utils.login import ADMIN_SESSION_KEY
 from plane.license.models import Instance, InstanceAdmin
 from plane.tests.contract.agent.conftest import OWN_ORIGIN, REDIRECT_URI
 from plane.tests.contract.agent.world import make_user
@@ -43,7 +44,10 @@ def signed_in(user):
     """A browser signed in to the *admin* app: that app keeps its own session cookie."""
     browser = APIClient()
     browser.force_login(user)
-    browser.cookies[settings.ADMIN_SESSION_COOKIE_NAME] = browser.cookies[settings.SESSION_COOKIE_NAME].value
+    session = browser.session
+    session[ADMIN_SESSION_KEY] = True  # what the god-mode sign-in leaves in its session
+    session.save()
+    browser.cookies[settings.ADMIN_SESSION_COOKIE_NAME] = session.session_key
     return browser
 
 

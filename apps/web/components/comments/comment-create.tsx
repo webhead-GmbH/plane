@@ -13,13 +13,14 @@ import { EIssueCommentAccessSpecifier } from "@plane/constants";
 import type { EditorRefApi } from "@plane/editor";
 import { useTranslation } from "@plane/i18n";
 import type { TIssueComment, TCommentsOperations } from "@plane/types";
-import { isCommentEmpty } from "@plane/utils";
+import { isCommentEmpty, isCommentSubmissionValid } from "@plane/utils";
 // components
 import { LiteTextEditor } from "@/components/editor/lite-text";
 import { IssueCommentToolbar } from "@/components/editor/lite-text/toolbar";
 import { useDriveTarget } from "@/components/google-drive/drive-issue";
 import { useEditorUploads } from "@/components/google-drive/editor-uploads";
 // hooks
+import { useUserProfile } from "@/hooks/store/user";
 import { useWorkspace } from "@/hooks/store/use-workspace";
 // services
 import { FileService } from "@/services/file.service";
@@ -46,6 +47,9 @@ export const CommentCreate = observer(function CommentCreate(props: TCommentCrea
   const editorRef = useRef<EditorRefApi>(null);
   // store hooks
   const workspaceStore = useWorkspace();
+  const {
+    data: { comment_submit_shortcut },
+  } = useUserProfile();
   // derived values
   const workspaceId = workspaceStore.getWorkspaceBySlug(workspaceSlug)?.id as string;
   // On a work item whose project has a Google Drive folder, images and files in the comment go there.
@@ -104,14 +108,14 @@ export const CommentCreate = observer(function CommentCreate(props: TCommentCrea
       className="sticky bottom-0 z-[4] bg-surface-1 sm:static"
       onKeyDown={(e) => {
         if (
-          e.key === "Enter" &&
-          !e.shiftKey &&
-          !e.ctrlKey &&
-          !e.metaKey &&
-          !isEmpty &&
-          !isSubmitting &&
           !isUploading &&
-          editorRef.current?.isEditorReadyToDiscard()
+          isCommentSubmissionValid({
+            e,
+            shortcut: comment_submit_shortcut,
+            isEmpty,
+            isSubmitting,
+            isEditorReadyToDiscard: !!editorRef.current?.isEditorReadyToDiscard(),
+          })
         )
           handleSubmit(onSubmit)(e);
       }}

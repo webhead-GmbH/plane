@@ -1,0 +1,97 @@
+{
+  "agent": {
+    "consent": {
+      "page_title": "Anslut en app",
+      "title": "{app} vill ansluta till ditt Plane-konto",
+      "description": "Om du tillåter det kan {app} agera åt dig i Plane, men bara inom den åtkomst som anges nedan.",
+      "warning_title": "Tillåt bara detta om du själv har startat det",
+      "warning_description": "Kontrollera att kontot nedan är ditt och att du just bad {app} att ansluta. Om någon annan har skickat den här länken till dig, välj Avbryt.",
+      "account_heading": "Kontot som kopplas",
+      "account_service": "Tjänst",
+      "account_name": "Namn",
+      "account_username": "Användarnamn",
+      "account_id": "ID",
+      "plane_account_heading": "Ditt Plane-konto",
+      "plane_account_help": "Appen kommer att agera åt dig som det här kontot.",
+      "scopes_heading": "Vad {app} får åtkomst till",
+      "can_change": "Kan göra ändringar",
+      "sees_others": "Visar uppgifter om andra personer",
+      "allow": "Tillåt",
+      "revoke_hint": "Du kan när som helst ta tillbaka åtkomsten i dina profilinställningar, under Anslutna appar.",
+      "redirecting": "Du skickas tillbaka till {app}…",
+      "continue": "Fortsätt",
+      "expired_title": "Den här länken har gått ut",
+      "expired_description": "En länk för att ansluta en app fungerar en gång och bara i några minuter. Gå tillbaka till appen och be om en ny.",
+      "error_title": "Det gick inte att slutföra detta",
+      "error_description": "Begäran kunde inte slutföras. Försök igen eller be appen om en ny länk.",
+      "framed_title": "Öppna den här sidan separat",
+      "framed_description": "Av säkerhetsskäl fungerar den här sidan inte inuti en annan sida. Öppna den i en ny flik för att fortsätta.",
+      "framed_open": "Öppna i ny flik"
+    },
+    "connected_apps": {
+      "nav_label": "Anslutna appar",
+      "title": "Anslutna appar",
+      "description": "Appar som du har tillåtit att agera åt dig i Plane. Ta bort dem du inte längre använder.",
+      "fields": {
+        "access": "Åtkomst",
+        "linked": "Ansluten",
+        "last_used": "Senast använd",
+        "expires": "Löper ut"
+      },
+      "not_used_yet": "Inte använd ännu",
+      "no_expiry": "Aldrig",
+      "revoke": "Återkalla",
+      "revoke_aria": "Återkalla åtkomsten för {app}",
+      "revoke_title": "Återkalla åtkomsten för {app}?",
+      "revoke_description": "{app} slutar fungera direkt. Du kan ansluta den igen senare.",
+      "revoke_confirm": "Återkalla åtkomst",
+      "revoking": "Återkallar…",
+      "revoke_success": {
+        "title": "Åtkomsten har återkallats",
+        "message": "{app} kan inte längre agera åt dig."
+      },
+      "revoke_error": {
+        "title": "Det gick inte att återkalla åtkomsten",
+        "message": "Något gick fel. Försök igen."
+      },
+      "empty": {
+        "title": "Inga anslutna appar",
+        "description": "När du ansluter en app till ditt Plane-konto visas den här."
+      },
+      "load_error": {
+        "title": "Det gick inte att läsa in dina anslutna appar",
+        "description": "Kontrollera din anslutning och försök igen."
+      }
+    },
+    "scopes": {
+      "profile": {
+        "title": "Ditt namn och dina arbetsytor",
+        "description": "Ditt namn, din tidszon och de arbetsytor du tillhör."
+      },
+      "time_read": {
+        "title": "Dina arbetsdagar och din tid",
+        "description": "Om varje dag är en arbetsdag, en helgdag eller en ledig dag för dig, de timmar du har arbetat och arbetsuppgiften som din timer går på."
+      },
+      "leave_read": {
+        "title": "Din semester",
+        "description": "Ditt semestersaldo och vilken typ av frånvaro (till exempel semester eller sjukfrånvaro) som är bokad på en ledig dag."
+      },
+      "work_items_read": {
+        "title": "Dina projekt och arbetsuppgifter",
+        "description": "De projekt du är medlem i och de arbetsuppgifter du kan se i dem, med deras kommentarer."
+      },
+      "work_items_write": {
+        "title": "Skapa och ändra arbetsuppgifter åt dig",
+        "description": "Skapa arbetsuppgifter, ändra deras namn, beskrivning, status, prioritet, datum, tilldelade och etiketter samt lägga till kommentarer i ditt namn. Allt appen gör visas i Plane med ditt namn."
+      },
+      "time_write": {
+        "title": "Registrera din tid",
+        "description": "Starta och stoppa din timer och lägga till timmar i din tid, i ditt namn."
+      },
+      "team_read": {
+        "title": "Teamets dagar, timmar och arbetsbelastning",
+        "description": "För personerna i ditt team: vilka dagar de arbetar, hur många timmar de har arbetat och hur mycket öppet arbete de har. Aldrig orsaken till en ledig dag. Det fungerar bara så länge du ansvarar för teamet i Plane."
+      }
+    }
+  }
+}

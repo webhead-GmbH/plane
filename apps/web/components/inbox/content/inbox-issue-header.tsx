@@ -392,6 +392,7 @@ export const InboxIssueActionsHeader = observer(function InboxIssueActionsHeader
           isOpen={deleteIssueModal}
           onClose={() => setDeleteIssueModal(false)}
           onSubmit={handleInboxIssueDelete}
+          isAccepted={inboxIssue?.status === EInboxIssueStatus.ACCEPTED}
         />
         <InboxIssueSnoozeModal
           isOpen={isSnoozeDateModalOpen}

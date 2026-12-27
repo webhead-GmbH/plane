@@ -180,7 +180,8 @@ class TestWorkItemByIdentifierGuestScope:
         )
         response = _client_for(outsider).get(url)
 
-        assert response.status_code == status.HTTP_403_FORBIDDEN, (
+        # 404, so that a missing project and one the caller is not in look the same
+        assert response.status_code == status.HTTP_404_NOT_FOUND, (
             f"Got {response.status_code}: {getattr(response, 'data', None)!r}"
         )
 
