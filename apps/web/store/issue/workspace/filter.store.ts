@@ -159,9 +159,11 @@ export class WorkspaceIssuesFilter extends IssueFilterHelperStore implements IWo
     };
 
     const _filters = this.handleIssuesLocalFilters.get(EIssuesStoreType.GLOBAL, workspaceSlug, undefined, viewId);
+    // Sub-work items are listed too, or one assigned to the person vanishes with a parent that is not theirs.
     displayFilters = this.computedDisplayFilters(_filters?.display_filters, {
       layout: EIssueLayoutTypes.SPREADSHEET,
       order_by: "-created_at",
+      sub_issue: true,
     });
     displayProperties = this.computedDisplayProperties(_filters?.display_properties);
     kanbanFilters = {
@@ -171,13 +173,13 @@ export class WorkspaceIssuesFilter extends IssueFilterHelperStore implements IWo
 
     // Get the view details if the view is not a static view
     if (STATIC_VIEW_TYPES.includes(viewId) === false) {
-      const _filters = await this.issueFilterService.getViewDetails(workspaceSlug, viewId);
-      richFilters = _filters?.rich_filters;
-      displayFilters = this.computedDisplayFilters(_filters?.display_filters, {
+      const view = await this.issueFilterService.getViewDetails(workspaceSlug, viewId);
+      richFilters = view?.rich_filters;
+      displayFilters = this.computedDisplayFilters(view?.display_filters, {
         layout: EIssueLayoutTypes.SPREADSHEET,
         order_by: "-created_at",
       });
-      displayProperties = this.computedDisplayProperties(_filters?.display_properties);
+      displayProperties = this.computedDisplayProperties(view?.display_properties);
     }
 
     // override existing order by if ordered by manual sort_order
