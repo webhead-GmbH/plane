@@ -23,7 +23,8 @@ import { AppSidebarItem } from "@/components/sidebar/sidebar-item";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // local imports
-import { formatElapsed } from "./utils";
+import { formatElapsed, stopDescription, stopNoteFor } from "./utils";
+import type { TStopNoteDraft } from "./utils";
 
 const ACTIVE_TIMER_REFRESH_MS = 30_000;
 
@@ -118,18 +119,81 @@ function RunningTimerWorkItem(props: TRunningTimerWorkItemProps) {
   );
 }
 
+type TStopNoteFormProps = {
+  note: string;
+  isStopping: boolean;
+  onChange: (note: string) => void;
+  onCancel: () => void;
+  onSave: () => void;
+};
+
+/** Asks what the time was spent on before the timer is stopped, as Stop does on a work item. */
+function StopNoteForm(props: TStopNoteFormProps) {
+  const { note, isStopping, onChange, onCancel, onSave } = props;
+  const { t } = useTranslation();
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  // The popover can be reopened on a half-written note: go on typing where it ends.
+  useEffect(() => {
+    const field = textareaRef.current;
+    if (!field) return;
+    field.focus();
+    field.setSelectionRange(field.value.length, field.value.length);
+  }, []);
+
+  return (
+    <div>
+      <textarea
+        ref={textareaRef}
+        value={note}
+        onChange={(e) => onChange(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key !== "Escape") return;
+          e.stopPropagation();
+          onCancel();
+        }}
+        rows={3}
+        aria-label={t("common.worklog_description_placeholder")}
+        placeholder={t("common.worklog_description_placeholder")}
+        className="text-sm w-full resize-none rounded border border-subtle bg-surface-2 p-2 text-primary outline-none focus:border-accent-strong"
+      />
+      <div className="mt-2 flex justify-end gap-2">
+        <Button
+          variant="secondary"
+          size="xs"
+          stretch="auto"
+          label={t("common.cancel")}
+          onClick={onCancel}
+          disabled={isStopping}
+        />
+        <Button
+          variant="primary"
+          size="xs"
+          stretch="auto"
+          label={t("common.save")}
+          onClick={onSave}
+          loading={isStopping}
+        />
+      </div>
+    </div>
+  );
+}
+
 type TRunningTimerPanelProps = {
   timer: TIssueWorkLog;
   slug: string | undefined;
   elapsed: string;
   isStopping: boolean;
+  /** The note being typed, or null while Stop has not been pressed. */
+  note: string | null;
+  onNoteChange: (note: string | null) => void;
   onStop: () => void;
   onNavigate: () => void;
 };
 
 /** The popover's body while a timer runs: the work item, the elapsed time and the Stop control. */
 function RunningTimerPanel(props: TRunningTimerPanelProps) {
-  const { timer, slug, elapsed, isStopping, onStop, onNavigate } = props;
+  const { timer, slug, elapsed, isStopping, note, onNoteChange, onStop, onNavigate } = props;
   const { t } = useTranslation();
 
   const detail = timer.issue_detail;
@@ -158,15 +222,25 @@ function RunningTimerPanel(props: TRunningTimerPanelProps) {
         <div className="text-11 tracking-wide text-tertiary uppercase">{t("common.worklog_elapsed")}</div>
       </div>
 
-      <Button
-        variant="danger"
-        size="md"
-        stretch="full"
-        label={t("common.stop_timer")}
-        icon={<Icon icon={<Square className="fill-current" />} />}
-        onClick={onStop}
-        loading={isStopping}
-      />
+      {note === null ? (
+        <Button
+          variant="danger"
+          size="md"
+          stretch="full"
+          label={t("common.stop_timer")}
+          icon={<Icon icon={<Square className="fill-current" />} />}
+          // A timer started in the CRM can come with a note: show it, so it is added to and not replaced.
+          onClick={() => onNoteChange(timer.description ?? "")}
+        />
+      ) : (
+        <StopNoteForm
+          note={note}
+          isStopping={isStopping}
+          onChange={onNoteChange}
+          onCancel={() => onNoteChange(null)}
+          onSave={onStop}
+        />
+      )}
 
       {workItemHref && (
         <Link
@@ -194,6 +268,8 @@ export const HeaderTimerIndicator = observer(function HeaderTimerIndicator() {
 
   const [isOpen, setIsOpen] = useState(false);
   const [isStopping, setIsStopping] = useState(false);
+  // Kept here, not in the popover, so a click outside does not throw away what was typed.
+  const [noteDraft, setNoteDraft] = useState<TStopNoteDraft>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
   const slug = workspaceSlug?.toString();
@@ -202,6 +278,7 @@ export const HeaderTimerIndicator = observer(function HeaderTimerIndicator() {
   const runningTimer = activeTimer?.duration === null && activeTimer.started_at ? activeTimer : null;
   const isRunning = runningTimer !== null;
   const elapsed = useElapsed(runningTimer?.started_at ?? null);
+  const note = stopNoteFor(noteDraft, runningTimer?.id);
 
   // Load the user's running timer once when the header mounts (deduped in the store).
   useEffect(() => {
@@ -223,7 +300,10 @@ export const HeaderTimerIndicator = observer(function HeaderTimerIndicator() {
     const issueId = activeTimer.issue_detail?.id ?? activeTimer.issue;
     setIsStopping(true);
     try {
-      await worklog.stopTimer(timerSlug, projectId, issueId, {});
+      await worklog.stopTimer(timerSlug, projectId, issueId, {
+        description: stopDescription(noteDraft, activeTimer.id),
+      });
+      setNoteDraft(null);
       setIsOpen(false);
     } finally {
       setIsStopping(false);
@@ -264,6 +344,15 @@ export const HeaderTimerIndicator = observer(function HeaderTimerIndicator() {
               slug={runningTimer.workspace_slug ?? slug}
               elapsed={elapsed}
               isStopping={isStopping}
+              note={note}
+              onNoteChange={(text) =>
+                setNoteDraft((draft) => {
+                  if (text === null) return null;
+                  // What the field opened with stays, to tell an edited note from an untouched one.
+                  const initial = draft?.timerId === runningTimer.id ? draft.initial : text;
+                  return { timerId: runningTimer.id, text, initial };
+                })
+              }
               onStop={handleStop}
               onNavigate={closePopover}
             />

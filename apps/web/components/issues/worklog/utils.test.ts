@@ -5,7 +5,57 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { formatDuration } from "./utils";
+import { formatDuration, stopDescription, stopNoteFor } from "./utils";
+
+describe("stopNoteFor", () => {
+  const draft = { timerId: "timer-1", text: "Fixed the form", initial: "" };
+
+  it("gives the note typed for the running timer", () => {
+    expect(stopNoteFor(draft, "timer-1")).toBe("Fixed the form");
+  });
+
+  it("asks for nothing before Stop is pressed", () => {
+    expect(stopNoteFor(null, "timer-1")).toBeNull();
+  });
+
+  it("keeps an empty note apart from no note, so the field stays open", () => {
+    expect(stopNoteFor({ timerId: "timer-1", text: "", initial: "" }, "timer-1")).toBe("");
+  });
+
+  it("never carries a note over to another timer", () => {
+    expect(stopNoteFor(draft, "timer-2")).toBeNull();
+    expect(stopNoteFor(draft, undefined)).toBeNull();
+  });
+});
+
+const draftOf = (text: string, initial = "") => ({ timerId: "timer-1", text, initial });
+
+describe("stopDescription", () => {
+  it("sends the typed note, trimmed", () => {
+    expect(stopDescription(draftOf("  Fixed the form \n"), "timer-1")).toBe("Fixed the form");
+  });
+
+  it("sends nothing when no note was typed", () => {
+    expect(stopDescription(draftOf(""), "timer-1")).toBeUndefined();
+    expect(stopDescription(draftOf("   "), "timer-1")).toBeUndefined();
+  });
+
+  it("leaves a shown note alone when it was not changed, so a newer one survives", () => {
+    expect(stopDescription(draftOf("From the CRM", "From the CRM"), "timer-1")).toBeUndefined();
+  });
+
+  it("sends an addition to a shown note", () => {
+    expect(stopDescription(draftOf("From the CRM, done", "From the CRM"), "timer-1")).toBe("From the CRM, done");
+  });
+
+  it("clears a note that was shown and then erased", () => {
+    expect(stopDescription(draftOf("", "From the CRM"), "timer-1")).toBe("");
+  });
+
+  it("sends nothing from a draft left by another timer", () => {
+    expect(stopDescription(draftOf("Fixed the form"), "timer-2")).toBeUndefined();
+  });
+});
 
 // The figure in the bar under a work item's title and in its properties.
 describe("formatDuration", () => {

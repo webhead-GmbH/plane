@@ -41,6 +41,30 @@ export function localInputToISO(local: string): string | null {
   return d.toISOString();
 }
 
+/** A note being typed for a timer that is about to be stopped. */
+export type TStopNoteDraft = { timerId: string; text: string; initial: string } | null;
+
+/**
+ * The stop note being typed for this timer, or null when none is asked for. A draft left behind by
+ * another timer does not count: the timer can change meanwhile (started in the CRM, say), and the
+ * note must not end up on a different work item.
+ */
+export function stopNoteFor(draft: TStopNoteDraft, timerId: string | undefined): string | null {
+  return draft && draft.timerId === timerId ? draft.text : null;
+}
+
+/**
+ * The description to send with the stop, judged against what the field showed when it opened.
+ * Undefined leaves the stored note alone: nothing was changed, and a note that reached the timer
+ * meanwhile must survive. An empty string clears a note that was shown and then erased.
+ */
+export function stopDescription(draft: TStopNoteDraft, timerId: string | undefined): string | undefined {
+  if (!draft || draft.timerId !== timerId || draft.text === draft.initial) return undefined;
+  const text = draft.text.trim();
+  if (text) return text;
+  return draft.initial ? "" : undefined;
+}
+
 // A completed worklog stores started_at + duration; the end is derived.
 export function computeEndISO(startedAt: string | null, durationSeconds: number | null): string | null {
   if (!startedAt || !durationSeconds) return null;
